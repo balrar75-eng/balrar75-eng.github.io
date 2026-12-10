@@ -1,0 +1,39 @@
+# 고치과의원 공식 홈페이지 robots.txt
+# 배포 도메인: https://balrar75-eng.github.io
+
+User-agent: *
+Allow: /
+
+# 검색 엔진
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Yeti
+Allow: /
+User-agent: Daumoa
+Allow: /
+
+# AI 검색·답변 엔진 (GEO: 챗GPT·제미나이·퍼플렉시티 등이 정확히 읽을 수 있도록 허용)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://balrar75-eng.github.io/sitemap.xml
