@@ -100,6 +100,10 @@ strong{font-weight:700;color:var(--navy)}
   font-size:20px;line-height:1;padding:4px 6px;border-radius:6px;
 }
 .notice__close:hover{color:#fff;background:rgba(255,255,255,.12)}
+.notice__inner--alt{background:rgba(13,115,119,.26);border-top:1px solid rgba(255,255,255,.1)}
+.notice__tag--teal{background:#e8f4f3;color:#0a5c60}
+.notice__text a{color:#bfe9e6;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.notice__text a:hover{color:#fff}
 
 /* =========================================================
    3. 헤더
@@ -305,6 +309,61 @@ strong{font-weight:700;color:var(--navy)}
 .feature__note{
   margin-top:26px;font-size:13px;color:#93aec4;line-height:1.7;
   border-left:3px solid rgba(127,208,198,.5);padding-left:14px;max-width:44em;
+}
+
+/* =========================================================
+   8-B. 연말 잇몸 관리 (건강보험 스케일링 · 치주치료)
+   ========================================================= */
+.yearend__grid{display:grid;gap:16px}
+.ycard{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+  box-shadow:var(--shadow-sm);
+}
+.ycard h3{font-size:19px;margin-bottom:10px}
+.ycard p{color:var(--muted);font-size:15px;line-height:1.75}
+.ycard p + p{margin-top:10px}
+.ycard p strong{color:var(--navy)}
+.ycard--deadline{
+  background:linear-gradient(150deg,#0e2a47,#14456f 62%,#0d7377);border:0;color:#dbe7f1;
+  position:relative;overflow:hidden;
+}
+.ycard--deadline h3{color:#fff;font-size:21px}
+.ycard--deadline p{color:#c3d7e6}
+.ycard--deadline p strong{color:#fff}
+.yearend__badge{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+  font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;
+}
+.ycard--deadline ul{display:grid;gap:9px;margin-top:16px}
+.ycard--deadline li{position:relative;padding-left:19px;font-size:14.5px;color:#dbe7f1;line-height:1.65}
+.ycard--deadline li::before{
+  content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:#7fd0c6;
+}
+.yseq{display:grid;gap:12px;margin-top:14px}
+.yseq li{display:flex;gap:12px;font-size:14.5px;color:var(--muted);line-height:1.65}
+.yseq__n{
+  flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--teal-dark);
+  background:var(--mint);border-radius:7px;padding:3px 8px;height:fit-content;margin-top:1px;
+}
+.yseq b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:2px}
+.ychk{display:grid;gap:9px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.ychk li{display:flex;gap:9px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.ychk svg{width:17px;height:17px;flex:0 0 auto;color:var(--teal);margin-top:3px}
+.yearend__note{
+  margin:0;padding:16px 18px;background:var(--mint-soft);border:1px solid var(--line);
+  border-left:3px solid var(--teal);border-radius:0 12px 12px 0;
+  color:var(--muted);font-size:13.5px;line-height:1.75;
+}
+.yearend__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+@media (min-width:640px){
+  .ycard--deadline ul{grid-template-columns:1fr 1fr;gap:9px 22px}
+}
+@media (min-width:900px){
+  .yearend__grid{grid-template-columns:1fr 1fr;gap:18px}
+  .ycard--deadline,.yearend__note,.yearend__cta{grid-column:1/-1}
+  .ycard--deadline{padding:32px 34px}
+  .ycard--deadline ul{grid-template-columns:repeat(4,1fr);gap:0 18px}
 }
 
 /* =========================================================
@@ -685,7 +744,15 @@ table.hours .off{color:#6c7f8f}
           "name": "스케일링은 건강보험이 적용되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "만 19세 이상이면 연 1회 건강보험 적용으로 스케일링을 받으실 수 있습니다. 본인 부담금과 적용 조건은 건강보험 기준에 따릅니다."
+            "text": "만 19세 이상이면 연 1회 건강보험 적용으로 스케일링을 받으실 수 있습니다. 적용 기간은 매년 1월 1일부터 12월 31일까지이며, 기간이 지나면 그해 혜택은 사라지고 다음 해로 넘어가지 않습니다(이월 불가). 본인 부담금과 적용 조건은 개인의 건강보험 자격과 치료 범위에 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스케일링과 치주치료(잇몸치료)는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스케일링은 잇몸 위쪽에 붙은 치석과 치태를 제거하는 예방·1차 치료이고, 치주치료(치근활택술·치주소파술)는 치석과 염증이 잇몸 아래(치주낭)까지 진행된 경우 잇몸 속 치석과 염증 조직을 제거하고 치아 뿌리 표면을 매끄럽게 하는 치료입니다. 어느 단계인지는 치주낭 깊이 측정과 디지털 파노라마·구내 엑스레이 등 잇몸 검진 결과로 판단하며, 건강보험 적용 여부도 검사 결과와 치료 범위에 따라 달라집니다."
           }
         },
         {
@@ -705,12 +772,17 @@ table.hours .off{color:#6c7f8f}
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<!-- 성탄절 단축진료 안내 (2026-12-26 이후 자동 숨김) -->
+<!-- 상단 공지: 성탄절 단축진료(2026-12-26 이후 자동 숨김) · 연말 건강보험 스케일링(2027-01-01 이후 자동 숨김) -->
 <div class="notice" id="notice" role="region" aria-label="진료 안내">
-  <div class="notice__inner">
+  <div class="notice__inner" id="noticeXmas">
     <span class="notice__tag">진료안내</span>
     <p class="notice__text"><b>12월 25일(금) 성탄절</b>은 오전 10시 ~ 오후 2시, 점심시간 없이 단축진료합니다.</p>
-    <button class="notice__close" type="button" aria-label="공지 닫기" id="noticeClose">&times;</button>
+    <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
+  </div>
+  <div class="notice__inner notice__inner--alt" id="noticeYearEnd">
+    <span class="notice__tag notice__tag--teal">연말안내</span>
+    <p class="notice__text"><b>2026년 건강보험 스케일링</b>은 12월 31일까지입니다. 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다. <a href="#yearend">자세히 보기</a></p>
+    <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
   </div>
 </div>
 
@@ -920,6 +992,61 @@ table.hours .off{color:#6c7f8f}
     </div>
   </section>
 
+  <!-- ================= 연말 잇몸 관리 (건강보험 스케일링 · 치주치료) ================= -->
+  <section class="section section--soft" id="yearend" aria-labelledby="yearend-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Year-end gum care</span>
+        <h2 id="yearend-title">12월 연말 스케일링과<br>치주치료(잇몸치료) 안내</h2>
+        <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다.</p>
+      </div>
+
+      <div class="yearend__grid">
+        <article class="ycard ycard--deadline">
+          <span class="yearend__badge">2026년 적용 기간 · 12월 31일까지</span>
+          <h3>연말 건강보험 스케일링</h3>
+          <p>스케일링은 <strong>만 19세 이상</strong> 건강보험 가입자라면 <strong>연 1회</strong> 건강보험 적용으로 받으실 수 있습니다. 적용 기간은 매년 1월 1일부터 12월 31일까지이며, 기간이 지나면 그해 혜택은 사라지고 다음 해로 넘어가지 않습니다(이월 불가).</p>
+          <ul>
+            <li>올해 스케일링을 아직 받지 않으셨다면 12월 안에 받으시는 것을 권해드립니다.</li>
+            <li>올해 이미 받으셨다면 다음 적용은 2027년 1월 1일부터 가능합니다.</li>
+            <li>스케일링은 잇몸 질환의 원인이 되는 치석을 제거하는 기본 관리입니다.</li>
+            <li>본인부담금과 적용 여부는 개인의 건강보험 자격과 치료 범위에 따라 다를 수 있습니다.</li>
+          </ul>
+        </article>
+
+        <article class="ycard">
+          <h3>스케일링과 치주치료, 무엇이 다른가요</h3>
+          <p><strong>스케일링</strong>은 잇몸 위쪽(치은연상)에 붙은 치석과 치태를 제거하는 예방·1차 치료입니다. 잇몸 염증이 잇몸 위쪽에 머물러 있다면 스케일링과 올바른 칫솔질로 상태가 좋아지는 경우가 많습니다.</p>
+          <p><strong>치주치료(치근활택술·치주소파술)</strong>는 치석이 잇몸 아래 깊숙이 들어가 잇몸이 붓고 피가 나거나 치아가 흔들리는 단계에서 진행합니다. 잇몸과 치아 사이에 생긴 주머니(치주낭) 속의 치석과 염증 조직을 제거하고, 치아 뿌리 표면을 매끄럽게 해 잇몸이 다시 붙을 수 있도록 돕는 치료입니다. 겉만 닦는 치료가 아니라 잇몸뼈(치조골) 상태를 확인한 뒤 단계적으로 진행합니다.</p>
+        </article>
+
+        <article class="ycard">
+          <h3>잇몸 검진 후 단계별로 진행합니다</h3>
+          <ol class="yseq">
+            <li><span class="yseq__n">01</span><span><b>증상 확인</b>양치할 때 피가 나는지, 잇몸이 붓고 아픈지, 치아가 시리거나 흔들리는지 확인합니다.</span></li>
+            <li><span class="yseq__n">02</span><span><b>잇몸 검사</b>치주낭 깊이를 mm 단위로 측정하고, 디지털 파노라마·구내 엑스레이로 잇몸뼈 상태를 확인합니다. 필요하면 3D 콘빔CT로 확인합니다.</span></li>
+            <li><span class="yseq__n">03</span><span><b>치료 단계 결정</b>검사 결과에 따라 스케일링으로 충분한 단계인지, 잇몸 아래까지 치료가 필요한 단계인지 안내드리고 일정을 정합니다.</span></li>
+          </ol>
+          <ul class="ychk">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>양치할 때 잇몸에서 피가 난다</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>잇몸이 붓고 눌렀을 때 아프다</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>치아 사이가 벌어지고 음식이 자주 낀다</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>치아가 시리거나 흔들린다</li>
+          </ul>
+        </article>
+
+        <p class="yearend__note">
+          스케일링이나 치주치료 후에는 일시적으로 치아가 시리거나, 잇몸에서 피가 나거나, 치석이 빠진 자리 때문에 치아 사이 공간이 드러나 보이는 느낌이 들 수 있습니다. 염증이 있던 잇몸일수록 이런 반응이 더 뚜렷할 수 있지만 대부분 시간이 지나면서 줄어들며, 개인의 잇몸·치조골 상태에 따라 나타나는 반응과 정도, 기간은 다릅니다. 이 안내는 진료 정보 제공을 목적으로 하며, 건강보험 적용 여부와 치료 방법은 검진 결과와 개인의 구강 상태에 따라 달라질 수 있습니다.
+        </p>
+
+        <div class="yearend__cta">
+          <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+          <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 의료진 ================= -->
   <section class="section" id="doctor" aria-labelledby="doctor-title">
     <div class="wrap">
@@ -1125,7 +1252,12 @@ table.hours .off{color:#6c7f8f}
 
         <details>
           <summary>스케일링은 건강보험이 적용되나요?</summary>
-          <div class="a"><p>만 19세 이상이면 연 1회 건강보험 적용으로 스케일링을 받으실 수 있습니다. 본인 부담금과 적용 조건은 건강보험 기준에 따릅니다.</p></div>
+          <div class="a"><p>만 19세 이상이면 연 1회 건강보험 적용으로 스케일링을 받으실 수 있습니다. 적용 기간은 매년 1월 1일부터 12월 31일까지이며, 기간이 지나면 그해 혜택은 사라지고 다음 해로 넘어가지 않습니다(이월 불가). 본인 부담금과 적용 조건은 개인의 건강보험 자격과 치료 범위에 따릅니다.</p></div>
+        </details>
+
+        <details>
+          <summary>스케일링과 치주치료(잇몸치료)는 무엇이 다른가요?</summary>
+          <div class="a"><p>스케일링은 잇몸 위쪽에 붙은 치석과 치태를 제거하는 예방·1차 치료이고, 치주치료(치근활택술·치주소파술)는 치석과 염증이 잇몸 아래(치주낭)까지 진행된 경우 잇몸 속 치석과 염증 조직을 제거하고 치아 뿌리 표면을 매끄럽게 하는 치료입니다. 어느 단계인지는 치주낭 깊이 측정과 디지털 파노라마·구내 엑스레이 등 잇몸 검진 결과로 판단하며, 건강보험 적용 여부도 검사 결과와 치료 범위에 따라 달라집니다.</p></div>
         </details>
 
         <details>
@@ -1238,16 +1370,26 @@ table.hours .off{color:#6c7f8f}
     }
   }
 
-  /* 3. 성탄절 공지: 2026-12-26 이후 자동 숨김 + 닫기 */
+  /* 3. 상단 공지: 기한이 지나면 자동 숨김 + 닫기 */
   var notice = document.getElementById("notice");
-  var close = document.getElementById("noticeClose");
   if (notice) {
     var now = new Date();
-    var end = new Date(2026, 11, 26, 0, 0, 0); // 2026-12-26 00:00
-    if (now >= end) { notice.parentNode.removeChild(notice); }
-    else if (close) {
-      close.addEventListener("click", function () {
-        notice.parentNode.removeChild(notice);
+    var limits = [
+      ["noticeXmas", new Date(2026, 11, 26, 0, 0, 0)],   // 성탄절 공지: 2026-12-26 00:00
+      ["noticeYearEnd", new Date(2027, 0, 1, 0, 0, 0)]    // 연말 스케일링 공지: 2027-01-01 00:00
+    ];
+    for (var n = 0; n < limits.length; n++) {
+      var item = document.getElementById(limits[n][0]);
+      if (item && now >= limits[n][1]) { item.parentNode.removeChild(item); }
+    }
+    if (!notice.querySelector(".notice__inner")) { notice.parentNode.removeChild(notice); }
+    else {
+      notice.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-notice-close]") : null;
+        if (!btn) { return; }
+        var row = btn.parentNode;
+        row.parentNode.removeChild(row);
+        if (!notice.querySelector(".notice__inner")) { notice.parentNode.removeChild(notice); }
       });
     }
   }
