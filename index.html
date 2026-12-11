@@ -323,6 +323,12 @@ strong{font-weight:700;color:var(--navy)}
 .ycard p{color:var(--muted);font-size:15px;line-height:1.75}
 .ycard p + p{margin-top:10px}
 .ycard p strong{color:var(--navy)}
+.ycompare{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.ycompare li{display:grid;grid-template-columns:82px 1fr;gap:10px;font-size:14px;color:var(--muted);line-height:1.6}
+.ycompare__k{
+  font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--mint);
+  border-radius:999px;padding:2px 9px;text-align:center;height:fit-content;
+}
 .ycard--deadline{
   background:linear-gradient(150deg,#0e2a47,#14456f 62%,#0d7377);border:0;color:#dbe7f1;
   position:relative;overflow:hidden;
@@ -363,7 +369,7 @@ strong{font-weight:700;color:var(--navy)}
   .yearend__grid{grid-template-columns:1fr 1fr;gap:18px}
   .ycard--deadline,.yearend__note,.yearend__cta{grid-column:1/-1}
   .ycard--deadline{padding:32px 34px}
-  .ycard--deadline ul{grid-template-columns:repeat(4,1fr);gap:0 18px}
+  .ycard--deadline ul{grid-template-columns:repeat(2,1fr);gap:9px 26px}
 }
 
 /* =========================================================
@@ -1018,6 +1024,11 @@ table.hours .off{color:#6c7f8f}
           <h3>스케일링과 치주치료, 무엇이 다른가요</h3>
           <p><strong>스케일링</strong>은 잇몸 위쪽(치은연상)에 붙은 치석과 치태를 제거하는 예방·1차 치료입니다. 잇몸 염증이 잇몸 위쪽에 머물러 있다면 스케일링과 올바른 칫솔질로 상태가 좋아지는 경우가 많습니다.</p>
           <p><strong>치주치료(치근활택술·치주소파술)</strong>는 치석이 잇몸 아래 깊숙이 들어가 잇몸이 붓고 피가 나거나 치아가 흔들리는 단계에서 진행합니다. 잇몸과 치아 사이에 생긴 주머니(치주낭) 속의 치석과 염증 조직을 제거하고, 치아 뿌리 표면을 매끄럽게 해 잇몸이 다시 붙을 수 있도록 돕는 치료입니다. 겉만 닦는 치료가 아니라 잇몸뼈(치조골) 상태를 확인한 뒤 단계적으로 진행합니다.</p>
+          <ul class="ycompare">
+            <li><span class="ycompare__k">스케일링</span><span>잇몸 위쪽 치석·치태 제거 · 예방 및 1차 치료</span></li>
+            <li><span class="ycompare__k">치주치료</span><span>잇몸 아래 치주낭의 치석·염증 조직 제거 · 치근활택술·치주소파술</span></li>
+            <li><span class="ycompare__k">판단 기준</span><span>치주낭 깊이, 잇몸뼈(치조골) 상태, 출혈·부종 등 검진 결과</span></li>
+          </ul>
         </article>
 
         <article class="ycard">
