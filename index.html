@@ -373,6 +373,58 @@ strong{font-weight:700;color:var(--navy)}
 }
 
 /* =========================================================
+   8-C. 짧은 영상 카드 (9:16)
+   ========================================================= */
+figure{margin:0}
+.vcard{display:grid;gap:12px;justify-items:center;width:100%;max-width:300px}
+.vcard__frame{
+  position:relative;width:100%;aspect-ratio:9 / 16;border-radius:20px;overflow:hidden;
+  background:#0a1f36;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 36px rgba(6,20,34,.32);
+}
+.vcard__frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0a1f36}
+.vcard__cap{font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
+.vcard__cap b{color:var(--navy);font-weight:700}
+
+/* 사랑니 섹션(어두운 배경) 안의 영상 블록 */
+.vblock{
+  position:relative;display:grid;gap:34px;justify-items:center;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:56px;padding-bottom:84px;
+}
+.vblock__body{max-width:34em}
+.vblock__title{color:#fff;font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.vblock__lead{color:#bfd2e0;font-size:16px;line-height:1.8}
+.vblock__lead strong{color:#fff}
+.vlist{display:grid;gap:12px;margin-top:22px}
+.vlist li{
+  display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:#a9c1d4;line-height:1.65;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 18px;
+}
+.vlist__n{
+  flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.08em;color:#7fd0c6;
+  border:1px solid rgba(127,208,198,.45);border-radius:8px;padding:4px 8px;margin-top:2px;
+}
+.vlist b{display:block;color:#fff;font-size:15.5px;margin-bottom:3px;letter-spacing:-0.01em}
+.vblock__note{
+  margin-top:20px;font-size:13px;color:#93aec4;line-height:1.7;
+  border-left:3px solid rgba(127,208,198,.5);padding-left:14px;
+}
+.feature .vcard__cap{color:#a9c1d4}
+.feature .vcard__cap b{color:#fff}
+@media (min-width:900px){
+  .vblock{grid-template-columns:1fr 320px;gap:56px;align-items:center;justify-items:start;padding-top:64px;padding-bottom:100px}
+}
+
+/* 연말 잇몸 관리 섹션의 영상 카드 */
+.ycard--video{grid-column:1/-1;display:grid;gap:24px;justify-items:center}
+.ycard--video__body{max-width:34em}
+.ycard--video .vcard__frame{border-color:var(--line);box-shadow:0 12px 28px rgba(14,42,71,.12)}
+.ycard--video .ychk{margin-top:16px}
+@media (min-width:900px){
+  .ycard--video{grid-template-columns:300px 1fr;gap:38px;align-items:center;justify-items:start;padding:32px 34px}
+}
+
+/* =========================================================
    9. 의료진
    ========================================================= */
 .doctor{display:grid;gap:34px;align-items:center}
@@ -710,6 +762,30 @@ table.hours .off{color:#6c7f8f}
       "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
     },
     {
+      "@type": "VideoObject",
+      "@id": "https://balrar75-eng.github.io/#video-after-wisdom",
+      "name": "사랑니 발치 후 피해야 할 3가지 (12초)",
+      "description": "사랑니 발치 후 피떡(혈병)이 자리를 지키도록 빨대·강하게 빨기, 술·담배·사우나, 격한 운동·세게 뱉기를 피하는 방법을 12초로 정리한 안내 영상입니다. 서울 성동구 상왕십리 고치과의원.",
+      "thumbnailUrl": "https://balrar75-eng.github.io/videos/poster-after-wisdom.jpg",
+      "contentUrl": "https://balrar75-eng.github.io/videos/shorts-after-wisdom-12s-1080p.mp4",
+      "uploadDate": "2026-12-12",
+      "duration": "PT12S",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://balrar75-eng.github.io/#video-yearend-scaling",
+      "name": "10초로 보는 12월 31일 연말 스케일링 안내",
+      "description": "건강보험 스케일링의 적용 기간(1월 1일~12월 31일, 만 19세 이상 연 1회)을 10초로 안내하는 영상입니다. 기간이 지나면 그해 혜택은 다음 해로 이월되지 않습니다. 서울 성동구 상왕십리 고치과의원.",
+      "thumbnailUrl": "https://balrar75-eng.github.io/videos/poster-santa-scaling.jpg",
+      "contentUrl": "https://balrar75-eng.github.io/videos/reels-santa-scaling-10s-1080p.mp4",
+      "uploadDate": "2026-12-12",
+      "duration": "PT10S",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://balrar75-eng.github.io/#faq",
       "mainEntity": [
@@ -996,6 +1072,32 @@ table.hours .off{color:#6c7f8f}
         </ol>
       </div>
     </div>
+
+    <!-- 발치 후 피해야 할 3가지 + 12초 영상 -->
+    <div class="wrap">
+      <div class="vblock">
+        <div class="vblock__body">
+          <span class="eyebrow">After extraction</span>
+          <h3 class="vblock__title">사랑니 발치 후 피해야 할 3가지</h3>
+          <p class="vblock__lead">발치한 날 가장 중요한 것은 <strong>상처를 덮고 있는 피떡(혈병)이 자리를 지키게 하는 것</strong>입니다. 피떡이 빠지면 출혈과 통증이 다시 생겨 회복이 늦어질 수 있습니다.</p>
+          <ul class="vlist">
+            <li><span class="vlist__n">01</span><span><b>빨대 · 강하게 빨기</b>빨아들이는 압력에 피떡이 빠질 수 있어, 발치 당일은 빨대 사용을 피하시는 것이 좋습니다.</span></li>
+            <li><span class="vlist__n">02</span><span><b>술 · 담배 · 사우나</b>출혈과 붓기·염증이 더 심해질 수 있습니다.</span></li>
+            <li><span class="vlist__n">03</span><span><b>격한 운동 · 세게 뱉기</b>피떡이 떨어지고 출혈이 다시 생길 수 있습니다.</span></li>
+          </ul>
+          <p class="vblock__note">발치 난이도와 염증 정도, 전신 상태에 따라 회복 경과와 주의 기간은 개인차가 있습니다. 출혈이 멈추지 않거나 통증·붓기가 심해지면 진료를 받아 보시길 권합니다.</p>
+        </div>
+        <figure class="vcard">
+          <div class="vcard__frame">
+            <video controls playsinline preload="metadata" poster="videos/poster-after-wisdom.jpg" width="1080" height="1920" aria-label="사랑니 발치 후 피해야 할 3가지를 12초로 정리한 영상">
+              <source src="videos/shorts-after-wisdom-12s-1080p.mp4" type="video/mp4">
+              이 브라우저에서는 영상이 재생되지 않습니다. 위 안내 문구를 참고해 주세요.
+            </video>
+          </div>
+          <figcaption class="vcard__cap"><b>12초 영상</b> · 사랑니 빼고 절대 하면 안 되는 3가지</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- ================= 연말 잇몸 관리 (건강보험 스케일링 · 치주치료) ================= -->
@@ -1018,6 +1120,28 @@ table.hours .off{color:#6c7f8f}
             <li>스케일링은 잇몸 질환의 원인이 되는 치석을 제거하는 기본 관리입니다.</li>
             <li>본인부담금과 적용 여부는 개인의 건강보험 자격과 치료 범위에 따라 다를 수 있습니다.</li>
           </ul>
+        </article>
+
+        <article class="ycard ycard--video">
+          <figure class="vcard">
+            <div class="vcard__frame">
+              <video controls playsinline preload="metadata" poster="videos/poster-santa-scaling.jpg" width="1080" height="1920" aria-label="10초로 보는 12월 31일 연말 스케일링 안내 영상">
+                <source src="videos/reels-santa-scaling-10s-1080p.mp4" type="video/mp4">
+                이 브라우저에서는 영상이 재생되지 않습니다. 옆 안내 문구를 참고해 주세요.
+              </video>
+            </div>
+            <figcaption class="vcard__cap"><b>10초 영상</b> · 산타님이 준비한 선물, 스케일링 한 자리</figcaption>
+          </figure>
+          <div class="ycard--video__body">
+            <h3>10초로 보는 12월 31일 연말 스케일링 안내</h3>
+            <p>건강보험 스케일링은 <strong>만 19세 이상</strong>이면 <strong>연 1회</strong> 적용되고, 그 1회의 기준이 되는 기간은 매년 1월 1일부터 12월 31일까지입니다. 12월 31일이 지나면 올해 몫은 다음 해로 넘어가지 않습니다(이월 불가).</p>
+            <p>잇몸이 붓거나 양치할 때 피가 나는 느낌이 없더라도 치석은 쌓일 수 있어, 연말에 한 번 잇몸 상태를 점검해 보시길 권합니다.</p>
+            <ul class="ychk">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>올해 스케일링을 아직 받지 않았다</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>양치할 때 잇몸에서 피가 나거나 부었다</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>치과에 마지막으로 간 지 1년이 넘었다</li>
+            </ul>
+          </div>
         </article>
 
         <article class="ycard">
