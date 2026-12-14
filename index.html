@@ -282,6 +282,24 @@ strong{font-weight:700;color:var(--navy)}
 }
 .card--wide{grid-column:1/-1;background:linear-gradient(180deg,#fbfdfd,#f4faf9);border-color:#d8ebe9}
 
+/* 틈새 진료·안심 상담 안내 */
+.niche{
+  display:grid;gap:18px;margin-top:22px;padding:22px;
+  background:linear-gradient(180deg,#fbfdfd,#f4faf9);
+  border:1px solid #d8ebe9;border-radius:var(--radius);
+}
+.niche__item{display:grid;gap:7px;align-content:start}
+.niche__tag{
+  justify-self:start;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--teal-dark);
+  background:#fff;border:1px solid #cfe0e6;border-radius:999px;padding:3px 10px;
+}
+.niche__item h3{font-size:18px;margin-top:2px}
+.niche__item p{color:var(--muted);font-size:14.5px;line-height:1.75}
+@media (min-width:760px){
+  .niche{grid-template-columns:1fr 1fr;gap:0;padding:26px 28px}
+  .niche__item + .niche__item{border-left:1px dashed #d8ebe9;padding-left:28px}
+}
+
 /* =========================================================
    8. 사랑니 섹션
    ========================================================= */
@@ -729,7 +747,9 @@ table.hours .off{color:#6c7f8f}
         { "@type": "MedicalProcedure", "name": "스케일링" },
         { "@type": "MedicalProcedure", "name": "충치·신경 치료" },
         { "@type": "MedicalProcedure", "name": "보철 치료" },
-        { "@type": "MedicalProcedure", "name": "턱관절 진료" }
+        { "@type": "MedicalProcedure", "name": "턱관절 진료" },
+        { "@type": "MedicalProcedure", "name": "이갈이(스플린트) 상담" },
+        { "@type": "MedicalProcedure", "name": "구강 내 소수술(점액낭종 등)" }
       ],
       "paymentAccepted": "현금, 카드, 제로페이",
       "sameAs": [
@@ -835,6 +855,30 @@ table.hours .off{color:#6c7f8f}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "스케일링은 잇몸 위쪽에 붙은 치석과 치태를 제거하는 예방·1차 치료이고, 치주치료(치근활택술·치주소파술)는 치석과 염증이 잇몸 아래(치주낭)까지 진행된 경우 잇몸 속 치석과 염증 조직을 제거하고 치아 뿌리 표면을 매끄럽게 하는 치료입니다. 어느 단계인지는 치주낭 깊이 측정과 디지털 파노라마·구내 엑스레이 등 잇몸 검진 결과로 판단하며, 건강보험 적용 여부도 검사 결과와 치료 범위에 따라 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입대·어학연수·출국 전에 사랑니를 미리 확인할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 입대·어학연수·장기 출국 일정에 맞춰 3D 콘빔CT로 사랑니의 위치와 신경관과의 거리를 확인한 뒤 발치 계획을 잡아드립니다. 발치 후 회복 기간은 개인차가 있으므로 출국일보다 여유 있게 미리 상담받으시길 권합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입안에 작은 물혹(점액낭종)이 생겼는데 진료하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입술이나 볼 안쪽에 생기는 작은 물혹(점액낭종)과 구강 내 소수술은 구강악안면외과 전문의가 직접 진료합니다. 크기와 위치, 증상에 따라 치료 방법이 달라지므로 내원 후 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "치과가 무서운데 상담만 먼저 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 당일 발치를 서두르지 않고 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤 편한 날 일정을 잡으실 수 있습니다. 긴장이 심하시면 예약하실 때 미리 말씀해 주세요."
           }
         },
         {
@@ -1039,8 +1083,22 @@ table.hours .off{color:#6c7f8f}
 
         <article class="card card--wide">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 7.5v4.5l3 1.8"/><path d="M17 21c-2.2-1.4-3.4-2.6-3.4-4.2a1.7 1.7 0 0 1 3.4 0c0 1.6-1.2 2.8-3.4 4.2h6.8"/></svg></div>
-          <h3>턱관절 진료</h3>
-          <p>턱에서 소리가 나거나, 아프거나, 입이 잘 벌어지지 않는 경우 증상을 확인하고 진료합니다. 필요 시 보존 치료와 함께 경과를 살펴봅니다.</p>
+          <h3>턱관절 · 입안 소수술</h3>
+          <p>턱에서 소리가 나거나 아프거나 입이 잘 벌어지지 않는 경우, 이갈이(스플린트) 상담과 입술·볼 안쪽에 생기는 작은 물혹(점액낭종)·구강 내 소수술까지 구강악안면외과 전문의가 직접 진료합니다. 필요 시 보존 치료와 함께 경과를 살펴봅니다.</p>
+        </article>
+      </div>
+
+      <!-- 틈새 진료·안심 상담 -->
+      <div class="niche">
+        <article class="niche__item">
+          <span class="niche__tag">출국 전</span>
+          <h3>입대·어학연수·출국 전 사랑니</h3>
+          <p>입대·어학연수·장기 출국 전에 사랑니를 미리 확인해 두시길 권합니다. 일정에 맞춰 3D 콘빔CT로 위치와 신경관과의 거리를 확인한 뒤 발치 계획을 잡아드립니다.</p>
+        </article>
+        <article class="niche__item">
+          <span class="niche__tag">안심 상담</span>
+          <h3>치과가 무서우시다면</h3>
+          <p>당일 발치를 서두르지 않습니다. 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤, 편한 날 일정을 잡으실 수 있습니다.</p>
         </article>
       </div>
     </div>
@@ -1393,6 +1451,21 @@ table.hours .off{color:#6c7f8f}
         <details>
           <summary>스케일링과 치주치료(잇몸치료)는 무엇이 다른가요?</summary>
           <div class="a"><p>스케일링은 잇몸 위쪽에 붙은 치석과 치태를 제거하는 예방·1차 치료이고, 치주치료(치근활택술·치주소파술)는 치석과 염증이 잇몸 아래(치주낭)까지 진행된 경우 잇몸 속 치석과 염증 조직을 제거하고 치아 뿌리 표면을 매끄럽게 하는 치료입니다. 어느 단계인지는 치주낭 깊이 측정과 디지털 파노라마·구내 엑스레이 등 잇몸 검진 결과로 판단하며, 건강보험 적용 여부도 검사 결과와 치료 범위에 따라 달라집니다.</p></div>
+        </details>
+
+        <details>
+          <summary>입대·어학연수·출국 전에 사랑니를 미리 확인할 수 있나요?</summary>
+          <div class="a"><p>네. 입대·어학연수·장기 출국 일정에 맞춰 3D 콘빔CT로 사랑니의 위치와 신경관과의 거리를 확인한 뒤 발치 계획을 잡아드립니다. 발치 후 회복 기간은 개인차가 있으므로 출국일보다 여유 있게 미리 상담받으시길 권합니다.</p></div>
+        </details>
+
+        <details>
+          <summary>입안에 작은 물혹(점액낭종)이 생겼는데 진료하나요?</summary>
+          <div class="a"><p>입술이나 볼 안쪽에 생기는 작은 물혹(점액낭종)과 구강 내 소수술은 구강악안면외과 전문의가 직접 진료합니다. 크기와 위치, 증상에 따라 치료 방법이 달라지므로 내원 후 확인이 필요합니다.</p></div>
+        </details>
+
+        <details>
+          <summary>치과가 무서운데 상담만 먼저 받을 수 있나요?</summary>
+          <div class="a"><p>가능합니다. 당일 발치를 서두르지 않고 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤 편한 날 일정을 잡으실 수 있습니다. 긴장이 심하시면 예약하실 때 미리 말씀해 주세요.</p></div>
         </details>
 
         <details>
