@@ -301,6 +301,20 @@ strong{font-weight:700;color:var(--navy)}
   .niche__item:nth-child(n+3){border-top:1px dashed #d8ebe9;padding-top:24px;margin-top:24px}
 }
 .niche__note{margin-top:20px;padding-top:18px;border-top:1px solid #e2eef0;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* 항목 수가 홀수일 때 마지막 항목은 폭 전체 사용 */
+@media (min-width:760px){
+  .niche__item:last-child:nth-child(odd){grid-column:1/-1;border-left:0;padding-left:0}
+}
+/* 영문 안내 */
+.en{
+  margin-top:22px;padding:28px 30px;border:1px solid #d8ebe9;border-radius:var(--radius);
+  background:linear-gradient(180deg,#fbfdfd,#f1f8f8);
+}
+.en h3{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:6px 0 0}
+.en__sub{margin-top:6px;color:var(--muted);font-size:14.5px;letter-spacing:-0.005em}
+.en__line{margin-top:14px;color:var(--navy);font-size:15px;font-weight:600;line-height:1.7}
+.en__meta{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.7}
+.en__meta a{color:var(--teal-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* =========================================================
    8. 사랑니 섹션
@@ -759,7 +773,8 @@ table.hours .off{color:#6c7f8f}
         { "@type": "MedicalProcedure", "name": "임신·수유부 치통·사랑니 상담" },
         { "@type": "MedicalProcedure", "name": "3D 콘빔CT 2차 상담(세컨드 오피니언)" },
         { "@type": "MedicalProcedure", "name": "만 65세 이상 건강보험 임플란트·틀니 상담" },
-        { "@type": "MedicalProcedure", "name": "보철물 탈락·급성 잇몸 붓기 당일 상담" }
+        { "@type": "MedicalProcedure", "name": "보철물 탈락·급성 잇몸 붓기 당일 상담" },
+        { "@type": "MedicalProcedure", "name": "입냄새(구취) 원인 확인·스케일링" }
       ],
       "paymentAccepted": "현금, 카드, 제로페이",
       "sameAs": [
@@ -1164,6 +1179,11 @@ table.hours .off{color:#6c7f8f}
           <h3>크라운이 빠졌거나 잇몸이 부었을 때</h3>
           <p>갑작스러운 크라운·임시치아 탈락이나 급성 잇몸 붓기는 당일 확인과 재부착 상담이 가능한 경우가 있습니다. 빠진 보철물은 버리지 마시고 지참해 주세요. 당일 진료 가능 여부는 예약 상황과 구강 상태에 따라 달라지며, 붓기·통증이 심하면 먼저 전화로 알려 주세요.</p>
         </article>
+        <article class="niche__item">
+          <span class="niche__tag">입냄새 · 구취</span>
+          <h3>양치를 열심히 해도 계속되는 입냄새</h3>
+          <p>양치를 열심히 해도 계속되는 입냄새(구취)는 숨어 있는 매복 사랑니 주위에 음식물이 끼거나 잇몸에 염증이 생겨 발생하는 경우가 있습니다. 스케일링과 함께 3D 콘빔CT로 원인을 확인해 드리며, 구강 이외의 원인이 의심되면 그에 맞는 진료를 안내합니다.</p>
+        </article>
       </div>
       <p class="niche__note">위 안내의 치료 가능 여부·시기와 건강보험 적용 범위, 2차 상담 결과는 개인의 구강 상태·전신 건강 상태와 건강보험 기준에 따라 달라지며, 내원 후 진단과 상담을 통해 결정됩니다.</p>
     </div>
@@ -1465,7 +1485,18 @@ table.hours .off{color:#6c7f8f}
     </div>
   </section>
 
-  <!-- ================= 예약 CTA ================= -->
+  <!-- ================= 영문 안내 (외국인 환자) ================= -->
+  <div class="wrap">
+    <div class="en" lang="en">
+      <span class="eyebrow">English-friendly</span>
+      <h3>English-friendly Dental Clinic near Hanyang Univ.</h3>
+      <p class="en__sub">Wangsimni · Sangwangsimni — Tenxhill Mall 2F, Seongdong-gu, Seoul</p>
+      <p class="en__line">Wisdom Tooth Extraction (Oral &amp; Maxillofacial Surgeon) · 3D CBCT · Scaling · Tue/Thu Night Clinic until 20:30</p>
+      <p class="en__meta">137 Majang-ro, Seongdong-gu, Seoul (Tenxhill Mall 2F, #122·123) · Tel 02-2291-9140 · Tue/Thu evening clinic by appointment · <a href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">Naver Map</a></p>
+    </div>
+  </div>
+
+  <!-- ================= 예약 CTA ================= --> -->
   <section class="cta" aria-labelledby="cta-title">
     <div class="wrap cta__inner">
       <div>
