@@ -775,7 +775,9 @@ table.hours .off{color:#6c7f8f}
         { "@type": "MedicalProcedure", "name": "만 65세 이상 건강보험 임플란트·틀니 상담" },
         { "@type": "MedicalProcedure", "name": "보철물 탈락·급성 잇몸 붓기 당일 상담" },
         { "@type": "MedicalProcedure", "name": "입냄새(구취) 원인 확인·스케일링" },
-        { "@type": "MedicalProcedure", "name": "소아 과잉치·매복 영구치 3D 콘빔CT 상담" }
+        { "@type": "MedicalProcedure", "name": "소아 과잉치·매복 영구치 3D 콘빔CT 상담" },
+        { "@type": "MedicalProcedure", "name": "국가 구강검진(국민건강보험공단 지정 구강검진기관)" },
+        { "@type": "MedicalProcedure", "name": "측두하악관절자극요법(물리치료)" }
       ],
       "paymentAccepted": "현금, 카드, 제로페이",
       "sameAs": [
@@ -856,7 +858,7 @@ table.hours .off{color:#6c7f8f}
           "name": "화요일·목요일 야간진료는 어떻게 예약하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "화요일과 목요일은 20시 30분까지 진료하며, 야간진료는 사전 예약 환자에 한해 운영합니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요."
+            "text": "화요일과 목요일은 20시 30분까지 진료하며, 야간진료는 사전 예약 환자에 한해 운영합니다. 수요일은 휴무이지만 화·목요일은 밤 8시 30분까지 야간진료를 하니, 퇴근 후에도 시간을 맞춰 오실 수 있습니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요."
           }
         },
         {
@@ -953,6 +955,14 @@ table.hours .off{color:#6c7f8f}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "가능합니다. 어린이 검진에서 잇몸 속 과잉치나 나오지 않는 매복 영구치를 안내받으셨다면 3D 콘빔CT로 위치와 주변 치아·영구치와의 관계를 확인한 뒤 구강악안면외과 전문의가 발치·개창술 등 진료 방향을 상담해 드립니다. 아이의 나이와 치아 발육 상태에 따라 치료 시기와 방법이 달라지므로, 검진 기록이나 이전에 촬영한 엑스레이가 있으면 지참해 주시면 도움이 됩니다. 보호자와 함께 내원해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국가 구강검진(무료 구강검진)도 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 고치과의원은 국민건강보험공단 지정 구강검진기관입니다. 국가 구강검진 대상자라면 12월 31일 마감 전에 본인 부담 없이 검진을 받으실 수 있습니다. 대상은 만 19세 이상 건강보험 가입자·피부양자 중 출생 연도에 따른 검진 주기(2년)에 해당하는 분이며, 직장가입자는 회사에서 받은 검진표(대상자 명단)가 있으면 바로 확인할 수 있습니다. 방문 전 전화(02-2291-9140)나 네이버 예약으로 구강검진을 받으러 온다고 말씀해 주시면 됩니다."
           }
         },
         {
@@ -1161,7 +1171,7 @@ table.hours .off{color:#6c7f8f}
         <article class="card card--wide">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 7.5v4.5l3 1.8"/><path d="M17 21c-2.2-1.4-3.4-2.6-3.4-4.2a1.7 1.7 0 0 1 3.4 0c0 1.6-1.2 2.8-3.4 4.2h6.8"/></svg></div>
           <h3>턱관절 · 입안 소수술</h3>
-          <p>턱에서 소리가 나거나 아프거나 입이 잘 벌어지지 않는 경우, 이갈이(스플린트) 상담과 입술·볼 안쪽에 생기는 작은 물혹(점액낭종)·구강 내 소수술까지 구강악안면외과 전문의가 직접 진료합니다. 필요 시 보존 치료와 함께 경과를 살펴봅니다.</p>
+          <p>턱에서 소리가 나거나 아프거나 입이 잘 벌어지지 않는 경우, 이갈이(스플린트) 상담과 입술·볼 안쪽에 생기는 작은 물혹(점액낭종)·구강 내 소수술까지 구강악안면외과 전문의가 직접 진료합니다. 필요 시 보존 치료와 함께 경과를 살펴봅니다. 건강보험심사평가원에 신고한 측두하악관절자극요법(물리치료) 실시기관입니다.</p>
         </article>
       </div>
 
@@ -1173,14 +1183,24 @@ table.hours .off{color:#6c7f8f}
           <p>입대·어학연수·장기 출국 전에 사랑니를 미리 확인해 두시길 권합니다. 일정에 맞춰 3D 콘빔CT로 위치와 신경관과의 거리를 확인한 뒤 발치 계획을 잡아드립니다.</p>
         </article>
         <article class="niche__item">
+          <span class="niche__tag">수능 끝난 고3</span>
+          <h3>대학 입학 전 사랑니·구강 점검</h3>
+          <p>수능이 끝난 고3, 대학 입학 전 새 출발을 앞두고 매복 사랑니 발치와 구강 점검 상담을 받으실 수 있습니다. 입학·개강 일정에 맞춰 3D 콘빔CT로 위치를 확인한 뒤 발치 계획을 잡아드리며, 회복 기간은 개인차가 있습니다.</p>
+        </article>
+        <article class="niche__item">
           <span class="niche__tag">안심 상담</span>
           <h3>치과가 무서우시다면</h3>
-          <p>당일 발치를 서두르지 않습니다. 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤, 편한 날 일정을 잡으실 수 있습니다.</p>
+          <p>당일 발치를 서두르지 않습니다. 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤, 편한 날 일정을 잡으실 수 있습니다. 헛구역질(구토반사)이 심해 치과 진료가 힘드신 분도 천천히 쉬어가며 진행합니다.</p>
         </article>
         <article class="niche__item">
           <span class="niche__tag">임신 · 수유 중</span>
           <h3>임산부·수유부 치통·사랑니 상담</h3>
           <p>임신 중이거나 수유 중 치통·사랑니가 걱정되시나요? 산모와 아기의 안전 기준, 치료 시기, 국소마취와 약물 사용 여부를 구강악안면외과 전문의가 먼저 확인한 뒤 상담해 드립니다.</p>
+        </article>
+        <article class="niche__item">
+          <span class="niche__tag">결혼 · 임신 준비</span>
+          <h3>결혼·임신 계획 전 치과 체크</h3>
+          <p>결혼과 임신을 계획하고 계시다면 미뤄둔 사랑니·스케일링·충치를 미리 확인해 두실 수 있습니다. 임신 중에는 치료 시기와 약물 사용이 제한될 수 있어, 계획 전에 구강 상태를 점검해 두시길 권합니다.</p>
         </article>
         <article class="niche__item">
           <span class="niche__tag">2차 상담</span>
@@ -1273,7 +1293,7 @@ table.hours .off{color:#6c7f8f}
       <div class="section-head">
         <span class="eyebrow">Year-end gum care</span>
         <h2 id="yearend-title">12월 연말 스케일링과<br>치주치료(잇몸치료) 안내</h2>
-        <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다.</p>
+        <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다. 고치과의원은 국민건강보험공단 지정 구강검진기관으로, 12월 31일 마감 전 직장인·지역가입자 국가 구강검진(본인 부담 없음)도 함께 받으실 수 있습니다.</p>
       </div>
 
       <div class="yearend__grid">
@@ -1425,6 +1445,7 @@ table.hours .off{color:#6c7f8f}
           <ul class="hours-notes">
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>평일 점심시간은 12:30 – 14:00입니다. 토요일은 점심시간 없이 진료합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>화요일·목요일 야간진료는 사전 예약 환자에 한해 운영합니다.</li>
+            <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>수요일 휴진 대신 화·목요일은 밤 8시 30분까지 넉넉하게 야간진료합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>매주 수요일, 일요일, 법정 공휴일은 휴무입니다.</li>
           </ul>
         </div>
@@ -1561,7 +1582,7 @@ table.hours .off{color:#6c7f8f}
 
         <details>
           <summary>화요일·목요일 야간진료는 어떻게 예약하나요?</summary>
-          <div class="a"><p>화요일과 목요일은 20시 30분까지 진료하며, 야간진료는 사전 예약 환자에 한해 운영합니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요.</p></div>
+          <div class="a"><p>화요일과 목요일은 20시 30분까지 진료하며, 야간진료는 사전 예약 환자에 한해 운영합니다. 수요일은 휴무이지만 화·목요일은 밤 8시 30분까지 야간진료를 하니, 퇴근 후에도 시간을 맞춰 오실 수 있습니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요.</p></div>
         </details>
 
         <details>
@@ -1622,6 +1643,11 @@ table.hours .off{color:#6c7f8f}
         <details>
           <summary>아이가 과잉치·매복 영구치 진단을 받았는데 3D CT 상담이 가능한가요?</summary>
           <div class="a"><p>가능합니다. 어린이 검진에서 잇몸 속 과잉치나 나오지 않는 매복 영구치를 안내받으셨다면 3D 콘빔CT로 위치와 주변 치아·영구치와의 관계를 확인한 뒤 구강악안면외과 전문의가 발치·개창술 등 진료 방향을 상담해 드립니다. 아이의 나이와 치아 발육 상태에 따라 치료 시기와 방법이 달라지므로, 검진 기록이나 이전에 촬영한 엑스레이가 있으면 지참해 주시면 도움이 됩니다. 보호자와 함께 내원해 주세요.</p></div>
+        </details>
+
+        <details>
+          <summary>국가 구강검진(무료 구강검진)도 받을 수 있나요?</summary>
+          <div class="a"><p>네. 고치과의원은 국민건강보험공단 지정 구강검진기관입니다. 국가 구강검진 대상자라면 12월 31일 마감 전에 본인 부담 없이 검진을 받으실 수 있습니다. 대상은 만 19세 이상 건강보험 가입자·피부양자 중 출생 연도에 따른 검진 주기(2년)에 해당하는 분이며, 직장가입자는 회사에서 받은 검진표(대상자 명단)가 있으면 바로 확인할 수 있습니다. 방문 전 전화(02-2291-9140)나 네이버 예약으로 구강검진을 받으러 온다고 말씀해 주시면 됩니다.</p></div>
         </details>
 
         <details>
