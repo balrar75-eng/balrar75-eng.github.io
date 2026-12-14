@@ -581,6 +581,21 @@ table.hours .off{color:#6c7f8f}
 .xmas p{font-size:14.5px;color:#d5eeee;line-height:1.65}
 .xmas p b{color:#fff}
 
+/* 30분 1인 예약제 카드 */
+.resv{
+  background:linear-gradient(135deg,#f2f8f8,#e8f4f3);border:1px solid #cfe7e4;
+  border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm);
+}
+.resv__head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.resv__icon{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--teal);display:grid;place-items:center}
+.resv__icon svg{width:22px;height:22px;color:#fff}
+.resv h3{font-size:16px;color:var(--navy);letter-spacing:-0.01em}
+.resv__lead{font-size:13px;color:var(--teal-dark);font-weight:700;margin-top:3px}
+.resv__body{font-size:14px;color:var(--muted);line-height:1.72}
+.resv__list{margin-top:14px;display:grid;gap:8px}
+.resv__list li{position:relative;padding-left:16px;font-size:13.5px;color:var(--navy-soft);line-height:1.6}
+.resv__list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
 /* 시간표 옆 예약 안내 카드 */
 .hours-aside{display:grid;gap:16px;align-content:start}
 .book-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm)}
@@ -953,6 +968,14 @@ table.hours .off{color:#6c7f8f}
         },
         {
           "@type": "Question",
+          "name": "예약하면 대기 시간이 긴가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고치과의원은 30분 단위 1인 예약제를 중심으로 운영하며, 예약하신 시간에 한 분씩 진료를 배정합니다. 예약하신 시간에 맞춰 차분하게 집중 진료를 받으실 수 있습니다. 다만 예약 없이 방문하시면 대기가 길어질 수 있으므로 전화(02-2291-9140)나 네이버 예약으로 미리 시간을 잡아 두시길 권해드립니다. 앞선 환자의 진료가 길어지거나 응급 환자가 있는 경우에는 예약 시간보다 조금 기다리실 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "주차는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1156,6 +1179,7 @@ table.hours .off{color:#6c7f8f}
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>2015년 개원</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>구강악안면외과 전문의</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>3D 콘빔CT</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>30분 1인 예약제</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>지하주차 2시간 무료</li>
         </ul>
         <div class="hero__actions">
@@ -1500,6 +1524,7 @@ table.hours .off{color:#6c7f8f}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>상담부터 진료까지 대표원장이 직접</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>2015년 개원, 상왕십리 텐즈힐몰에서 진료</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>매복 사랑니 · 발치 · 임플란트 · 잇몸 치료</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>30분 1인 예약제로 예약 시간에 맞춘 집중 진료</li>
           </ul>
           <p class="doctor__quote">“상태를 먼저 확인하고, 필요한 진료를 안내합니다.”</p>
         </div>
@@ -1516,6 +1541,11 @@ table.hours .off{color:#6c7f8f}
           <p style="margin-top:14px;color:var(--muted);font-size:16.5px;line-height:1.85">
             치료가 필요한 경우에도 왜 필요한지, 어떤 방법이 있는지, 비용과 기간은 어떻게 되는지를
             먼저 설명드린 뒤 진행합니다.
+          </p>
+          <p style="margin-top:14px;color:var(--muted);font-size:16.5px;line-height:1.85">
+            진료를 기다리는 시간도 줄일 수 있도록 <strong>30분 단위 1인 예약제를 중심으로 운영</strong>합니다.
+            예약하신 시간에 한 분씩 진료를 배정하기 때문에, 예약하신 시간에 맞춰 차분하게 집중 진료를 받으실 수 있습니다.
+            다만 앞선 환자의 진료가 길어지거나 응급 환자가 있는 경우에는 예약 시간이 조금 늦어질 수 있습니다.
           </p>
           <div class="hero__actions">
             <a class="btn btn--navy" href="https://pf.kakao.com/_FuecK" target="_blank" rel="noopener">
@@ -1589,7 +1619,7 @@ table.hours .off{color:#6c7f8f}
       <div class="section-head">
         <span class="eyebrow">Hours</span>
         <h2 id="hours-title">진료시간</h2>
-        <p>방문 전 전화나 네이버 예약으로 시간을 확인하시면 대기 시간을 줄일 수 있습니다.</p>
+        <p>예약하신 시간에 차분하게 진료받으실 수 있도록 <b>30분 1인 예약제</b>를 중심으로 운영합니다. 전화나 네이버 예약으로 시간을 확인해 주세요.</p>
       </div>
 
       <div class="hours-wrap">
@@ -1616,11 +1646,33 @@ table.hours .off{color:#6c7f8f}
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>평일 점심시간은 12:30 – 14:00입니다. 토요일은 점심시간 없이 진료합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>화요일·목요일 야간진료는 사전 예약 환자에 한해 운영합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>수요일 휴진 대신 화·목요일은 밤 8시 30분까지 넉넉하게 야간진료합니다.</li>
+            <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>30분 1인 예약제로 운영합니다. 예약하신 시간에 한 분씩 진료를 배정하며, 현장 진료 상황에 따라 대기가 발생할 수 있습니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>매주 수요일, 일요일, 법정 공휴일은 휴무입니다.</li>
           </ul>
         </div>
 
         <div class="hours-aside">
+        <div class="resv">
+          <div class="resv__head">
+            <span class="resv__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
+            </span>
+            <div>
+              <h3>30분 1인 예약제</h3>
+              <p class="resv__lead">대기 시간을 줄인 집중 진료</p>
+            </div>
+          </div>
+          <p class="resv__body">
+            30분 단위로 한 분씩 예약을 배정해, 예약하신 시간에 맞춰 차분하게 집중 진료를 받으실 수 있습니다.
+            예약 없이 방문하시면 대기가 길어질 수 있어, 전화나 네이버 예약으로 미리 시간을 잡아 두시길 권해드립니다.
+          </p>
+          <ul class="resv__list">
+            <li>예약 환자 시간대 우선 배정</li>
+            <li>상담부터 처치까지 한 자리에서 이어서</li>
+            <li>응급 환자·진료 지연 시 대기 시간이 조금 달라질 수 있음</li>
+          </ul>
+        </div>
+
         <aside class="xmas">
           <span class="xmas__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 7.5 7 13h10l-5-5.5Z"/><path d="M12 11.5 5.5 18h13L12 11.5Z"/><path d="M12 18v3M9.5 21h5"/><path d="M18.5 5.5v3M17 7h3"/></svg>
@@ -1763,6 +1815,11 @@ table.hours .off{color:#6c7f8f}
         <details>
           <summary>화요일·목요일 야간진료는 어떻게 예약하나요?</summary>
           <div class="a"><p>화요일과 목요일은 20시 30분까지 진료하며, 야간진료는 사전 예약 환자에 한해 운영합니다. 수요일은 휴무이지만 화·목요일은 밤 8시 30분까지 야간진료를 하니, 퇴근 후에도 시간을 맞춰 오실 수 있습니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요.</p></div>
+        </details>
+
+        <details>
+          <summary>예약하면 대기 시간이 긴가요?</summary>
+          <div class="a"><p>고치과의원은 30분 단위 1인 예약제를 중심으로 운영하며, 예약하신 시간에 한 분씩 진료를 배정합니다. 예약하신 시간에 맞춰 차분하게 집중 진료를 받으실 수 있습니다. 다만 예약 없이 방문하시면 대기가 길어질 수 있으므로 전화(02-2291-9140)나 네이버 예약으로 미리 시간을 잡아 두시길 권해드립니다. 앞선 환자의 진료가 길어지거나 응급 환자가 있는 경우에는 예약 시간보다 조금 기다리실 수 있습니다.</p></div>
         </details>
 
         <details>
