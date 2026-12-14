@@ -297,8 +297,10 @@ strong{font-weight:700;color:var(--navy)}
 .niche__item p{color:var(--muted);font-size:14.5px;line-height:1.75}
 @media (min-width:760px){
   .niche{grid-template-columns:1fr 1fr;gap:0;padding:26px 28px}
-  .niche__item + .niche__item{border-left:1px dashed #d8ebe9;padding-left:28px}
+  .niche__item:nth-child(even){border-left:1px dashed #d8ebe9;padding-left:28px}
+  .niche__item:nth-child(n+3){border-top:1px dashed #d8ebe9;padding-top:24px;margin-top:24px}
 }
+.niche__note{margin-top:20px;padding-top:18px;border-top:1px solid #e2eef0;color:var(--muted);font-size:13.5px;line-height:1.7}
 
 /* =========================================================
    8. 사랑니 섹션
@@ -749,7 +751,9 @@ table.hours .off{color:#6c7f8f}
         { "@type": "MedicalProcedure", "name": "보철 치료" },
         { "@type": "MedicalProcedure", "name": "턱관절 진료" },
         { "@type": "MedicalProcedure", "name": "이갈이(스플린트) 상담" },
-        { "@type": "MedicalProcedure", "name": "구강 내 소수술(점액낭종 등)" }
+        { "@type": "MedicalProcedure", "name": "구강 내 소수술(점액낭종 등)" },
+        { "@type": "MedicalProcedure", "name": "임신·수유부 치통·사랑니 상담" },
+        { "@type": "MedicalProcedure", "name": "3D 콘빔CT 2차 상담(세컨드 오피니언)" }
       ],
       "paymentAccepted": "현금, 카드, 제로페이",
       "sameAs": [
@@ -879,6 +883,22 @@ table.hours .off{color:#6c7f8f}
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "가능합니다. 당일 발치를 서두르지 않고 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤 편한 날 일정을 잡으실 수 있습니다. 긴장이 심하시면 예약하실 때 미리 말씀해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "임신 중이거나 수유 중인데 치통·사랑니 치료를 받아도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "임신·수유 중에는 치료 시기와 방법을 신중하게 정합니다. 고치과의원은 산모와 아기의 안전을 기준으로 현재 임신 주수(또는 수유 여부), 증상이 급한 정도, 사용할 수 있는 국소마취제와 약물을 확인한 뒤 상담해 드립니다. 예약하실 때 임신 주수나 수유 중이신 점, 복용 중인 약을 미리 말씀해 주시면 진료에 도움이 됩니다. 치료 여부와 시기는 내원 후 구강 상태와 전신 건강 상태를 함께 살펴 결정하며, 개인에 따라 달라질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다른 치과에서 “이상 없다”고 들었는데 2차 상담(세컨드 오피니언)을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 이전에 촬영한 파노라마나 CT가 있으면 함께 확인하고, 필요하면 3D 콘빔CT로 뿌리·신경관·턱뼈 상태를 입체적으로 확인한 뒤 현재 불편한 증상의 원인을 설명해 드립니다. 치료를 서두르지 않고 경과를 지켜보는 편이 나은 경우에는 그렇게 안내합니다. 이전 진단과 다른 소견이 나올 수 있고, 원인 확인을 위해 추가 검사나 진료과 협진이 필요할 수 있습니다."
           }
         },
         {
@@ -1100,7 +1120,18 @@ table.hours .off{color:#6c7f8f}
           <h3>치과가 무서우시다면</h3>
           <p>당일 발치를 서두르지 않습니다. 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤, 편한 날 일정을 잡으실 수 있습니다.</p>
         </article>
+        <article class="niche__item">
+          <span class="niche__tag">임신 · 수유 중</span>
+          <h3>임산부·수유부 치통·사랑니 상담</h3>
+          <p>임신 중이거나 수유 중 치통·사랑니가 걱정되시나요? 산모와 아기의 안전 기준, 치료 시기, 국소마취와 약물 사용 여부를 구강악안면외과 전문의가 먼저 확인한 뒤 상담해 드립니다.</p>
+        </article>
+        <article class="niche__item">
+          <span class="niche__tag">2차 상담</span>
+          <h3>3D 콘빔CT 세컨드 오피니언</h3>
+          <p>다른 치과에서 “이상 없다”고 들었지만 계속 불편하거나, 발치 권유를 한 번 더 확인해 보고 싶을 때. 치료를 서두르지 않고 3D 콘빔CT로 원인부터 확인해 드립니다.</p>
+        </article>
       </div>
+      <p class="niche__note">임신·수유 중 치료 가능 여부와 시기, 2차 상담 결과는 개인의 구강 상태와 전신 건강 상태에 따라 달라지며, 내원 후 진단과 상담을 통해 결정됩니다.</p>
     </div>
   </section>
 
@@ -1466,6 +1497,16 @@ table.hours .off{color:#6c7f8f}
         <details>
           <summary>치과가 무서운데 상담만 먼저 받을 수 있나요?</summary>
           <div class="a"><p>가능합니다. 당일 발치를 서두르지 않고 3D CT 촬영과 원장님 설명만 먼저 들으신 뒤 편한 날 일정을 잡으실 수 있습니다. 긴장이 심하시면 예약하실 때 미리 말씀해 주세요.</p></div>
+        </details>
+
+        <details>
+          <summary>임신 중이거나 수유 중인데 치통·사랑니 치료를 받아도 되나요?</summary>
+          <div class="a"><p>임신·수유 중에는 치료 시기와 방법을 신중하게 정합니다. 고치과의원은 산모와 아기의 안전을 기준으로 현재 임신 주수(또는 수유 여부), 증상이 급한 정도, 사용할 수 있는 국소마취제와 약물을 확인한 뒤 상담해 드립니다. 예약하실 때 임신 주수나 수유 중이신 점, 복용 중인 약을 미리 말씀해 주시면 진료에 도움이 됩니다. 치료 여부와 시기는 내원 후 구강 상태와 전신 건강 상태를 함께 살펴 결정하며, 개인에 따라 달라질 수 있습니다.</p></div>
+        </details>
+
+        <details>
+          <summary>다른 치과에서 “이상 없다”고 들었는데 2차 상담(세컨드 오피니언)을 받을 수 있나요?</summary>
+          <div class="a"><p>가능합니다. 이전에 촬영한 파노라마나 CT가 있으면 함께 확인하고, 필요하면 3D 콘빔CT로 뿌리·신경관·턱뼈 상태를 입체적으로 확인한 뒤 현재 불편한 증상의 원인을 설명해 드립니다. 치료를 서두르지 않고 경과를 지켜보는 편이 나은 경우에는 그렇게 안내합니다. 이전 진단과 다른 소견이 나올 수 있고, 원인 확인을 위해 추가 검사나 진료과 협진이 필요할 수 있습니다.</p></div>
         </details>
 
         <details>
