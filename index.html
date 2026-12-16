@@ -762,8 +762,11 @@ table.hours .off{color:#6c7f8f}
 }
 .sticky-cta__btn--primary:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
 .sticky-cta__num{font-size:12.5px;font-weight:700;letter-spacing:-0.01em;color:var(--muted)}
+.sticky-cta__tel{display:inline-flex;align-items:center;gap:7px}
 @media (max-width:559px){
-  .sticky-cta__num{display:none}
+  .sticky-cta__tel{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.15}
+  .sticky-cta__tel>span:first-child{font-size:14px;font-weight:800}
+  .sticky-cta__num{font-size:11px;letter-spacing:0}
 }
 @media (max-width:430px){
   .sticky-cta__btn{gap:6px;padding:0 8px;font-size:14.5px}
@@ -2090,7 +2093,7 @@ table.hours .off{color:#6c7f8f}
     </a>
     <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="전화 02-2291-9140">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
-      <span>전화</span><span class="sticky-cta__num">02-2291-9140</span>
+      <span class="sticky-cta__tel"><span>전화</span><span class="sticky-cta__num">02-2291-9140</span></span>
     </a>
   </div>
 </nav>
