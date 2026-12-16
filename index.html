@@ -733,20 +733,53 @@ table.hours .off{color:#6c7f8f}
 .copyright{margin-top:22px;font-size:12.5px;color:#7590a6;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
 
 /* =========================================================
-   15. 모바일 하단 고정 바
+   15. 하단 고정 예약 바 (모바일 풀폭 / 데스크톱 플로팅)
    ========================================================= */
-.mobilebar{
-  position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;gap:1px;
-  background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,42,71,.08);
-  padding-bottom:env(safe-area-inset-bottom);
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:120;
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:saturate(180%) blur(10px);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,42,71,.10);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
 }
-.mobilebar a{
-  flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:13px 8px;font-size:15px;font-weight:700;color:var(--navy);text-decoration:none;
+.sticky-cta__inner{display:flex;align-items:stretch;gap:8px;max-width:var(--wrap);margin:0 auto}
+.sticky-cta__btn{
+  flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--navy);font-size:15px;font-weight:800;letter-spacing:-0.03em;
+  text-decoration:none;white-space:nowrap;
+  transition:transform .12s ease, background .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
-.mobilebar a svg{width:18px;height:18px}
-.mobilebar a:hover{text-decoration:none}
-.mobilebar a.is-primary{background:var(--teal);color:#fff}
+.sticky-cta__btn:hover{text-decoration:none;background:var(--bg-soft)}
+.sticky-cta__btn:active{transform:translateY(1px)}
+.sticky-cta__btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.sticky-cta__btn svg{width:17px;height:17px;flex:0 0 auto}
+.sticky-cta__btn--talk{background:var(--mint-soft);border-color:#cde5e3;color:var(--teal-dark)}
+.sticky-cta__btn--talk:hover{background:#e6f2f1}
+.sticky-cta__btn--primary{
+  flex:1.3 1 0;background:var(--teal);border-color:var(--teal);color:#fff;
+  box-shadow:0 6px 16px rgba(13,115,119,.28);
+}
+.sticky-cta__btn--primary:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.sticky-cta__num{font-size:12.5px;font-weight:700;letter-spacing:-0.01em;color:var(--muted)}
+@media (max-width:559px){
+  .sticky-cta__num{display:none}
+}
+@media (max-width:430px){
+  .sticky-cta__btn{gap:6px;padding:0 8px;font-size:14.5px}
+  .sticky-cta__btn--primary{font-size:15px}
+}
+@media (min-width:900px){
+  .sticky-cta{
+    left:50%;right:auto;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);
+    border:1px solid rgba(14,42,71,.10);border-radius:999px;padding:8px;
+    background:rgba(255,255,255,.98);box-shadow:0 16px 40px rgba(14,42,71,.18);
+  }
+  .sticky-cta__inner{max-width:none;gap:6px}
+  .sticky-cta__btn{flex:0 0 auto;height:48px;padding:0 24px;border-radius:999px}
+  .sticky-cta__btn--primary{flex:0 0 auto;padding:0 30px}
+  body{padding-bottom:104px}
+}
 
 /* =========================================================
    15-B. 비교표·비발치 안내 반응형 보정
@@ -779,11 +812,10 @@ table.hours .off{color:#6c7f8f}
   .header .header__cta{display:inline-flex}
   .header__burger,.mobile-nav{display:none!important}
   .footer__top{grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-  .mobilebar{display:none}
   .cta__inner{padding-block:84px}
 }
 @media (max-width:899px){
-  body{padding-bottom:60px}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 }
 @media (max-width:600px){
   .notice__inner{flex-wrap:wrap;gap:6px 10px;padding:10px 16px 12px}
@@ -815,7 +847,7 @@ table.hours .off{color:#6c7f8f}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media print{
-  .header,.mobilebar,.notice,.cta,.footer__links{display:none}
+  .header,.sticky-cta,.notice,.cta,.footer__links{display:none}
   body{font-size:12pt}
 }
 </style>
@@ -2045,16 +2077,22 @@ table.hours .off{color:#6c7f8f}
   </div>
 </footer>
 
-<!-- 모바일 하단 고정 바 -->
-<nav class="mobilebar" aria-label="빠른 예약">
-  <a href="tel:02-2291-9140">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
-    전화
-  </a>
-  <a href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" class="is-primary">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
-    네이버 예약
-  </a>
+<!-- 하단 고정 예약 바 (모바일 풀폭 · 데스크톱 플로팅) -->
+<nav class="sticky-cta" aria-label="빠른 예약·문의">
+  <div class="sticky-cta__inner">
+    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-11.2 6.8L4.5 20l1.4-4.2A7.7 7.7 0 1 1 20.5 11.6Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
+      톡톡 문의
+    </a>
+    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
+      네이버 예약
+    </a>
+    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="전화 02-2291-9140">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
+      <span>전화</span><span class="sticky-cta__num">02-2291-9140</span>
+    </a>
+  </div>
 </nav>
 
 <script>
