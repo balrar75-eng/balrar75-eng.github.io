@@ -1,5 +1,6 @@
 # 고치과의원 공식 홈페이지 robots.txt
 # 배포 도메인: https://balrar75-eng.github.io
+# LLM·AI 검색 안내 문서: https://balrar75-eng.github.io/llms.txt (전체: /llms-full.txt)
 
 User-agent: *
 Allow: /
