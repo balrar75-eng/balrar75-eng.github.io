@@ -528,6 +528,66 @@ strong{font-weight:700;color:var(--navy)}
 }
 
 /* =========================================================
+   8-E. 건강보험 적용 5가지 정리표 (#insurance)
+   ========================================================= */
+.ins__lead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
+.ins__badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal-dark);
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px;
+}
+.ins__lead span{font-size:12.5px;color:var(--muted)}
+.ins__box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.ins-table{width:100%;border-collapse:collapse;font-size:15px}
+.ins-table caption{caption-side:bottom;padding:14px 18px 16px;color:var(--muted);font-size:12.5px;line-height:1.7;text-align:left;border-top:1px solid #eef3f6}
+.ins-table thead th{
+  background:var(--bg-soft);padding:13px 18px;text-align:left;font-size:12.5px;font-weight:800;
+  letter-spacing:.03em;color:var(--muted);white-space:nowrap;border:0;
+}
+.ins-table thead th:last-child{color:var(--teal-dark);text-align:right}
+.ins-table tbody th,.ins-table tbody td{
+  padding:16px 18px;border-top:1px solid #eef3f6;text-align:left;vertical-align:top;line-height:1.65;
+}
+.ins-table tbody th{width:24%;font-weight:800;color:var(--navy);font-size:15px;background:#fcfefe}
+.ins-table tbody th small{display:block;margin-top:3px;font-weight:600;font-size:12px;color:var(--muted);letter-spacing:0}
+.ins-table tbody td{color:#4a5f73;font-size:14px}
+.ins-table tbody td b{color:var(--navy);font-weight:700}
+.ins-table tbody td.ins-rate{width:19%;text-align:right;background:#f6fbfb;white-space:nowrap}
+.ins-rate strong{display:block;font-size:22px;font-weight:800;color:var(--teal-dark);letter-spacing:-.02em;line-height:1.2}
+.ins-rate span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);font-weight:600}
+.ins-note{display:grid;gap:8px;margin-top:14px;padding:16px 18px;background:#fff8f2;border:1px solid #f0dcc9;border-radius:14px}
+.ins-note h3{font-size:14px;font-weight:800;color:#8a522c;letter-spacing:-.01em}
+.ins-note ul{display:grid;gap:6px 20px;grid-template-columns:1fr 1fr}
+.ins-note li{position:relative;padding-left:13px;font-size:13.5px;color:#5b4a3d;line-height:1.6}
+.ins-note li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#d68a5c}
+.ins__foot{margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.75}
+.ins__link{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700}
+.ins__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (max-width:759px){
+  .ins-table{display:flex;flex-direction:column}
+  .ins-table caption{display:block;order:2;padding:14px 16px 16px}
+  .ins-table thead{display:none}
+  .ins-table tbody,.ins-table tr,.ins-table th,.ins-table td{display:block;width:auto}
+  .ins-table tbody tr{padding:16px 16px 14px;border-top:1px solid #eef3f6}
+  .ins-table tbody tr:first-child{border-top:0}
+  .ins-table tbody th{padding:0;background:none;font-size:16px;width:auto}
+  .ins-table tbody th small{display:inline;margin-left:6px;font-size:12px}
+  .ins-table tbody td{padding:8px 0 0;border-top:0;font-size:14px;background:none!important;text-align:left;white-space:normal}
+  .ins-table tbody td::before{
+    content:attr(data-label);display:block;font-size:11.5px;font-weight:800;
+    letter-spacing:.04em;color:var(--muted);margin-bottom:2px;
+  }
+  .ins-table tbody td.ins-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:auto;padding-top:10px;border-top:1px dashed #e4eef0;margin-top:10px}
+  .ins-table tbody td.ins-rate::before{flex:0 0 100%;margin:0;color:var(--teal-dark)}
+  .ins-rate strong{display:inline;font-size:20px}
+  .ins-rate span{display:inline;margin-top:0}
+  .ins-note ul{grid-template-columns:1fr}
+}
+@media (min-width:900px){
+  .ins-table thead th{padding:14px 22px}
+  .ins-table tbody th,.ins-table tbody td{padding:18px 22px}
+}
+
+/* =========================================================
    8-C. 짧은 영상 카드 (9:16)
    ========================================================= */
 figure{margin:0}
@@ -1248,6 +1308,14 @@ table.hours .off{color:#6c7f8f}
             "@type": "Answer",
             "text": "신설동역 10번 출구에서 도보 5분, 상왕십리역에서 도보 10분 거리입니다. 한양대는 2호선 한양대역에서 상왕십리역까지 2정거장(도보 약 10분), 성신여대는 우이신설선 성신여대입구역에서 신설동역까지 2정거장입니다. 고려대(안암)는 6호선 안암역에서 동묘앞역까지 3정거장 뒤 1호선으로 갈아타 신설동역까지 1정거장(10분대)이거나, 안암역에서 마을버스 성북04로 신설동역까지 5분 내외입니다. 종로5가·동대문에서는 1호선으로 2~3정거장입니다. 차로 오시면 텐즈힐몰 지하주차장을 이용하시고 진료 시 2시간 무료 등록을 도와드립니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "건강보험이 적용되는 치과 진료에는 무엇이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스케일링(만 19세 이상 연 1회), 사랑니 발치(단순·매복), 만 18세 이하 실란트(충치 없는 제1·2 큰어금니 교합면, 외래 본인부담 10%), 턱관절 물리치료(측두하악관절자극요법, 신고 실시기관에서 급여 기준 해당 시), 만 65세 이상 임플란트·틀니(임플란트 평생 2개까지, 본인부담률 30% 수준)가 대표적입니다. 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 정확한 적용 여부와 본인부담금은 건강보험 자격과 구강 상태, 심사 기준에 따라 달라질 수 있습니다."
+          }
         }
       ]
     }
@@ -1614,13 +1682,87 @@ table.hours .off{color:#6c7f8f}
     </div>
   </section>
 
+  <!-- ================= 건강보험 적용 5가지 정리표 ================= -->
+  <section class="section" id="insurance" aria-labelledby="insurance-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">NHIS coverage</span>
+        <h2 id="insurance-title">건강보험 적용되는 치과 진료 5가지,<br>한눈에 정리했습니다</h2>
+        <p>스케일링부터 만 65세 이상 임플란트·틀니까지, 건강보험(급여)이 적용되는 대표적인 치과 진료를 표로 정리했습니다. 아래 표의 본인부담률은 일반 건강보험 가입자의 의원급 외래 기준이며, 실제 적용 여부와 금액은 건강보험 자격과 구강 상태, 심사 기준에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <div class="ins__lead">
+        <span class="ins__badge">건강보험 적용 (급여)</span>
+        <span>일반 건강보험 가입자 · 의원급 외래 기준</span>
+      </div>
+
+      <div class="ins__box">
+        <table class="ins-table">
+          <caption>이 표는 일반적인 건강보험 급여 기준을 정리한 진료 정보 안내입니다. 치료 방법·결과·비용에는 개인차가 있으며 부작용이 있을 수 있고, 정확한 진단과 치료는 내원 후 상담과 검사를 통해 결정됩니다. 건강보험 적용 여부와 본인부담금은 환자분의 건강보험 자격·구강 상태·심사 기준에 따라 달라질 수 있습니다.</caption>
+          <thead>
+            <tr>
+              <th scope="col">진료 항목</th>
+              <th scope="col">급여 대상 · 조건</th>
+              <th scope="col">본인부담률</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">스케일링<small>치석제거</small></th>
+              <td data-label="급여 대상 · 조건">만 19세 이상 · 연 1회(매년 1월 1일~12월 31일). 그 해에 받지 않으면 소멸하며 다음 해로 이월되지 않습니다.</td>
+              <td class="ins-rate" data-label="본인부담률"><strong>30%</strong><span>의원급 본인부담</span></td>
+            </tr>
+            <tr>
+              <th scope="row">사랑니 발치<small>단순 · 매복</small></th>
+              <td data-label="급여 대상 · 조건">위치·난이도에 따라 건강보험이 적용됩니다. 3D 콘빔CT도 급여 기준에 해당하면(완전 매복치, 파노라마에서 하치조관·상악동과 겹쳐 보이는 경우 등) 건강보험이 적용됩니다.</td>
+              <td class="ins-rate" data-label="본인부담률"><strong>30%</strong><span>의원급 본인부담</span></td>
+            </tr>
+            <tr>
+              <th scope="row">실란트<small>치아홈메우기</small></th>
+              <td data-label="급여 대상 · 조건">만 18세 이하, 충치 없는 제1·2 큰어금니의 씹는 면(교합면). 치아 1개당 산정하며, 같은 치아에 2년 안에 다시 도포하는 경우는 비급여입니다.</td>
+              <td class="ins-rate" data-label="본인부담률"><strong>10%</strong><span>외래 본인부담</span></td>
+            </tr>
+            <tr>
+              <th scope="row">턱관절 물리치료<small>측두하악관절자극요법</small></th>
+              <td data-label="급여 대상 · 조건">보건복지부·건강보험심사평가원 신고 실시기관에서 턱관절 통증·개구장애 등 급여 기준에 해당하면 건강보험이 적용됩니다.</td>
+              <td class="ins-rate" data-label="본인부담률"><strong>30%</strong><span>의원급 본인부담</span></td>
+            </tr>
+            <tr>
+              <th scope="row">만 65세 이상<small>임플란트 · 틀니</small></th>
+              <td data-label="급여 대상 · 조건">임플란트는 1인당 평생 2개까지(부분 무치악 등 급여 기준 해당 시), 틀니는 급여 기준에 해당하면 건강보험이 적용됩니다. 뼈이식 등 추가 시술은 별도입니다.</td>
+              <td class="ins-rate" data-label="본인부담률"><strong>30%</strong><span>본인부담률</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ins-note">
+        <h3>비급여(전액 본인부담) — 이런 경우는 달라요</h3>
+        <ul>
+          <li>에어플로우 스케일링(착색·미세분말 관리) — 건강보험 스케일링과 별도</li>
+          <li>18세 초과 · 유치·작은어금니 · 이미 충치가 있는 치아의 실란트</li>
+          <li>일반 비급여 임플란트 · 뼈이식 등 추가 시술</li>
+          <li>스케일링 연 1회 초과분 · 사랑니 수면진정(의식하진정)</li>
+        </ul>
+      </div>
+
+      <p class="ins__foot">※ 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 건강보험 자격·구강 상태·심사 기준에 따라 달라질 수 있습니다. 이 안내는 진료 정보 제공 목적으로 작성되었으며, 치료 결과와 비용에는 개인차가 있고 부작용이 있을 수 있어 정확한 진단과 치료는 내원 후 상담과 검사를 통해 결정됩니다.</p>
+      <p><a class="ins__link" href="/insurance-5-guide.png" download>이 정리표를 이미지(PNG, 1080×1350)로 저장하기 →</a></p>
+
+      <div class="ins__cta">
+        <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 연말 잇몸 관리 (건강보험 스케일링 · 치주치료) ================= -->
   <section class="section section--soft" id="yearend" aria-labelledby="yearend-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Year-end gum care</span>
         <h2 id="yearend-title">12월 연말 스케일링과<br>치주치료(잇몸치료) 안내</h2>
-        <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다. 고치과의원은 국민건강보험공단 지정 구강검진기관으로, 12월 31일 마감 전 직장인·지역가입자 국가 구강검진(본인 부담 없음)도 함께 받으실 수 있습니다. 직장인·지역가입자 일반 구강검진은 물론 학생·가족 구강검진도 편안하게 받으실 수 있습니다.</p>
+        <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다. 고치과의원은 국민건강보험공단 지정 구강검진기관으로, 12월 31일 마감 전 직장인·지역가입자 국가 구강검진(본인 부담 없음)도 함께 받으실 수 있습니다. 직장인·지역가입자 일반 구강검진은 물론 학생·가족 구강검진도 편안하게 받으실 수 있습니다. 건강보험이 적용되는 다른 치과 진료는 <a href="#insurance"><b>건강보험 적용 5가지 정리표</b></a>에서 한눈에 보실 수 있습니다.</p>
       </div>
 
       <div class="yearend__grid">
@@ -2143,6 +2285,11 @@ table.hours .off{color:#6c7f8f}
         <details>
           <summary>인근 대학이나 역에서 오는 길은 어떻게 되나요?</summary>
           <div class="a"><p>신설동역 10번 출구에서 도보 5분, 상왕십리역에서 도보 10분 거리입니다. 한양대는 2호선 한양대역에서 상왕십리역까지 2정거장(도보 약 10분), 성신여대는 우이신설선 성신여대입구역에서 신설동역까지 2정거장입니다. 고려대(안암)는 6호선 안암역에서 동묘앞역까지 3정거장 뒤 1호선으로 갈아타 신설동역까지 1정거장(10분대)이거나, 안암역에서 마을버스 성북04로 신설동역까지 5분 내외입니다. 종로5가·동대문에서는 1호선으로 2~3정거장입니다. 차로 오시면 텐즈힐몰 지하주차장을 이용하시고 진료 시 2시간 무료 등록을 도와드립니다.</p></div>
+        </details>
+
+        <details>
+          <summary>건강보험이 적용되는 치과 진료에는 무엇이 있나요?</summary>
+          <div class="a"><p>스케일링(만 19세 이상 연 1회), 사랑니 발치(단순·매복), 만 18세 이하 실란트(충치 없는 제1·2 큰어금니 교합면, 외래 본인부담 10%), 턱관절 물리치료(측두하악관절자극요법, 신고 실시기관에서 급여 기준 해당 시), 만 65세 이상 임플란트·틀니(임플란트 평생 2개까지, 본인부담률 30% 수준)가 대표적입니다. 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 정확한 적용 여부와 본인부담금은 건강보험 자격과 구강 상태, 심사 기준에 따라 달라질 수 있습니다.</p><p><a href="#insurance">건강보험 적용 5가지 정리표 보기 →</a></p></div>
         </details>
       </div>
     </div>
