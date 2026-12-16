@@ -569,6 +569,70 @@ strong{font-weight:700;color:var(--navy)}
 .ins__figure figcaption{margin-top:8px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.65}
 
 /* =========================================================
+   8-G. 10초 치과 건강보험·본인부담 체크기 (#checker)
+   ========================================================= */
+.chk{
+  margin:0 0 22px;padding:22px 22px 20px;background:#fff;
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+}
+.chk__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.chk__badge{
+  display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px;
+}
+.chk__title{font-size:19.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35}
+.chk__sub{margin-top:9px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.chk__step{margin-top:19px}
+.chk__q{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:13px;font-weight:800;color:var(--teal-dark);letter-spacing:.01em}
+.chk__q em{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:19px;height:19px;border-radius:50%;background:var(--teal);color:#fff;
+  font-style:normal;font-size:11px;font-weight:800;
+}
+.chk__opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk__opt{
+  appearance:none;display:block;width:100%;border:1px solid var(--line);background:#fff;
+  border-radius:12px;padding:11px 8px;font-family:inherit;font-size:13.5px;font-weight:700;
+  color:var(--navy);line-height:1.35;text-align:center;cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.chk__opt small{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.chk__opt:hover{border-color:var(--teal);background:var(--mint-soft)}
+.chk__opt:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chk__opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chk__opt[aria-pressed="true"]:hover{background:var(--navy-deep);border-color:var(--navy-deep)}
+.chk__opt[aria-pressed="true"] small{color:rgba(255,255,255,.74)}
+.chk__result{margin-top:20px;padding:18px 18px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg-soft)}
+.chk__result[data-state="covered"]{background:#f1fbfa;border-color:#bfe3e0}
+.chk__result[data-state="uncovered"]{background:#fff8f2;border-color:#f0dcc9}
+.chk__ph{font-size:13.5px;color:var(--muted);line-height:1.7}
+.chk__pick{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--teal-dark)}
+.chk__result[data-state="uncovered"] .chk__pick{color:#8a522c}
+.chk__verdict{
+  display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--teal-dark);
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
+}
+.chk__result[data-state="uncovered"] .chk__verdict{background:#fdeee0;color:#8a522c}
+.chk__rate{margin:9px 0 0;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.22}
+.chk__rate span{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;line-height:1.6}
+.chk__cond{margin:11px 0 0;font-size:13.5px;color:#43566a;line-height:1.75}
+.chk__disc{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+.chk__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.chk__reset{
+  appearance:none;border:0;background:none;padding:6px 2px;font-family:inherit;
+  font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:underline;cursor:pointer;
+}
+.chk__reset:hover{color:var(--teal-dark)}
+@media (max-width:600px){
+  .chk{padding:18px 16px 16px;border-radius:16px}
+  .chk__title{font-size:17.5px}
+  .chk__opts{grid-template-columns:repeat(2,1fr)}
+  .chk__opts--age{grid-template-columns:repeat(3,1fr)}
+  .chk__opt{font-size:12.5px;padding:10px 5px}
+  .chk__rate{font-size:23px}
+}
+
+/* =========================================================
    8-F. 원내 안내 사진 (진료실·장비 #clinic)
    ========================================================= */
 .clinic-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
@@ -976,7 +1040,7 @@ table.hours .off{color:#6c7f8f}
         { "@id": "https://balrar75-eng.github.io/#image-clinic-ct" },
         { "@id": "https://balrar75-eng.github.io/#image-clinic-reception" }
       ],
-      "description": "서울 성동구 상왕십리동 텐즈힐몰 2층에 있는 치과의원. 구강악안면외과 전문의 고세욱 대표원장이 상담부터 진료까지 직접 진료하며, 3D 콘빔CT를 이용한 매복·일반 사랑니 발치 상담, 임플란트(뼈이식·상악동 거상술), 잇몸(치주) 치료, 스케일링과 에어플로우(Airflow) 관리, 실란트(치아홈메우기), 충치·신경 치료, 보철, 턱관절 진료(측두하악관절자극요법 실시기관)를 합니다. 만 18세 이하 실란트와 만 19세 이상 연 1회 스케일링은 건강보험 적용 대상이며, 국민건강보험공단 지정 구강검진기관입니다. 30분 단위 1인 예약제를 중심으로 운영해 예약하신 시간에 맞춘 집중 진료를 지향합니다. 신설동역 10번 출구 도보 5분, 상왕십리역 도보 10분 거리이고 한양대(2호선 2정거장), 고려대(안암 10분대), 성신여대(우이신설선 2정거장), 종로5가·동대문(1호선 2~3정거장)에서 올 수 있습니다. 화·목요일은 20:30까지 야간진료(사전 예약)합니다.",
+      "description": "서울 성동구 상왕십리동 텐즈힐몰 2층에 있는 치과의원. 구강악안면외과 전문의 고세욱 대표원장이 상담부터 진료까지 직접 진료하며, 3D 콘빔CT를 이용한 매복·일반 사랑니 발치 상담, 임플란트(뼈이식·상악동 거상술), 잇몸(치주) 치료, 스케일링과 에어플로우(Airflow) 관리, 실란트(치아홈메우기), 충치·신경 치료, 보철, 턱관절 진료(측두하악관절자극요법 실시기관)를 합니다. 만 18세 이하 실란트와 만 19세 이상 연 1회 스케일링은 건강보험 적용 대상이며, 국민건강보험공단 지정 구강검진기관입니다. 30분 단위 1인 예약제를 중심으로 운영해 예약하신 시간에 맞춘 집중 진료를 지향합니다. 신설동역 10번 출구 도보 5분, 상왕십리역 도보 10분 거리이고 한양대(2호선 2정거장), 고려대(안암 10분대), 성신여대(우이신설선 2정거장), 종로5가·동대문(1호선 2~3정거장)에서 올 수 있습니다. 화·목요일은 20:30까지 야간진료(사전 예약)합니다. 서울페이(서울Pay+)·성동사랑상품권(제로페이) 결제가 가능합니다.",
       "telephone": "+82-2-2291-9140",
       "foundingDate": "2015",
       "medicalSpecialty": "Dentistry",
@@ -1066,7 +1130,7 @@ table.hours .off{color:#6c7f8f}
         { "@type": "MedicalProcedure", "name": "에어플로우(Airflow) 치아 표면 착색 관리" },
         { "@type": "MedicalProcedure", "name": "코골이·수면 중 이 악물기 완화용 구강 내 장치 상담" }
       ],
-      "paymentAccepted": "현금, 카드, 제로페이",
+      "paymentAccepted": "현금, 카드, 제로페이, 서울페이(서울Pay+), 성동사랑상품권(지역화폐)",
       "sameAs": [
         "https://map.naver.com/p/entry/place/36477369",
         "https://blog.naver.com/balrar",
@@ -1366,6 +1430,14 @@ table.hours .off{color:#6c7f8f}
         },
         {
           "@type": "Question",
+          "name": "서울페이(서울Pay+)·성동사랑상품권으로 결제할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 진료비를 현금·카드뿐 아니라 서울페이(서울Pay+)와 성동사랑상품권(지역화폐·제로페이)으로도 결제하실 수 있습니다. 성동사랑상품권은 서울Pay+ 앱의 QR·바코드로 결제하며, 결제 가능 여부와 잔액은 방문 전 전화(02-2291-9140)로 확인하셔도 됩니다. 비급여 진료비는 치료 전에 예상 비용과 필요성을 안내해 드린 뒤 동의하에 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "비급여 진료비는 어떻게 안내받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1507,6 +1579,7 @@ table.hours .off{color:#6c7f8f}
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>3D 콘빔CT</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>30분 1인 예약제</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>지하주차 2시간 무료</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M6.5 14.5h4"/></svg>서울페이·성동사랑상품권</li>
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>종로·동대문 2정거장</li>
         </ul>
         <div class="hero__actions">
@@ -1792,6 +1865,53 @@ table.hours .off{color:#6c7f8f}
         <span class="eyebrow">NHIS coverage</span>
         <h2 id="insurance-title">건강보험 적용되는 치과 진료 5가지,<br>한눈에 정리했습니다</h2>
         <p>스케일링부터 만 65세 이상 임플란트·틀니까지, 건강보험(급여)이 적용되는 대표적인 치과 진료를 표로 정리했습니다. 아래 표의 본인부담률은 일반 건강보험 가입자의 의원급 외래 기준이며, 실제 적용 여부와 금액은 건강보험 자격과 구강 상태, 심사 기준에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <!-- 10초 건강보험·본인부담 체크기 -->
+      <div class="chk" id="checker">
+        <div class="chk__head">
+          <span class="chk__badge">10초 체크</span>
+          <h3 class="chk__title">내 진료, 건강보험 되나요?</h3>
+        </div>
+        <p class="chk__sub">진료 종류와 연령대만 고르시면 건강보험 적용 여부와 본인부담률을 바로 보여드립니다. 일반 건강보험 가입자·의원급 외래 기준입니다.</p>
+
+        <div class="chk__step">
+          <p class="chk__q" id="chkQ1"><em aria-hidden="true">1</em>어떤 진료가 궁금하신가요?</p>
+          <div class="chk__opts" role="group" aria-labelledby="chkQ1" id="chkTreat">
+            <button class="chk__opt" type="button" data-treat="wisdom" aria-pressed="false">사랑니 발치<small>단순 · 매복</small></button>
+            <button class="chk__opt" type="button" data-treat="scaling" aria-pressed="false">스케일링<small>치석제거</small></button>
+            <button class="chk__opt" type="button" data-treat="sealant" aria-pressed="false">실란트<small>치아홈메우기</small></button>
+            <button class="chk__opt" type="button" data-treat="implant" aria-pressed="false">임플란트·틀니<small>보철</small></button>
+            <button class="chk__opt" type="button" data-treat="tmj" aria-pressed="false">턱관절 물리치료<small>측두하악관절자극요법</small></button>
+            <button class="chk__opt" type="button" data-treat="airflow" aria-pressed="false">에어플로우<small>착색 제거</small></button>
+          </div>
+        </div>
+
+        <div class="chk__step">
+          <p class="chk__q" id="chkQ2"><em aria-hidden="true">2</em>연령대를 선택해 주세요</p>
+          <div class="chk__opts chk__opts--age" role="group" aria-labelledby="chkQ2" id="chkAge">
+            <button class="chk__opt" type="button" data-age="u18" aria-pressed="false">만 18세 이하</button>
+            <button class="chk__opt" type="button" data-age="a19" aria-pressed="false">만 19~64세</button>
+            <button class="chk__opt" type="button" data-age="o65" aria-pressed="false">만 65세 이상</button>
+          </div>
+        </div>
+
+        <div class="chk__result" id="chkResult" data-state="idle" role="status" aria-live="polite">
+          <p class="chk__ph" id="chkPh">진료와 연령대를 차례로 선택하시면 결과가 여기에 표시됩니다.</p>
+          <div id="chkBody" hidden>
+            <p class="chk__pick" id="chkPick">사랑니 발치 · 만 19~64세</p>
+            <span class="chk__verdict" id="chkVerdict">건강보험 적용</span>
+            <p class="chk__rate" id="chkRate">본인부담 30%<span>일반 건강보험 가입자 · 의원급 외래 기준</span></p>
+            <p class="chk__cond" id="chkCond"></p>
+            <p class="chk__disc">정확한 급여 적용과 비용은 내원 후 검사·상담을 통해 결정됩니다. 본인부담률은 건강보험 자격·구강 상태·심사 기준에 따라 달라질 수 있습니다.</p>
+            <div class="chk__actions">
+              <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약하기</a>
+              <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+              <button class="chk__reset" type="button" id="chkReset">다시 선택하기</button>
+            </div>
+          </div>
+        </div>
+        <p class="chk__disc" style="margin-top:12px">이 체크기는 일반적인 건강보험 급여 기준을 안내하는 자료이며, 진단이나 비용을 확정하지 않습니다. 치료 결과와 비용에는 개인차가 있고 부작용이 있을 수 있습니다.</p>
       </div>
 
       <div class="ins__lead">
@@ -2153,6 +2273,7 @@ table.hours .off{color:#6c7f8f}
             <li><b>카카오톡 채널</b>증상·상담 문의를 남겨 주세요.</li>
             <li><b>전화</b>02-2291-9140으로 예약·변경 가능합니다.</li>
             <li><b>네이버 톡톡</b>전화 통화가 부담되시면 네이버 톡톡 채팅으로만 사진·증상 문의도 가능합니다.</li>
+            <li><b>결제</b>현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b>으로도 결제하실 수 있습니다.</li>
           </ul>
           <div class="book-card__btns">
             <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
@@ -2196,6 +2317,10 @@ table.hours .off{color:#6c7f8f}
             <li class="way__item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M9 6.5V4.5h6v2M3.5 11h17"/></svg>
               <span><b>주차</b> · 텐즈힐몰 지하주차장, 진료 시 <b>2시간 무료 주차 등록</b> 지원</span>
+            </li>
+            <li class="way__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M6.5 14.5h4"/></svg>
+              <span><b>결제</b> · 현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b> 결제 가능</span>
             </li>
             <li class="way__item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-4.6 7-10a7 7 0 1 0-14 0c0 5.4 7 10 7 10Z"/><circle cx="12" cy="11" r="2.6"/></svg>
@@ -2272,6 +2397,7 @@ table.hours .off{color:#6c7f8f}
         <p>사랑니 상담, 임플란트 상담, 스케일링 예약까지. 편한 방법으로 문의해 주세요.</p>
         <p class="cta__save">네이버 지도에서 ‘고치과의원’을 <b>저장(⭐)</b>해 두시면 화·목 야간진료 시간과 위치 확인이 편합니다.</p>
         <p class="cta__save">전화 통화가 부담되시면 <b>네이버 톡톡 채팅</b>으로만 사진·증상 문의도 가능합니다.</p>
+        <p class="cta__save">진료비는 현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b>으로도 결제하실 수 있습니다.</p>
       </div>
       <div class="cta__btns">
         <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
@@ -2392,6 +2518,11 @@ table.hours .off{color:#6c7f8f}
         </details>
 
         <details>
+          <summary>서울페이(서울Pay+)·성동사랑상품권으로 결제할 수 있나요?</summary>
+          <div class="a"><p>네. 진료비를 현금·카드뿐 아니라 <b>서울페이(서울Pay+)와 성동사랑상품권(지역화폐·제로페이)</b>으로도 결제하실 수 있습니다. 성동사랑상품권은 서울Pay+ 앱의 QR·바코드로 결제하며, 결제 가능 여부와 잔액은 방문 전 전화(02-2291-9140)로 확인하셔도 됩니다. 비급여 진료비는 치료 전에 예상 비용과 필요성을 안내해 드린 뒤 동의하에 진행합니다.</p></div>
+        </details>
+
+        <details>
           <summary>비급여 진료비는 어떻게 안내받을 수 있나요?</summary>
           <div class="a"><p>비급여 진료비는 의료법에 따라 투명하게 고지하고 있으며, 원내에 게시된 비급여 진료비용을 확인하실 수 있습니다. 치료 전에 예상 비용과 필요한 이유를 충분히 설명드리고 동의를 받은 뒤 진행하며, 치료 범위나 상태에 따라 비용이 달라질 수 있는 경우에는 진행 전에 다시 안내해 드립니다. 궁금하신 항목은 전화(02-2291-9140)나 내원 시 편하게 문의해 주세요.</p></div>
         </details>
@@ -2473,6 +2604,7 @@ table.hours .off{color:#6c7f8f}
           <span>서울특별시 성동구 마장로 137, 텐즈힐몰 2층 122·123호</span>
           <span>전화 <b>02-2291-9140</b></span>
           <span>진료시간 월·금 10:00–19:00 / 화·목 10:00–20:30 / 토 10:00–14:00</span>
+          <span>결제 현금·카드 · 서울페이(서울Pay+) · 성동사랑상품권(제로페이)</span>
         </div>
       </div>
     </div>
@@ -2567,6 +2699,164 @@ table.hours .off{color:#6c7f8f}
         if (!notice.querySelector(".notice__inner")) { notice.parentNode.removeChild(notice); }
       });
     }
+  }
+})();
+</script>
+
+<script>
+/* 10초 치과 건강보험·본인부담 체크기 */
+(function () {
+  "use strict";
+
+  var box = document.getElementById("chkResult");
+  if (!box) { return; }
+
+  var body = document.getElementById("chkBody");
+  var ph = document.getElementById("chkPh");
+  var elPick = document.getElementById("chkPick");
+  var elVerdict = document.getElementById("chkVerdict");
+  var elRate = document.getElementById("chkRate");
+  var elCond = document.getElementById("chkCond");
+  var reset = document.getElementById("chkReset");
+  var treatBtns = document.querySelectorAll("#chkTreat .chk__opt");
+  var ageBtns = document.querySelectorAll("#chkAge .chk__opt");
+
+  var BASE = "일반 건강보험 가입자 · 의원급 외래 기준";
+
+  var AGE_LABEL = { u18: "만 18세 이하", a19: "만 19~64세", o65: "만 65세 이상" };
+
+  var DATA = {
+    wisdom: {
+      name: "사랑니 발치",
+      all: {
+        ok: true, rate: "30%",
+        cond: "위치·난이도에 따라 급여 여부와 산정 방식이 달라집니다. 완전 매복치, 파노라마에서 하치조관·상악동과 겹쳐 보이는 경우 등 급여 기준에 해당하면 3D 콘빔CT도 건강보험이 적용됩니다."
+      }
+    },
+    scaling: {
+      name: "스케일링",
+      all: {
+        ok: true, rate: "30%",
+        cond: "만 19세 이상 연 1회(매년 1월 1일~12월 31일)가 급여 대상입니다. 그해에 받지 않으시면 소멸하며 다음 해로 이월되지 않습니다."
+      },
+      u18: {
+        ok: false,
+        cond: "건강보험 스케일링은 만 19세 이상이 대상이며, 만 18세 이하는 급여가 적용되지 않습니다. 치석 제거는 비급여로 진행하고, 잇몸 상태에 따라 치주치료 상담이 필요할 수 있습니다."
+      }
+    },
+    sealant: {
+      name: "실란트(치아홈메우기)",
+      all: {
+        ok: false,
+        cond: "만 18세 이하가 급여 대상입니다. 18세 초과, 유치·작은어금니 등 다른 치아, 이미 충치가 있는 치아의 실란트는 비급여입니다."
+      },
+      u18: {
+        ok: true, rate: "10%",
+        cond: "충치가 없는 제1·2 큰어금니의 씹는 면(교합면)에 시행할 때 치아 1개당 적용됩니다. 같은 치아에 2년 안에 다시 도포하는 경우는 비급여입니다."
+      }
+    },
+    implant: {
+      name: "임플란트·틀니",
+      all: {
+        ok: false,
+        cond: "건강보험 임플란트·틀니는 만 65세 이상이 급여 대상입니다. 그 외 연령은 일반(비급여) 임플란트로 상담하며, 뼈이식 등 추가 시술은 별도입니다."
+      },
+      o65: {
+        ok: true, rate: "30%",
+        cond: "임플란트는 1인당 평생 2개까지(부분 무치악 등 급여 기준 해당 시), 틀니는 급여 기준에 해당하면 적용됩니다. 뼈이식 등 추가 시술은 별도입니다."
+      }
+    },
+    tmj: {
+      name: "턱관절 물리치료",
+      all: {
+        ok: true, rate: "30%",
+        cond: "측두하악관절자극요법 신고 실시기관으로, 턱관절 통증·개구장애 등 급여 기준에 해당하면 건강보험이 적용됩니다. 검사 결과와 치료 방법·횟수에 따라 달라질 수 있습니다."
+      }
+    },
+    airflow: {
+      name: "에어플로우(착색 제거)",
+      all: {
+        ok: false,
+        cond: "에어플로우는 착색·미세 치태 관리를 위한 비급여 진료로, 건강보험 스케일링(치석제거)과 별도로 진행됩니다."
+      }
+    }
+  };
+
+  var curTreat = null;
+  var curAge = null;
+  var shown = false;
+
+  function setPressed(list, key, attr) {
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i].getAttribute(attr);
+      list[i].setAttribute("aria-pressed", v === key ? "true" : "false");
+    }
+  }
+
+  function render() {
+    if (!curTreat || !curAge) { return; }
+    var t = DATA[curTreat];
+    if (!t) { return; }
+    var res = t[curAge] || t.all;
+    if (!res) { return; }
+
+    box.setAttribute("data-state", res.ok ? "covered" : "uncovered");
+    elPick.textContent = t.name + " · " + AGE_LABEL[curAge];
+    elVerdict.textContent = res.ok ? "건강보험 적용" : "건강보험 미적용";
+    if (res.ok) {
+      elRate.innerHTML = "본인부담 " + res.rate + "<span>" + BASE + "</span>";
+    } else {
+      elRate.innerHTML = "비급여(전액 본인부담)<span>건강보험 급여 대상이 아닙니다 · " + BASE + "</span>";
+    }
+    elCond.textContent = res.cond;
+
+    ph.hidden = true;
+    body.hidden = false;
+
+    if (!shown) {
+      shown = true;
+      if (window.innerWidth < 760 && box.scrollIntoView) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  }
+
+  function clearAll() {
+    curTreat = null;
+    curAge = null;
+    shown = false;
+    setPressed(treatBtns, null, "data-treat");
+    setPressed(ageBtns, null, "data-age");
+    box.setAttribute("data-state", "idle");
+    body.hidden = true;
+    ph.hidden = false;
+    ph.textContent = "진료와 연령대를 차례로 선택하시면 결과가 여기에 표시됩니다.";
+  }
+
+  for (var i = 0; i < treatBtns.length; i++) {
+    treatBtns[i].addEventListener("click", function () {
+      curTreat = this.getAttribute("data-treat");
+      setPressed(treatBtns, curTreat, "data-treat");
+      if (!curAge) { ph.textContent = "\"" + DATA[curTreat].name + "\" 선택 · 연령대를 선택하시면 결과를 보여드립니다."; }
+      render();
+    });
+  }
+
+  for (var j = 0; j < ageBtns.length; j++) {
+    ageBtns[j].addEventListener("click", function () {
+      curAge = this.getAttribute("data-age");
+      setPressed(ageBtns, curAge, "data-age");
+      if (!curTreat) { ph.textContent = "연령대 선택 완료 · 진료 종류를 고르시면 결과를 보여드립니다."; }
+      render();
+    });
+  }
+
+  if (reset) {
+    reset.addEventListener("click", function () {
+      clearAll();
+      var first = document.querySelector("#chkTreat .chk__opt");
+      if (first) { first.focus(); }
+    });
   }
 })();
 </script>
