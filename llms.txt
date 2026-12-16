@@ -66,6 +66,9 @@
 - [대표원장](https://balrar75-eng.github.io/#doctor): 고세욱 대표원장 소개
 - [진료시간](https://balrar75-eng.github.io/#hours): 요일별 진료시간
 - [오시는 길](https://balrar75-eng.github.io/#location): 위치·교통·주차
+- [발치 후 주의사항 · 실란트 · 턱관절 자가체크](https://balrar75-eng.github.io/care/): 사랑니 발치 후 주의사항·식사 가이드, 어린이·학생 실란트 건강보험 10% 체크, 턱관절 간단 자가체크
+- [교정치과 원장님용 사랑니 의뢰·회송 안내](https://balrar75-eng.github.io/refer/): 구강악안면외과 전문의 직접 발치, 3D 콘빔CT, 30분 1인 예약제, 책임 회송 원칙
+- [English Dentist Guide](https://balrar75-eng.github.io/en/): 한양대·고려대·성신여대·왕십리·신설동 외국인 유학생·거주자용 영문 안내
 - [자주 묻는 질문](https://balrar75-eng.github.io/#faq): 자주 묻는 질문과 답변
 - [전체 안내(llms-full.txt)](https://balrar75-eng.github.io/llms-full.txt): 진료 안내와 자주 묻는 질문 전체 텍스트
 

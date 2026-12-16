@@ -126,6 +126,12 @@
 - [인스타그램](https://www.instagram.com/balrar/): 진료 정보·릴스
 - [스레드](https://www.threads.com/@balrar): 진료 정보
 
+## 상황별 안내 페이지
+
+- [발치 후 주의사항 · 실란트 · 턱관절 자가체크](https://balrar75-eng.github.io/care/): 사랑니 발치 후 주의사항(빨대·흡연·음주·사우나·무리한 양치, 지혈 거즈 1~2시간, 얼음찜질 48시간 내, 당일~3일차 추천 식사), 어린이·학생 실란트 건강보험 10% 체크(만 18세 이하, 충치 없는 제1·2 큰어금니 교합면, 외래 본인부담 10%, 2년 내 재도포 비급여), 턱관절 간단 자가체크(참고용)
+- [교정치과 원장님용 사랑니 의뢰·회송 안내](https://balrar75-eng.github.io/refer/): 구강악안면외과 전문의 고세욱 대표원장 직접 발치, 3D 콘빔CT 정밀진단, 매복·과잉치·교정 전 발치 30분 1인 예약제, 의뢰하신 발치 진료만 완료 후 원 교정치과로 즉시 회송(타 진료 유도 없음)
+- [English Dentist Guide](https://balrar75-eng.github.io/en/): English guide near Hanyang Univ. & Korea Univ. (Wangsimni · Sinseol-dong) — services, NHIS, 30-minute 1-on-1 appointments, hours, directions, FAQ
+
 ## English-friendly 안내
 
 - English-friendly Dental Clinic near Hanyang Univ. — Wangsimni · Sangwangsimni, Tenxhill Mall 2F, Seongdong-gu, Seoul.
