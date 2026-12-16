@@ -77,6 +77,7 @@
 - [연말 스케일링·치주치료](https://balrar75-eng.github.io/#yearend): 건강보험 스케일링·잇몸치료 안내
 - [건강보험 적용 5가지 정리표](https://balrar75-eng.github.io/#insurance): 스케일링·사랑니 발치·실란트·턱관절 물리치료·만 65세 이상 임플란트·틀니 급여 기준과 비급여 구분
 - [10초 건강보험·본인부담 체크기](https://balrar75-eng.github.io/#checker): 진료 종류와 연령대를 고르면 건강보험 적용 여부·본인부담률(10%·30%·비급여)을 바로 확인
+- [3초 치과 유형 테스트](https://balrar75-eng.github.io/#quiz): 3문항(예약 계기·가장 걱정되는 것·지금 궁금한 진료)만 고르면 4가지 성향(안심·통증 배려형 / 스피드·당일 해결형 / 꼼꼼·예방 관리형 / 야간·퇴근 후 맞춤형)과 성향별 안심 포인트·예약 버튼 안내
 - [대표원장](https://balrar75-eng.github.io/#doctor): 고세욱 대표원장 소개
 - [진료시간](https://balrar75-eng.github.io/#hours): 요일별 진료시간
 - [오시는 길](https://balrar75-eng.github.io/#location): 위치·교통·주차

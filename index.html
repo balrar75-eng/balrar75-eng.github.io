@@ -633,6 +633,92 @@ strong{font-weight:700;color:var(--navy)}
 }
 
 /* =========================================================
+   8-H. 3초 치과 유형 테스트 (#quiz)
+   ========================================================= */
+.quiz{
+  padding:26px 22px 22px;border-radius:24px;
+  background:linear-gradient(180deg,#f8fcfc,#eef7f6);
+  border:1px solid #d8ebe9;box-shadow:var(--shadow-sm);
+}
+.quiz__head{max-width:640px}
+.quiz__badge{
+  display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px;
+}
+.quiz__title{margin-top:12px;font-size:clamp(22px,3vw,30px)}
+.quiz__sub{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.quiz__bar{display:flex;align-items:center;gap:10px;margin-top:20px}
+.quiz__bar span{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--teal-dark)}
+.quiz__dots{display:flex;gap:6px}
+.quiz__dots i{display:block;width:26px;height:6px;border-radius:999px;background:#cbe3e1;transition:background-color .2s ease}
+.quiz__dots i.is-on{background:var(--teal)}
+.qz-step{margin-top:14px;max-width:800px}
+.qz-q{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:800;color:var(--navy);line-height:1.4}
+.qz-q em{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+  font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+}
+.qz-opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.qz-opt{
+  appearance:none;display:grid;gap:3px;width:100%;border:1px solid #d5e5e4;background:#fff;
+  border-radius:14px;padding:14px 16px;font-family:inherit;text-align:left;cursor:pointer;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.qz-opt b{font-size:15px;font-weight:800;color:var(--navy);line-height:1.4}
+.qz-opt small{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.qz-opt:hover{border-color:var(--teal);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.qz-opt:focus-visible{outline:3px solid #2aa5a9;outline-offset:2px}
+.qz-back{
+  appearance:none;border:0;background:none;padding:10px 2px 0;font-family:inherit;
+  font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:underline;cursor:pointer;
+}
+.qz-back:hover{color:var(--teal-dark)}
+.quiz__foot{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+.qz-result{
+  margin-top:16px;padding:22px 20px 20px;border-radius:20px;max-width:920px;
+  background:linear-gradient(150deg,var(--navy),#143b5d 60%,#12505c);color:#fff;
+  box-shadow:0 14px 34px rgba(10,31,54,.22);
+}
+.qz-result__tag{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#bfe9e6;
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+}
+.qz-result__emoji{display:block;margin-top:14px;font-size:32px;line-height:1}
+.qz-result__name{margin-top:6px;font-size:clamp(21px,2.6vw,25px);color:#fff;letter-spacing:-.02em}
+.qz-result__lead{margin-top:10px;font-size:14.5px;line-height:1.75;color:#d6eeee;max-width:62ch}
+.qz-result__points{display:grid;gap:8px;margin-top:14px;max-width:74ch}
+.qz-result__points li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.7;color:#c6dceb}
+.qz-result__points li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#7fd0c6}
+.qz-result__points a{color:#9fe7de;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.qz-result__points a:hover{color:#fff}
+.qz-result__interest{margin-top:15px;padding:12px 14px;border:1px dashed rgba(255,255,255,.3);border-radius:12px;font-size:13.5px;line-height:1.7;color:#d6eeee}
+.qz-result__interest b{color:#fff}
+.qz-result__interest a{color:#9fe7de;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.qz-result__interest a:hover{color:#fff}
+.qz-result__memo{margin-top:12px;padding-left:12px;border-left:3px solid rgba(127,208,198,.55);font-size:13px;line-height:1.7;color:#bcd5e5}
+.qz-result__cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qz-result__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.qz-share{
+  appearance:none;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+}
+.qz-share:hover{background:rgba(255,255,255,.2)}
+.qz-again{
+  appearance:none;border:0;background:none;padding:8px 2px;font-family:inherit;
+  font-size:12.5px;font-weight:700;color:#a8c4d6;text-decoration:underline;cursor:pointer;
+}
+.qz-again:hover{color:#fff}
+.qz-result__note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:11.5px;line-height:1.65;color:#8fb0c4}
+.hero__quiz{margin-top:14px}
+.hero__quiz a{font-size:14px;font-weight:800;color:var(--teal-dark)}
+@media (min-width:640px){
+  .quiz{padding:32px 30px 26px}
+  .qz-opts{grid-template-columns:1fr 1fr}
+  .qz-result{padding:26px 26px 22px}
+}
+
+/* =========================================================
    8-F. 원내 안내 사진 (진료실·장비 #clinic)
    ========================================================= */
 .clinic-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
@@ -1554,6 +1640,7 @@ table.hours .off{color:#6c7f8f}
       <li><a href="#hours">진료시간</a></li>
       <li><a href="#location">오시는 길</a></li>
       <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#quiz">3초 유형 테스트</a></li>
       <li><a href="tel:02-2291-9140">전화 예약 02-2291-9140</a></li>
     </ul>
   </div>
@@ -1593,6 +1680,7 @@ table.hours .off{color:#6c7f8f}
           </a>
         </div>
         <p class="hero__note">화·목요일은 20:30까지 야간진료 · 사전 예약 환자에 한해 운영</p>
+        <p class="hero__quiz"><a href="#quiz">3초 치과 유형 테스트 해보기 →</a></p>
       </div>
 
       <aside class="hours-card" aria-labelledby="hours-card-title">
@@ -1981,6 +2069,56 @@ table.hours .off{color:#6c7f8f}
       <div class="ins__cta">
         <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
         <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3초 치과 유형 테스트 ================= -->
+  <section class="section" id="quiz" aria-labelledby="quiz-title">
+    <div class="wrap">
+      <div class="quiz">
+        <div class="quiz__head">
+          <span class="quiz__badge">3문항 · 클릭 3번</span>
+          <h2 class="quiz__title" id="quiz-title">3초 치과 유형 테스트</h2>
+          <p class="quiz__sub">치과 예약 버튼을 누르기까지의 마음, 치과에서 가장 걱정되는 것, 지금 가장 궁금한 진료 — 세 가지만 골라 주세요. 내 성향에 맞는 유형과 안심 포인트, 미리 준비하실 것을 보여드립니다.</p>
+        </div>
+
+        <div class="quiz__bar">
+          <span id="qzCount">1 / 3</span>
+          <div class="quiz__dots" id="qzDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+        </div>
+
+        <div class="quiz__stage">
+          <div class="qz-step" data-step="0">
+            <p class="qz-q" id="qzQ1"><em aria-hidden="true">Q1</em>치과 예약 버튼을 누르기까지?</p>
+            <div class="qz-opts" role="group" aria-labelledby="qzQ1">
+              <button class="qz-opt" type="button" data-q="0" data-a="now"><b>아파서 참다 참다 검색함</b><small>증상이 생기고 나서야 찾는 편</small></button>
+              <button class="qz-opt" type="button" data-q="0" data-a="plan"><b>예방·체크 차원에서 미리 찾음</b><small>아프기 전에 미리 챙기는 편</small></button>
+            </div>
+          </div>
+
+          <div class="qz-step" data-step="1" hidden>
+            <p class="qz-q" id="qzQ2"><em aria-hidden="true">Q2</em>치과에서 제일 걱정되는 건?</p>
+            <div class="qz-opts" role="group" aria-labelledby="qzQ2">
+              <button class="qz-opt" type="button" data-q="1" data-a="fear"><b>마취 주사 · 통증 · 소리</b><small>치료 중 아픈 것·소리가 걱정</small></button>
+              <button class="qz-opt" type="button" data-q="1" data-a="time"><b>오래 기다리거나 여러 번 가는 것</b><small>대기·방문 횟수가 부담</small></button>
+            </div>
+            <button class="qz-back" type="button">← 이전 질문</button>
+          </div>
+
+          <div class="qz-step" data-step="2" hidden>
+            <p class="qz-q" id="qzQ3"><em aria-hidden="true">Q3</em>지금 가장 궁금한 건?</p>
+            <div class="qz-opts" role="group" aria-labelledby="qzQ3">
+              <button class="qz-opt" type="button" data-q="2" data-a="urgent"><b>사랑니 · 급한 통증</b><small>지금 불편한 곳부터 확인</small></button>
+              <button class="qz-opt" type="button" data-q="2" data-a="routine"><b>스케일링 · 검진 · 임플란트</b><small>미리 챙기고 싶은 진료</small></button>
+            </div>
+            <button class="qz-back" type="button">← 이전 질문</button>
+          </div>
+
+          <div class="qz-result" id="qzResult" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <p class="quiz__foot">이 테스트는 재미로 보는 성향 안내이며, 진단이나 치료 방법을 정하지 않습니다. 실제 치료는 내원 후 검사와 상담으로 결정됩니다.</p>
       </div>
     </div>
   </section>
@@ -2590,6 +2728,7 @@ table.hours .off{color:#6c7f8f}
         <h4 class="footer__h4b">안내 페이지</h4>
         <div class="footer__links">
           <a href="/#clinic">진료실·장비</a>
+          <a href="/#quiz">3초 치과 유형 테스트</a>
           <a href="/care/">발치 후 주의사항 · 자가체크</a>
           <a href="/refer/">교정치과 의뢰·회송</a>
           <a href="/en/">English Guide</a>
@@ -2858,6 +2997,208 @@ table.hours .off{color:#6c7f8f}
       if (first) { first.focus(); }
     });
   }
+})();
+</script>
+
+<script>
+/* 3초 치과 유형 테스트 — 3문항(클릭 3번) → 유형 결과 */
+(function () {
+  "use strict";
+
+  var quiz = document.getElementById("quiz");
+  var box = document.getElementById("qzResult");
+  if (!quiz || !box) { return; }
+
+  var steps = quiz.querySelectorAll(".qz-step");
+  var dots = quiz.querySelectorAll("#qzDots i");
+  var count = document.getElementById("qzCount");
+
+  var TYPES = {
+    shield: {
+      emoji: "\ud83d\udee1\ufe0f",
+      name: "안심·통증 배려형",
+      lead: "치료보다 ‘아픈 것’이 먼저 걱정되는 유형이에요. 마취 전 도포와 천천히 진행으로 시작하고, 30분 1인 단독 진료라 눈치 보지 않고 원장님께 바로 말씀하실 수 있어요.",
+      points: [
+        "예약할 때 ‘주사·소리가 걱정된다’고 한마디만 미리 말씀해 주세요. 진료 중에도 언제든 알려 주시면 됩니다.",
+        "사랑니는 3D 콘빔CT로 위치와 신경관과의 거리를 먼저 확인한 뒤 발치 계획을 세웁니다.",
+        "발치 당일 피해야 할 것과 식사 가이드는 <a href=\"/care/\">발치 후 주의사항</a>에 정리해 두었어요."
+      ]
+    },
+    speed: {
+      emoji: "\u26a1",
+      name: "스피드·당일 해결형",
+      lead: "빨리 해결하고 싶은 마음이 큰 유형이에요. 3D 콘빔CT로 위치·신경관을 확인한 뒤 당일 매복 사랑니 발치 상담이 가능하고, 30분 1인 예약제로 대기 부담을 줄입니다.",
+      points: [
+        "급한 통증이 있으면 진료 시간에 전화(02-2291-9140)로 오늘 가능한 시간을 먼저 확인하실 수 있어요.",
+        "예약 없이 방문하시면 대기가 길어질 수 있어, 네이버 예약이나 전화 예약을 권합니다.",
+        "발치 가능 여부와 방법은 사랑니 위치·염증 상태에 따라 달라서, 내원 후 검사와 상담으로 결정됩니다."
+      ]
+    },
+    care: {
+      emoji: "\ud83c\udf3f",
+      name: "꼼꼼·예방 관리형",
+      lead: "필요한 치료만 차분히 받고 싶은 유형이에요. 과잉진료 없이 꼭 필요한 치료만 먼저 안내하며, 건강보험 스케일링·치주 관리를 차근차근 챙겨드려요.",
+      points: [
+        "치료 전에 왜 필요한지, 비용과 건강보험 적용 여부를 함께 설명드립니다.",
+        "스케일링은 만 19세 이상 연 1회 건강보험이 적용됩니다(12월 31일까지, 다음 해로 이월되지 않음).",
+        "주사·소리가 걱정되시면 마취 전 도포와 천천히 진행으로 안내해 드립니다.",
+        "<a href=\"#checker\">10초 건강보험 체크기</a>에서 내 진료의 본인부담률을 먼저 확인해 보세요."
+      ]
+    },
+    night: {
+      emoji: "\ud83c\udf19",
+      name: "야간·퇴근 후 맞춤형",
+      lead: "직장·학업 일정 때문에 시간 맞추기가 어려운 유형이에요. 화·목 밤 8시 30분 야간진료(사전 예약)와 토요일 진료로 스케줄에 맞춰 오실 수 있어요.",
+      points: [
+        "야간진료는 사전 예약 환자에 한해 운영합니다. 네이버 예약이나 전화로 가능한 시간을 확인해 주세요.",
+        "토요일은 10:00~14:00, 점심시간 없이 진료합니다. 수·일요일과 공휴일은 휴무예요.",
+        "텐즈힐몰 지하주차장을 이용하시면 진료 시 2시간 무료 등록을 도와드립니다."
+      ]
+    }
+  };
+
+  /* Q2(걱정) × Q3(궁금한 진료) → 4가지 유형 */
+  var MAP = { "fear|urgent": "shield", "time|urgent": "speed", "fear|routine": "care", "time|routine": "night" };
+
+  var LINK = {
+    urgent: { name: "사랑니·급한 통증", label: "매복 사랑니·3D 콘빔CT 안내 보기", href: "#wisdom" },
+    routine: { name: "스케일링·검진·임플란트", label: "건강보험 적용 5가지 정리표 보기", href: "#insurance" }
+  };
+
+  var MEMO = {
+    now: "증상이 생겨서 찾으셨다면, 진료 시간 내 전화(02-2291-9140)로 오늘 가능한 시간을 먼저 확인해 보세요. 통증이 심할 때는 미루지 마시고 상담받으시길 권합니다.",
+    plan: "미리 챙기시는 편이라면, 12월 31일 전 건강보험 스케일링과 국가 구강검진을 함께 챙겨 보세요."
+  };
+
+  var ans = [null, null, null];
+  var step = 0;
+  var done = false;
+  var lastType = null;
+
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); }
+    } catch (err) { /* 통계 실패는 무시 */ }
+  }
+
+  function paint() {
+    for (var i = 0; i < steps.length; i++) {
+      if (i === step && !done) { steps[i].removeAttribute("hidden"); }
+      else { steps[i].setAttribute("hidden", ""); }
+    }
+    if (done) { box.removeAttribute("hidden"); }
+    else { box.setAttribute("hidden", ""); box.innerHTML = ""; }
+    if (count) { count.textContent = done ? "결과" : (step + 1) + " / 3"; }
+    for (var d = 0; d < dots.length; d++) {
+      if (done || d <= step) { dots[d].classList.add("is-on"); }
+      else { dots[d].classList.remove("is-on"); }
+    }
+  }
+
+  function render() {
+    var key = MAP[ans[1] + "|" + ans[2]];
+    var t = TYPES[key];
+    if (!t) { return; }
+    lastType = key;
+    var link = LINK[ans[2]];
+    var html = [];
+    html.push('<p class="qz-result__tag">나의 치과 유형</p>');
+    html.push('<span class="qz-result__emoji" aria-hidden="true">' + t.emoji + '</span>');
+    html.push('<h3 class="qz-result__name">' + t.name + '</h3>');
+    html.push('<p class="qz-result__lead">' + t.lead + '</p>');
+    html.push('<ul class="qz-result__points">');
+    for (var i = 0; i < t.points.length; i++) { html.push('<li>' + t.points[i] + '</li>'); }
+    html.push('</ul>');
+    html.push('<p class="qz-result__interest">지금 궁금하신 <b>' + link.name + '</b> → <a href="' + link.href + '">' + link.label + '</a></p>');
+    html.push('<p class="qz-result__memo">' + MEMO[ans[0]] + '</p>');
+    html.push('<div class="qz-result__cta">'
+      + '<a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약하기</a>'
+      + '<a class="btn btn--onDark btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>'
+      + '</div>');
+    html.push('<div class="qz-result__foot">'
+      + '<button class="qz-share" type="button" id="qzShare">결과 공유하기</button>'
+      + '<button class="qz-again" type="button" id="qzAgain">다시 하기</button>'
+      + '</div>');
+    html.push('<p class="qz-result__note">30분 1인 예약제 · 구강악안면외과 전문의 직접 진료 기준으로 안내해 드립니다. 이 테스트는 재미로 보는 성향 안내이며, 치료 방법과 결과는 구강 상태에 따라 달라질 수 있습니다.</p>');
+    box.innerHTML = html.join("");
+  }
+
+  function reset() {
+    ans = [null, null, null];
+    step = 0;
+    done = false;
+    paint();
+    var first = quiz.querySelector(".qz-step .qz-opt");
+    if (first) { first.focus(); }
+  }
+
+  function copyFallback(text, ok) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); ok(); } catch (err) { /* 복사 불가 시 무시 */ }
+    document.body.removeChild(ta);
+  }
+
+  function share() {
+    var t = TYPES[lastType];
+    if (!t) { return; }
+    var text = "내 치과 유형은 " + t.emoji + " " + t.name + " — 고치과의원 3초 치과 유형 테스트";
+    var url = "https://balrar75-eng.github.io/#quiz";
+    track("quiz_share", { quiz_type: lastType });
+    if (navigator.share) {
+      navigator.share({ title: "3초 치과 유형 테스트", text: text, url: url })["catch"](function () {});
+      return;
+    }
+    var btn = document.getElementById("qzShare");
+    var ok = function () { if (btn) { btn.textContent = "복사했어요 ✓"; } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(ok, function () { copyFallback(text + " " + url, ok); });
+    } else {
+      copyFallback(text + " " + url, ok);
+    }
+  }
+
+  quiz.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) { return; }
+
+    var opt = el.closest(".qz-opt");
+    if (opt) {
+      var q = Number(opt.getAttribute("data-q"));
+      ans[q] = opt.getAttribute("data-a");
+      if (q === 0) { track("quiz_start"); }
+      if (q < 2) {
+        step = q + 1;
+        paint();
+      } else {
+        step = 2;
+        done = true;
+        render();
+        paint();
+        track("quiz_complete", { quiz_type: lastType });
+        if (window.innerWidth < 760 && box.scrollIntoView) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      return;
+    }
+
+    if (el.closest(".qz-back")) {
+      step = Math.max(0, step - 1);
+      done = false;
+      paint();
+      return;
+    }
+    if (el.closest("#qzAgain")) { reset(); return; }
+    if (el.closest("#qzShare")) { share(); return; }
+  });
+
+  paint();
 })();
 </script>
 </body>
