@@ -95,7 +95,7 @@
 
 ## 건강보험 적용 5가지 정리표
 
-아래 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 실제 적용 여부와 금액은 건강보험 자격·구강 상태·심사 기준에 따라 달라집니다. 표 형태 정리는 https://balrar75-eng.github.io/#insurance , 이미지는 https://balrar75-eng.github.io/insurance-5-guide.png 에 있습니다.
+아래 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 실제 적용 여부와 금액은 건강보험 자격·구강 상태·심사 기준에 따라 달라집니다. 표 형태 정리는 https://balrar75-eng.github.io/#insurance , 이미지는 https://balrar75-eng.github.io/images/고치과의원-건강보험-치과-진료-5가지-정리표.png 에 있습니다.
 
 | 진료 항목 | 급여 대상 · 조건 | 본인부담률 |
 | --- | --- | --- |

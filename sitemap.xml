@@ -1,10 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://balrar75-eng.github.io/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/images/%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EC%83%81%EC%99%95%EC%8B%AD%EB%A6%AC-%EC%B9%98%EA%B3%BC-%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png</image:loc>
+      <image:title>고치과의원 상왕십리 구강악안면외과 전문의 치과 대표 이미지</image:title>
+      <image:caption>서울 성동구 상왕십리 텐즈힐몰 2층 고치과의원 — 구강악안면외과 전문의가 직접 진료합니다. 매복 사랑니 발치·임플란트·잇몸 치료·스케일링.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/images/%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98-%EC%B9%98%EA%B3%BC-%EC%A7%84%EB%A3%8C-5%EA%B0%80%EC%A7%80-%EC%A0%95%EB%A6%AC%ED%91%9C.png</image:loc>
+      <image:title>건강보험 적용되는 치과 진료 5가지 한눈에 정리표</image:title>
+      <image:caption>상왕십리 고치과의원 건강보험(급여) 적용 치과 진료 5가지 한눈에 정리표 — 스케일링 30%, 사랑니 발치 30%, 실란트 10%, 턱관절 물리치료 30%, 만 65세 이상 임플란트·틀니 30% (일반 건강보험 가입자·의원급 외래 기준).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/images/%EC%83%81%EC%99%95%EC%8B%AD%EB%A6%AC-%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EC%A7%84%EB%A3%8C%EC%8B%A4-%EC%B2%B4%EC%96%B4.jpg</image:loc>
+      <image:title>상왕십리 고치과의원 진료실 치과 체어</image:title>
+      <image:caption>30분 1인 예약제로 운영하는 상왕십리 고치과의원 진료실과 치과 체어 — 구강악안면외과 전문의 직접 진료.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/images/%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-3D-%EC%BD%98%EB%B9%94CT-%EB%A7%A4%EB%B3%B5%EC%82%AC%EB%9E%91%EB%8B%88-%EC%A7%84%EB%8B%A8%EC%9E%A5%EB%B9%84.jpg</image:loc>
+      <image:title>고치과의원 3D 콘빔CT·파노라마 매복 사랑니 진단 장비</image:title>
+      <image:caption>매복 사랑니의 위치와 신경관 밀착 정도를 확인하는 3D 콘빔CT·파노라마 장비.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/images/%EC%83%81%EC%99%95%EC%8B%AD%EB%A6%AC-%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EC%A0%91%EC%88%98-%EB%8D%B0%EC%8A%A4%ED%81%AC.jpg</image:loc>
+      <image:title>상왕십리 고치과의원 접수 데스크</image:title>
+      <image:caption>서울 성동구 텐즈힐몰 2층 상왕십리 고치과의원 접수 데스크.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/videos/%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EC%82%AC%EB%9E%91%EB%8B%88-%EB%B0%9C%EC%B9%98-%ED%9B%84-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD-%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg</image:loc>
+      <image:title>사랑니 발치 후 피해야 할 3가지 12초 영상 포스터</image:title>
+      <image:caption>사랑니 발치 후 빨대·술·담배·격한 운동을 피해야 하는 이유를 12초로 정리한 상왕십리 고치과의원 영상 포스터.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://balrar75-eng.github.io/videos/%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90-%EC%97%B0%EB%A7%90-%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81-%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98-%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg</image:loc>
+      <image:title>12월 연말 건강보험 스케일링 10초 영상 포스터</image:title>
+      <image:caption>건강보험 스케일링은 만 19세 이상 연 1회, 12월 31일까지. 상왕십리 고치과의원 10초 연말 스케일링 안내 영상 포스터.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://balrar75-eng.github.io/care/</loc>
