@@ -10,6 +10,39 @@
   gtag('js', new Date());
   gtag('config', 'G-23FH0SZV6L');
 </script>
+<script>
+/* GA4 CTA 클릭 추적 — 네이버 예약 · 전화 · 네이버 톡톡 */
+(function () {
+  function ctaName(href) {
+    if (/^tel:/i.test(href)) { return "click_phone_call"; }
+    if (/booking\.naver\.com/i.test(href)) { return "click_naver_booking"; }
+    if (/talk\.naver\.com/i.test(href)) { return "click_naver_talk"; }
+    return null;
+  }
+  function ctaLocation(el) {
+    for (var n = el; n && n.getAttribute; n = n.parentElement) {
+      var v = n.getAttribute("data-cta");
+      if (v) { return v; }
+    }
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) { t = t.parentNode; }
+    if (!t || !t.closest) { return; }
+    var a = t.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href") || "";
+    var name = ctaName(href);
+    if (!name || typeof window.gtag !== "function") { return; }
+    window.gtag("event", name, {
+      page_path: location.pathname,
+      link_location: ctaLocation(a),
+      link_url: href
+    });
+  }, true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>교정치과 원장님용 사랑니 의뢰·회송 안내 | 고치과의원</title>
 <meta name="description" content="구강악안면외과 전문의 고세욱 대표원장이 3D 콘빔CT로 진단하고 직접 발치합니다. 의뢰하신 발치 진료만 완료 후 원 교정치과로 즉시 회송. 화·목 20:30 야간진료, 토 10:00~14:00, 텐즈힐몰 2시간 무료주차. 전화 02-2291-9140.">
@@ -624,7 +657,7 @@ strong{font-weight:700;color:var(--navy)}
         <li><a href="/#location">오시는 길</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="header" target="_blank" rel="noopener">네이버 예약</a>
     <button class="header__burger" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
       <span aria-hidden="true"></span>
     </button>
@@ -639,7 +672,7 @@ strong{font-weight:700;color:var(--navy)}
       <li><a href="/en/">English Guide</a></li>
       <li><a href="/#hours">진료시간</a></li>
       <li><a href="/#location">오시는 길</a></li>
-      <li><a href="tel:02-2291-9140">전화 예약 02-2291-9140</a></li>
+      <li><a href="tel:02-2291-9140" data-cta="mobile_nav">전화 예약 02-2291-9140</a></li>
     </ul>
   </div>
 </header>
@@ -658,9 +691,9 @@ strong{font-weight:700;color:var(--navy)}
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-4.6 7-10a7 7 0 1 0-14 0c0 5.4 7 10 7 10Z"/><circle cx="12" cy="11" r="2.6"/></svg> 신설동역 도보 5분 · 주차 2시간 무료</span>
       </div>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="tel:02-2291-9140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> 전화 02-2291-9140</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">톡톡으로 파노라마 사전 확인</a>
-        <a class="btn btn--ghost" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--primary" href="tel:02-2291-9140" data-cta="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> 전화 02-2291-9140</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="hero" target="_blank" rel="noopener">톡톡으로 파노라마 사전 확인</a>
+        <a class="btn btn--ghost" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hero" target="_blank" rel="noopener">네이버 예약</a>
       </div>
     </div>
   </section>
@@ -745,9 +778,9 @@ strong{font-weight:700;color:var(--navy)}
         <li><b>발치 완료 → 원 교정치과로 회송</b><p>의뢰하신 발치 진료만 마치고 원 교정치과로 즉시 회송합니다. 필요하면 간단한 경과 메모를 함께 전달합니다.</p></li>
       </ol>
       <div class="hero__actions mt20">
-        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">네이버 톡톡 상담</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="flow_cta" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="flow_cta" target="_blank" rel="noopener">네이버 톡톡 상담</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="flow_cta">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -777,7 +810,7 @@ strong{font-weight:700;color:var(--navy)}
             <li><b>주소</b><span>서울특별시 성동구 마장로 137 텐즈힐몰 2층 122·123호</span></li>
             <li><b>지하철</b><span>신설동역 10번 출구 도보 5분 · 상왕십리역 도보 10분</span></li>
             <li><b>주차</b><span>텐즈힐몰 지하주차장 · 진료 시 2시간 무료</span></li>
-            <li><b>전화</b><span><a href="tel:02-2291-9140">02-2291-9140</a></span></li>
+            <li><b>전화</b><span><a href="tel:02-2291-9140" data-cta="info_phone">02-2291-9140</a></span></li>
           </ul>
           <div class="hero__actions mt14">
             <a class="btn btn--ghost btn--sm" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">네이버 지도</a>
@@ -810,7 +843,7 @@ strong{font-weight:700;color:var(--navy)}
         </details>
         <details>
           <summary>파노라마 사진을 미리 보낼 수 있나요?</summary>
-          <div class="a"><p>네. <a href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">네이버 톡톡</a>으로 파노라마 사진을 보내주시면 미리 확인해 예약과 상담을 도와드립니다. 전화 <a href="tel:02-2291-9140">02-2291-9140</a>으로 문의하셔도 됩니다.</p></div>
+          <div class="a"><p>네. <a href="https://talk.naver.com/ct/w4k23r" data-cta="faq_inline" target="_blank" rel="noopener">네이버 톡톡</a>으로 파노라마 사진을 보내주시면 미리 확인해 예약과 상담을 도와드립니다. 전화 <a href="tel:02-2291-9140" data-cta="faq_inline">02-2291-9140</a>으로 문의하셔도 됩니다.</p></div>
         </details>
       </div>
       <p class="med-note"><b>의료법 제56조에 따른 안내</b> 이 페이지는 교정치과·치과 의료진과 데스크를 위한 의뢰·회송 안내입니다. 발치 가능 여부와 치료 방법·회복 경과·비용은 환자의 구강 상태와 전신 건강 상태에 따라 달라질 수 있으며, 정확한 진단과 치료는 내원 후 상담과 검사를 통해 결정됩니다.</p>
@@ -825,9 +858,9 @@ strong{font-weight:700;color:var(--navy)}
         <p>파노라마 사진을 먼저 보내주시면 예약과 상담을 더 빠르게 도와드립니다.</p>
       </div>
       <div class="cta__btns">
-        <a class="btn btn--white" href="tel:02-2291-9140">전화 02-2291-9140</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">톡톡 문의</a>
-        <a class="btn btn--ghost" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--white" href="tel:02-2291-9140" data-cta="bottom_cta">전화 02-2291-9140</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="bottom_cta" target="_blank" rel="noopener">톡톡 문의</a>
+        <a class="btn btn--ghost" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="bottom_cta" target="_blank" rel="noopener">네이버 예약</a>
       </div>
     </div>
   </section>
@@ -895,15 +928,15 @@ strong{font-weight:700;color:var(--navy)}
 
 <nav class="sticky-cta" aria-label="빠른 예약·문의">
   <div class="sticky-cta__inner">
-    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-11.2 6.8L4.5 20l1.4-4.2A7.7 7.7 0 1 1 20.5 11.6Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
       톡톡 문의
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
       네이버 예약
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="전화 02-2291-9140">
+    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" data-cta="sticky_bar" aria-label="전화 02-2291-9140">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
       <span class="sticky-cta__tel"><span>전화</span><span class="sticky-cta__num">02-2291-9140</span></span>
     </a>

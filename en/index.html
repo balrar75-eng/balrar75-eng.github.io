@@ -10,6 +10,39 @@
   gtag('js', new Date());
   gtag('config', 'G-23FH0SZV6L');
 </script>
+<script>
+/* GA4 CTA 클릭 추적 — 네이버 예약 · 전화 · 네이버 톡톡 */
+(function () {
+  function ctaName(href) {
+    if (/^tel:/i.test(href)) { return "click_phone_call"; }
+    if (/booking\.naver\.com/i.test(href)) { return "click_naver_booking"; }
+    if (/talk\.naver\.com/i.test(href)) { return "click_naver_talk"; }
+    return null;
+  }
+  function ctaLocation(el) {
+    for (var n = el; n && n.getAttribute; n = n.parentElement) {
+      var v = n.getAttribute("data-cta");
+      if (v) { return v; }
+    }
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) { t = t.parentNode; }
+    if (!t || !t.closest) { return; }
+    var a = t.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href") || "";
+    var name = ctaName(href);
+    if (!name || typeof window.gtag !== "function") { return; }
+    window.gtag("event", name, {
+      page_path: location.pathname,
+      link_location: ctaLocation(a),
+      link_url: href
+    });
+  }, true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Go Dental Clinic — English Dentist Guide near Hanyang Univ. and Korea Univ. | Wangsimni · Sinseol-dong</title>
 <meta name="description" content="English guide to Go Dental Clinic (고치과의원) in Seongdong-gu, Seoul. Dr. Se-uk Koh, Specialist in Oral & Maxillofacial Surgery. Wisdom tooth extraction with 3D CBCT, scaling & Airflow, dental implants, TMJ therapy, pediatric sealant. NHIS accepted, 30-minute 1-on-1 appointments, 5 min from Sinseol-dong Station Exit 10.">
@@ -627,7 +660,7 @@ strong{font-weight:700;color:var(--navy)}
         <li><a href="/#location">Location</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">Book Now</a>
+    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="header" target="_blank" rel="noopener">Book Now</a>
     <button class="header__burger" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
       <span aria-hidden="true"></span>
     </button>
@@ -640,7 +673,7 @@ strong{font-weight:700;color:var(--navy)}
       <li><a href="/refer/">For referring dentists</a></li>
       <li><a href="/#hours">Hours</a></li>
       <li><a href="/#location">Location & directions</a></li>
-      <li><a href="tel:02-2291-9140">Call 02-2291-9140</a></li>
+      <li><a href="tel:02-2291-9140" data-cta="mobile_nav">Call 02-2291-9140</a></li>
     </ul>
   </div>
 </header>
@@ -659,9 +692,9 @@ strong{font-weight:700;color:var(--navy)}
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-4.6 7-10a7 7 0 1 0-14 0c0 5.4 7 10 7 10Z"/><circle cx="12" cy="11" r="2.6"/></svg> 5 min from Sinseol-dong Stn Exit 10</span>
       </div>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">Book on Naver</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">Naver TalkTalk</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">Call 02-2291-9140</a>
+        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hero" target="_blank" rel="noopener">Book on Naver</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="hero" target="_blank" rel="noopener">Naver TalkTalk</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="hero">Call 02-2291-9140</a>
       </div>
       <p class="hero__note">Go Dental Clinic (고치과의원) · 2F #122-123, Tenxhill Mall, 137 Majang-ro, Seongdong-gu, Seoul · Tel 02-2291-9140 (+82-2-2291-9140)</p>
     </div>
@@ -760,9 +793,9 @@ strong{font-weight:700;color:var(--navy)}
         <li><b>Visit the clinic</b><p>Please show this page at reception. If you have a panoramic X-ray or a referral letter, bring it with you or send it in advance on Naver TalkTalk.</p></li>
       </ol>
       <div class="hero__actions mt20">
-        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">Book on Naver</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">Naver TalkTalk</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">Call 02-2291-9140</a>
+        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="appointment_cta" target="_blank" rel="noopener">Book on Naver</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="appointment_cta" target="_blank" rel="noopener">Naver TalkTalk</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="appointment_cta">Call 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -856,9 +889,9 @@ strong{font-weight:700;color:var(--navy)}
         <p>Wisdom tooth consultation, scaling, or a check-up — book by Naver Booking, Naver TalkTalk, or phone.</p>
       </div>
       <div class="cta__btns">
-        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">Book on Naver</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">Naver TalkTalk</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">Call 02-2291-9140</a>
+        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="bottom_cta" target="_blank" rel="noopener">Book on Naver</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="bottom_cta" target="_blank" rel="noopener">Naver TalkTalk</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="bottom_cta">Call 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -923,15 +956,15 @@ strong{font-weight:700;color:var(--navy)}
 
 <nav class="sticky-cta" aria-label="Quick booking">
   <div class="sticky-cta__inner">
-    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-11.2 6.8L4.5 20l1.4-4.2A7.7 7.7 0 1 1 20.5 11.6Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
       Talk
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
       Book Now
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="Phone 02-2291-9140">
+    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" data-cta="sticky_bar" aria-label="Phone 02-2291-9140">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
       <span class="sticky-cta__tel"><span>Call</span><span class="sticky-cta__num">02-2291-9140</span></span>
     </a>

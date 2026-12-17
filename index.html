@@ -10,6 +10,39 @@
   gtag('js', new Date());
   gtag('config', 'G-23FH0SZV6L');
 </script>
+<script>
+/* GA4 CTA 클릭 추적 — 네이버 예약 · 전화 · 네이버 톡톡 */
+(function () {
+  function ctaName(href) {
+    if (/^tel:/i.test(href)) { return "click_phone_call"; }
+    if (/booking\.naver\.com/i.test(href)) { return "click_naver_booking"; }
+    if (/talk\.naver\.com/i.test(href)) { return "click_naver_talk"; }
+    return null;
+  }
+  function ctaLocation(el) {
+    for (var n = el; n && n.getAttribute; n = n.parentElement) {
+      var v = n.getAttribute("data-cta");
+      if (v) { return v; }
+    }
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) { t = t.parentNode; }
+    if (!t || !t.closest) { return; }
+    var a = t.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href") || "";
+    var name = ctaName(href);
+    if (!name || typeof window.gtag !== "function") { return; }
+    window.gtag("event", name, {
+      page_path: location.pathname,
+      link_location: ctaLocation(a),
+      link_url: href
+    });
+  }, true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고치과의원 | 성동구 상왕십리 텐즈힐몰 치과 · 구강악안면외과 전문의</title>
 <meta name="description" content="서울 성동구 상왕십리동 텐즈힐몰 2층 고치과의원. 구강악안면외과 전문의 고세욱 대표원장이 상담부터 진료까지 직접 진료합니다. 매복 사랑니 발치(3D 콘빔CT), 임플란트, 잇몸 치료, 스케일링, 충치·신경 치료, 보철, 턱관절 진료. 화·목 야간진료 예약 운영, 지하주차 2시간 무료.">
@@ -1661,7 +1694,7 @@ table.hours .off{color:#6c7f8f}
       </ul>
     </nav>
 
-    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="header" target="_blank" rel="noopener">
       네이버 예약
     </a>
 
@@ -1678,7 +1711,7 @@ table.hours .off{color:#6c7f8f}
       <li><a href="#location">오시는 길</a></li>
       <li><a href="#faq">자주 묻는 질문</a></li>
       <li><a href="#quiz">3초 유형 테스트</a></li>
-      <li><a href="tel:02-2291-9140">전화 예약 02-2291-9140</a></li>
+      <li><a href="tel:02-2291-9140" data-cta="mobile_nav">전화 예약 02-2291-9140</a></li>
     </ul>
   </div>
 </header>
@@ -1707,11 +1740,11 @@ table.hours .off{color:#6c7f8f}
           <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>종로·동대문 2정거장</li>
         </ul>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hero" target="_blank" rel="noopener">
             <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
             네이버 예약하기
           </a>
-          <a class="btn btn--ghost" href="tel:02-2291-9140">
+          <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="hero">
             <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
             02-2291-9140
           </a>
@@ -2030,8 +2063,8 @@ table.hours .off{color:#6c7f8f}
             <p class="chk__cond" id="chkCond"></p>
             <p class="chk__disc">정확한 급여 적용과 비용은 내원 후 검사·상담을 통해 결정됩니다. 본인부담률은 건강보험 자격·구강 상태·심사 기준에 따라 달라질 수 있습니다.</p>
             <div class="chk__actions">
-              <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약하기</a>
-              <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+              <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="checker" target="_blank" rel="noopener">네이버 예약하기</a>
+              <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140" data-cta="checker">전화 02-2291-9140</a>
               <button class="chk__reset" type="button" id="chkReset">다시 선택하기</button>
             </div>
           </div>
@@ -2104,8 +2137,8 @@ table.hours .off{color:#6c7f8f}
       <p><a class="ins__link" href="images/고치과의원-건강보험-치과-진료-5가지-정리표.png" download>이 정리표를 이미지(PNG, 1080×1350)로 저장하기 →</a></p>
 
       <div class="ins__cta">
-        <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="insurance" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140" data-cta="insurance">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -2235,8 +2268,8 @@ table.hours .off{color:#6c7f8f}
         </p>
 
         <div class="yearend__cta">
-          <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-          <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>
+          <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="yearend" target="_blank" rel="noopener">네이버 예약</a>
+          <a class="btn btn--ghost btn--sm" href="tel:02-2291-9140" data-cta="yearend">전화 02-2291-9140</a>
         </div>
       </div>
     </div>
@@ -2483,7 +2516,7 @@ table.hours .off{color:#6c7f8f}
             <li><b>결제</b>현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b>으로도 결제하실 수 있습니다.</li>
           </ul>
           <div class="book-card__btns">
-            <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+            <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hours_card" target="_blank" rel="noopener">네이버 예약</a>
             <a class="btn btn--ghost btn--sm" href="https://pf.kakao.com/_FuecK" target="_blank" rel="noopener">카카오톡 채널</a>
           </div>
         </div>
@@ -2546,7 +2579,7 @@ table.hours .off{color:#6c7f8f}
 
         <div class="tel-box">
           <span>전화 예약 · 문의</span>
-          <a href="tel:02-2291-9140">02-2291-9140</a>
+          <a href="tel:02-2291-9140" data-cta="location_phone">02-2291-9140</a>
           <small>진료시간 중 전화로 예약·변경이 가능합니다.<br>화·목은 20:30까지 야간진료(사전 예약).</small>
         </div>
       </div>
@@ -2607,10 +2640,10 @@ table.hours .off{color:#6c7f8f}
         <p class="cta__save">진료비는 현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b>으로도 결제하실 수 있습니다.</p>
       </div>
       <div class="cta__btns">
-        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="guides_cta" target="_blank" rel="noopener">네이버 예약</a>
         <a class="btn btn--ghost" href="https://pf.kakao.com/_FuecK" target="_blank" rel="noopener">카카오톡 채널</a>
         <a class="btn btn--ghost" href="https://blog.naver.com/balrar" target="_blank" rel="noopener">공식 블로그</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="guides_cta">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -2836,15 +2869,15 @@ table.hours .off{color:#6c7f8f}
 <!-- 하단 고정 예약 바 (모바일 풀폭 · 데스크톱 플로팅) -->
 <nav class="sticky-cta" aria-label="빠른 예약·문의">
   <div class="sticky-cta__inner">
-    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-11.2 6.8L4.5 20l1.4-4.2A7.7 7.7 0 1 1 20.5 11.6Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
       톡톡 문의
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
       네이버 예약
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="전화 02-2291-9140">
+    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" data-cta="sticky_bar" aria-label="전화 02-2291-9140">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
       <span class="sticky-cta__tel"><span>전화</span><span class="sticky-cta__num">02-2291-9140</span></span>
     </a>
@@ -3181,8 +3214,8 @@ table.hours .off{color:#6c7f8f}
     html.push('<p class="qz-result__interest">지금 궁금하신 <b>' + link.name + '</b> → <a href="' + link.href + '">' + link.label + '</a></p>');
     html.push('<p class="qz-result__memo">' + MEMO[ans[0]] + '</p>');
     html.push('<div class="qz-result__cta">'
-      + '<a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약하기</a>'
-      + '<a class="btn btn--onDark btn--sm" href="tel:02-2291-9140">전화 02-2291-9140</a>'
+      + '<a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="quiz_result" target="_blank" rel="noopener">네이버 예약하기</a>'
+      + '<a class="btn btn--onDark btn--sm" href="tel:02-2291-9140" data-cta="quiz_result">전화 02-2291-9140</a>'
       + '</div>');
     html.push('<div class="qz-result__foot">'
       + '<button class="qz-share" type="button" id="qzShare">결과 공유하기</button>'

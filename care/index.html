@@ -10,6 +10,39 @@
   gtag('js', new Date());
   gtag('config', 'G-23FH0SZV6L');
 </script>
+<script>
+/* GA4 CTA 클릭 추적 — 네이버 예약 · 전화 · 네이버 톡톡 */
+(function () {
+  function ctaName(href) {
+    if (/^tel:/i.test(href)) { return "click_phone_call"; }
+    if (/booking\.naver\.com/i.test(href)) { return "click_naver_booking"; }
+    if (/talk\.naver\.com/i.test(href)) { return "click_naver_talk"; }
+    return null;
+  }
+  function ctaLocation(el) {
+    for (var n = el; n && n.getAttribute; n = n.parentElement) {
+      var v = n.getAttribute("data-cta");
+      if (v) { return v; }
+    }
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) { t = t.parentNode; }
+    if (!t || !t.closest) { return; }
+    var a = t.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href") || "";
+    var name = ctaName(href);
+    if (!name || typeof window.gtag !== "function") { return; }
+    window.gtag("event", name, {
+      page_path: location.pathname,
+      link_location: ctaLocation(a),
+      link_url: href
+    });
+  }, true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사랑니 발치 후 주의사항 · 실란트 · 턱관절 자가체크 | 고치과의원</title>
 <meta name="description" content="고치과의원 환자 안내 — 사랑니 발치 후 주의사항과 식사 가이드, 어린이·학생 실란트(치아홈메우기) 건강보험 10% 체크, 턱관절 간단 자가체크. 서울 성동구 상왕십리 텐즈힐몰 2층 고치과의원.">
@@ -647,7 +680,7 @@ strong{font-weight:700;color:var(--navy)}
         <li><a href="/#location">오시는 길</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
+    <a class="btn btn--primary btn--sm header__cta" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="header" target="_blank" rel="noopener">네이버 예약</a>
     <button class="header__burger" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
       <span aria-hidden="true"></span>
     </button>
@@ -662,7 +695,7 @@ strong{font-weight:700;color:var(--navy)}
       <li><a href="/en/">English Guide</a></li>
       <li><a href="/#hours">진료시간</a></li>
       <li><a href="/#location">오시는 길</a></li>
-      <li><a href="tel:02-2291-9140">전화 예약 02-2291-9140</a></li>
+      <li><a href="tel:02-2291-9140" data-cta="mobile_nav">전화 예약 02-2291-9140</a></li>
     </ul>
   </div>
 </header>
@@ -681,9 +714,9 @@ strong{font-weight:700;color:var(--navy)}
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> 02-2291-9140</span>
       </div>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">톡톡 문의</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hero" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="hero" target="_blank" rel="noopener">톡톡 문의</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="hero">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -781,7 +814,7 @@ strong{font-weight:700;color:var(--navy)}
           <li>3~4일째 통증이 갑자기 심해지거나 진통제가 들지 않을 때</li>
           <li>입이 잘 벌어지지 않거나 삼키기 어려울 때</li>
         </ul>
-        <a class="btn btn--navy btn--sm" href="tel:02-2291-9140"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> 전화 02-2291-9140</a>
+        <a class="btn btn--navy btn--sm" href="tel:02-2291-9140" data-cta="postop_warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> 전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -815,8 +848,8 @@ strong{font-weight:700;color:var(--navy)}
       <p class="note">건강보험 적용 여부와 본인부담금은 건강보험 자격, 치아 상태, 급여 기준에 따라 달라질 수 있습니다. 내원 후 확인해 안내해 드립니다.</p>
       <p class="note" style="margin-top:10px"><a href="/#insurance"><b>건강보험 적용되는 치과 진료 5가지 한눈에 보기 →</b></a></p>
       <div class="hero__actions mt20">
-        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="sealant_cta" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="sealant_cta">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -843,7 +876,7 @@ strong{font-weight:700;color:var(--navy)}
       <div class="tmj-result" id="tmjResult" role="status" aria-live="polite">
         <b id="tmjResultTitle">체크된 항목이 없습니다</b>
         <p id="tmjResultText">현재 증상이 없더라도 턱 통증·소리·입 벌림 제한이 지속되면 상담을 받아 보시길 권합니다.</p>
-        <a class="btn btn--primary btn--sm" id="tmjResultBtn" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">측두하악관절자극요법 실시기관 고치과의원 상담 안내</a>
+        <a class="btn btn--primary btn--sm" id="tmjResultBtn" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="tmj_checker" target="_blank" rel="noopener">측두하악관절자극요법 실시기관 고치과의원 상담 안내</a>
       </div>
       <p class="tmj-note"><strong>고치과의원은 건강보험심사평가원에 신고한 측두하악관절자극요법(물리치료) 실시기관입니다.</strong> 이 자가체크는 의학적 진단이 아니며, 턱관절 장애 여부를 판단하지 않습니다. 정확한 진단은 구강 검사와 영상 검사, 전문의 상담을 통해 결정됩니다.</p>
     </div>
@@ -882,9 +915,9 @@ strong{font-weight:700;color:var(--navy)}
         <p>발치 후 증상이 걱정되거나 실란트·턱관절 상담이 필요하시면 편한 방법으로 문의해 주세요. 진료비는 현금·카드, <b>서울페이(서울Pay+)·성동사랑상품권(제로페이)</b>으로도 결제하실 수 있습니다.</p>
       </div>
       <div class="cta__btns">
-        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">네이버 예약</a>
-        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">톡톡 문의</a>
-        <a class="btn btn--ghost" href="tel:02-2291-9140">전화 02-2291-9140</a>
+        <a class="btn btn--white" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="bottom_cta" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--ghost" href="https://talk.naver.com/ct/w4k23r" data-cta="bottom_cta" target="_blank" rel="noopener">톡톡 문의</a>
+        <a class="btn btn--ghost" href="tel:02-2291-9140" data-cta="bottom_cta">전화 02-2291-9140</a>
       </div>
     </div>
   </section>
@@ -953,15 +986,15 @@ strong{font-weight:700;color:var(--navy)}
 
 <nav class="sticky-cta" aria-label="빠른 예약·문의">
   <div class="sticky-cta__inner">
-    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--talk" href="https://talk.naver.com/ct/w4k23r" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a7.7 7.7 0 0 1-11.2 6.8L4.5 20l1.4-4.2A7.7 7.7 0 1 1 20.5 11.6Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
       톡톡 문의
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener">
+    <a class="sticky-cta__btn sticky-cta__btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="sticky_bar" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
       네이버 예약
     </a>
-    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" aria-label="전화 02-2291-9140">
+    <a class="sticky-cta__btn sticky-cta__btn--tel" href="tel:02-2291-9140" data-cta="sticky_bar" aria-label="전화 02-2291-9140">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
       <span class="sticky-cta__tel"><span>전화</span><span class="sticky-cta__num">02-2291-9140</span></span>
     </a>
