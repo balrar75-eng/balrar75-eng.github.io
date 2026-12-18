@@ -156,6 +156,8 @@
 - [카카오톡 채널](https://pf.kakao.com/_FuecK): 카카오톡 채널
 - [네이버 블로그](https://blog.naver.com/balrar): 진료 정보 글
 - [유튜브](https://www.youtube.com/@성동구고치과): 짧은 진료 안내 영상
+- [유튜브 쇼츠 — 사랑니, 바로 안 뽑아도 되는 3가지 경우](https://www.youtube.com/shorts/vh5fkAzm7Kk): 잇몸 안에 완전히 묻혀 염증·낭종이 없을 때, 위아래 정상 맞물려 잘 닦일 때, 신경과 너무 가까워 경과 관찰이 나을 때 (홈페이지 임베드 https://balrar75-eng.github.io/#shorts)
+- [유튜브 쇼츠 — 12월 31일 지나면 사라지는 치과 건강보험 혜택 2가지](https://www.youtube.com/shorts/viRajf-t_Kk): 만 19세 이상 연 1회 건강보험 스케일링(의원급 본인부담 30% 기준, 이월 불가), 2년 주기 공단 구강검진(본인 부담 없음) (홈페이지 임베드 https://balrar75-eng.github.io/#shorts)
 - [인스타그램](https://www.instagram.com/balrar/): 진료 정보·릴스
 - [스레드](https://www.threads.com/@balrar): 진료 정보
 

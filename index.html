@@ -864,6 +864,71 @@ figure{margin:0}
 }
 
 /* =========================================================
+   8-I. 원장님 유튜브 쇼츠 (#shorts)
+   ========================================================= */
+.shorts-grid{display:grid;gap:22px}
+.short-card{
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.short-card__media{display:grid;place-items:center;padding:24px 20px 0}
+.short-card__frame{
+  position:relative;width:100%;max-width:230px;aspect-ratio:9 / 16;border-radius:18px;overflow:hidden;
+  background:var(--navy-deep);border:1px solid rgba(14,42,71,.18);box-shadow:0 14px 30px rgba(10,31,54,.22);
+}
+.short-card__frame iframe,
+.short-card__play{display:block;width:100%;height:100%;border:0}
+.short-card__play{
+  position:relative;margin:0;padding:0;background:var(--navy-deep);cursor:pointer;
+  -webkit-appearance:none;appearance:none;font:inherit;color:inherit;
+}
+.short-card__play img{display:block;width:100%;height:100%;object-fit:cover}
+.short-card__play::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,20,34,0) 45%,rgba(6,20,34,.46) 100%);
+}
+.short-card__play:hover .short-card__icon,
+.short-card__play:focus-visible .short-card__icon{background:#fff;transform:translate(-50%,-50%) scale(1.08)}
+.short-card__icon{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);
+  display:grid;place-items:center;box-shadow:0 10px 24px rgba(4,16,30,.4);
+  transition:transform .15s ease,background-color .15s ease;
+}
+.short-card__icon svg{width:26px;height:26px;margin-left:3px}
+.short-card__badge{
+  position:absolute;left:12px;top:12px;z-index:1;background:rgba(10,31,54,.82);color:#fff;
+  border:1px solid rgba(255,255,255,.34);font-size:11px;font-weight:800;letter-spacing:.03em;
+  padding:4px 9px;border-radius:8px;line-height:1.3;
+}
+.short-card__body{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;padding:22px 24px 24px}
+.short-card__tag{
+  align-self:flex-start;display:inline-flex;align-items:center;background:var(--mint);color:var(--teal-dark);
+  font-size:12px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;
+}
+.short-card__body h3{font-size:19px;line-height:1.42;letter-spacing:-0.02em}
+.short-card__body p{color:var(--muted);font-size:14.5px;line-height:1.75}
+.short-card__points{display:grid;gap:7px;margin-top:2px}
+.short-card__points li{position:relative;padding-left:16px;font-size:14px;color:#31465b;line-height:1.6}
+.short-card__points li::before{
+  content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal);
+}
+.short-card__links{
+  display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:13.5px;font-weight:700;
+}
+.shorts-note{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (min-width:760px){
+  .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+}
+@media (min-width:1080px){
+  .short-card{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center}
+  .short-card__media{padding:22px 0 22px 22px}
+  .short-card__frame{max-width:none}
+  .short-card__body{padding:22px 24px 22px 20px}
+}
+
+/* =========================================================
    9. 의료진
    ========================================================= */
 .doctor{display:grid;gap:34px;align-items:center}
@@ -1462,6 +1527,28 @@ table.hours .off{color:#6c7f8f}
       "contentUrl": "https://balrar75-eng.github.io/videos/reels-santa-scaling-10s-1080p.mp4",
       "uploadDate": "2026-12-12T09:00:00+09:00",
       "duration": "PT10S",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://balrar75-eng.github.io/#video-shorts-wisdom",
+      "name": "[상왕십리·신설동] 사랑니, 바로 안 뽑아도 되는 3가지 경우 (구강악안면외과 전문의)",
+      "description": "사랑니라고 모두 뽑아야 하는 것은 아닙니다. 잇몸 안에 완전히 묻혀 염증·낭종이 없을 때, 위아래 정상 맞물려 잘 닦일 때, 신경과 너무 가까워 경과 관찰이 나을 때를 구강악안면외과 전문의 고세욱 대표원장이 짧게 정리한 유튜브 쇼츠입니다. 서울 성동구 상왕십리 고치과의원.",
+      "thumbnailUrl": "https://balrar75-eng.github.io/videos/쇼츠-사랑니-바로-안-뽑아도-되는-3가지.jpg",
+      "embedUrl": "https://www.youtube.com/embed/vh5fkAzm7Kk",
+      "uploadDate": "2026-12-18T15:28:59+09:00",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://balrar75-eng.github.io/#video-shorts-yearend-benefit",
+      "name": "[상왕십리·신설동] 12월 31일 지나면 사라지는 치과 건강보험 혜택 2가지 (스케일링·구강검진)",
+      "description": "만 19세 이상 연 1회 건강보험 스케일링과 2년 주기 공단 구강검진은 12월 31일이 지나면 올해 몫이 이월되지 않습니다. 연말 전에 확인해야 할 건강보험 혜택 2가지를 구강악안면외과 전문의 고세욱 대표원장이 짧게 정리한 유튜브 쇼츠입니다. 서울 성동구 상왕십리 고치과의원.",
+      "thumbnailUrl": "https://balrar75-eng.github.io/videos/쇼츠-연말-건강보험-스케일링-구강검진-2가지.jpg",
+      "embedUrl": "https://www.youtube.com/embed/viRajf-t_Kk",
+      "uploadDate": "2026-12-18T20:17:19+09:00",
       "inLanguage": "ko-KR",
       "publisher": { "@id": "https://balrar75-eng.github.io/#clinic" }
     },
@@ -2484,6 +2571,75 @@ table.hours .off{color:#6c7f8f}
     </div>
   </section>
 
+  <!-- ================= 원장님 유튜브 쇼츠 ================= -->
+  <section class="section section--soft" id="shorts" aria-labelledby="shorts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Doctor's Shorts</span>
+        <h2 id="shorts-title">원장님이 짧게 짚어 드리는 진료 안내</h2>
+        <p>구강악안면외과 전문의 고세욱 대표원장이 자주 묻는 주제를 유튜브 쇼츠로 짧게 정리했습니다. 재생 버튼을 누르면 이 페이지에서 바로 재생됩니다.</p>
+      </div>
+      <div class="shorts-grid">
+        <article class="short-card">
+          <div class="short-card__media">
+            <div class="short-card__frame" data-video-id="vh5fkAzm7Kk" data-video-title="사랑니, 바로 안 뽑아도 되는 3가지 경우 — 고치과의원 고세욱 대표원장">
+              <button class="short-card__play" type="button" aria-label="유튜브 쇼츠 재생: 사랑니, 바로 안 뽑아도 되는 3가지 경우">
+                <img src="videos/쇼츠-사랑니-바로-안-뽑아도-되는-3가지.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="고치과의원 간판 앞에 선 고세욱 대표원장 — 사랑니, 바로 안 뽑아도 되는 3가지 경우 쇼츠 썸네일">
+                <span class="short-card__badge">Shorts</span>
+                <span class="short-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="short-card__body">
+            <span class="short-card__tag">사랑니 상담</span>
+            <h3>사랑니, 바로 안 뽑아도 되는 3가지 경우</h3>
+            <p>사랑니라고 모두 뽑아야 하는 것은 아닙니다. 염증·낭종 없이 잇몸 안에 완전히 묻혀 있거나, 위아래가 정상적으로 맞물려 잘 닦이거나, 신경과 너무 가까워 경과 관찰이 나은 경우를 짧게 정리했습니다.</p>
+            <ul class="short-card__points">
+              <li>잇몸 안에 완전히 묻혀 있고 염증·낭종이 없을 때</li>
+              <li>위아래 정상 맞물려 잘 닦일 때</li>
+              <li>신경과 너무 가까워 경과 관찰이 나을 때</li>
+            </ul>
+            <div class="short-card__links">
+              <a href="#wisdom">매복 사랑니 안내 보기</a>
+              <a href="https://www.youtube.com/shorts/vh5fkAzm7Kk" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="short-card">
+          <div class="short-card__media">
+            <div class="short-card__frame" data-video-id="viRajf-t_Kk" data-video-title="연말 건강보험 스케일링·구강검진 꼭 챙길 2가지 — 고치과의원 고세욱 대표원장">
+              <button class="short-card__play" type="button" aria-label="유튜브 쇼츠 재생: 연말 건강보험 스케일링·구강검진 꼭 챙길 2가지">
+                <img src="videos/쇼츠-연말-건강보험-스케일링-구강검진-2가지.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="연말 건강보험 스케일링과 구강검진 안내 쇼츠 썸네일 — 12월 31일 마감, 본인부담 30%">
+                <span class="short-card__badge">Shorts</span>
+                <span class="short-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="short-card__body">
+            <span class="short-card__tag">연말 건강보험</span>
+            <h3>연말 건강보험 스케일링·구강검진 꼭 챙길 2가지</h3>
+            <p>올해 안 받으면 내년으로 이월되지 않는 건강보험 혜택이 있습니다. 만 19세 이상 연 1회 스케일링과 2년 주기 공단 구강검진, 12월 31일 전에 확인해야 할 2가지를 짧게 정리했습니다.</p>
+            <ul class="short-card__points">
+              <li>건강보험 스케일링: 만 19세 이상 연 1회, 의원급 본인부담 30% 기준</li>
+              <li>공단 구강검진: 2년 주기, 본인 부담 없음</li>
+              <li>12월 31일이 지나면 올해 몫은 이월되지 않음</li>
+            </ul>
+            <div class="short-card__links">
+              <a href="#yearend">연말 스케일링 안내 보기</a>
+              <a href="https://www.youtube.com/shorts/viRajf-t_Kk" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="shorts-note">이 영상은 진료 정보 안내 목적으로 제작했습니다. 발치 가능 여부와 치료 방법·비용, 건강보험 적용 여부와 본인부담률은 개인의 구강 상태·전신 건강 상태·건강보험 자격에 따라 달라질 수 있으며, 정확한 진단과 치료는 내원 후 상담과 검사를 통해 결정됩니다.</p>
+    </div>
+  </section>
+
   <!-- ================= 원내 안내 (진료실·장비) ================= -->
   <section class="section" id="clinic" aria-labelledby="clinic-title">
     <div class="wrap">
@@ -3393,6 +3549,38 @@ table.hours .off{color:#6c7f8f}
   });
 
   paint();
+})();
+</script>
+<script>
+/* 원장님 유튜브 쇼츠 — 클릭 시에만 youtube-nocookie iframe을 불러와 초기 로딩을 줄입니다 */
+(function () {
+  var frames = document.querySelectorAll(".short-card__frame[data-video-id]");
+  for (var i = 0; i < frames.length; i++) {
+    (function (frame) {
+      var btn = frame.querySelector(".short-card__play");
+      if (!btn) { return; }
+      btn.addEventListener("click", function () {
+        var id = frame.getAttribute("data-video-id");
+        var title = frame.getAttribute("data-video-title") || "유튜브 쇼츠 영상";
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1&modestbranding=1";
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        frame.replaceChild(iframe, btn);
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "short_video_play", {
+              video_id: id,
+              video_title: title,
+              link_location: "shorts"
+            });
+          }
+        } catch (err) { /* 통계 실패는 무시 */ }
+      });
+    })(frames[i]);
+  }
 })();
 </script>
 </body>
