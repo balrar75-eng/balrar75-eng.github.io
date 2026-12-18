@@ -14,8 +14,8 @@
 </head>
 <body>
   <div class="row">
-    <div class="col"><div class="lbl">390 mobile</div><iframe id="m" src="/?v=quiz1" width="390" height="1180" title="mobile 390"></iframe></div>
-    <div class="col"><div class="lbl">1280 desktop</div><iframe id="d" src="/?v=quiz1" width="1280" height="900" title="desktop 1280"></iframe></div>
+    <div class="col"><div class="lbl">390 mobile</div><iframe id="m" src="/?v=quiz1" width="390" height="905" title="mobile 390"></iframe></div>
+    <div class="col"><div class="lbl">1280 desktop</div><iframe id="d" src="/?v=quiz1" width="1280" height="905" title="desktop 1280"></iframe></div>
   </div>
 <script>
 function complete(f){
@@ -28,8 +28,10 @@ function complete(f){
     setTimeout(function(){
       try{
         var res = doc.getElementById('qzResult');
+        var hdr = doc.querySelector('.header');
+        var off = (hdr ? hdr.offsetHeight : 60) + 12;
         var w = f.contentWindow;
-        if (res) { w.scrollTo(0, res.getBoundingClientRect().top + w.scrollY - 10); }
+        if (res) { w.scrollTo(0, res.getBoundingClientRect().top + w.scrollY - off); }
         window.scrollTo(0, 0);
       }catch(e){}
     }, 1600);
