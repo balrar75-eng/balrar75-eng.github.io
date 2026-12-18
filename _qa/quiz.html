@@ -28,10 +28,12 @@ function complete(f){
     setTimeout(function(){
       try{
         var res = doc.getElementById('qzResult');
+        var perks = doc.querySelector('.qz-result__perks');
         var hdr = doc.querySelector('.header');
         var off = (hdr ? hdr.offsetHeight : 60) + 12;
         var w = f.contentWindow;
-        if (res) { w.scrollTo(0, res.getBoundingClientRect().top + w.scrollY - off); }
+        var target = (f.id === 'm' && perks) ? perks : res;
+        if (target) { w.scrollTo(0, target.getBoundingClientRect().top + w.scrollY - off); }
         window.scrollTo(0, 0);
       }catch(e){}
     }, 1600);
