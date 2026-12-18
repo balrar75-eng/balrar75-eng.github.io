@@ -744,7 +744,16 @@ strong{font-weight:700;color:var(--navy)}
 .qz-result__interest a{color:#9fe7de;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .qz-result__interest a:hover{color:#fff}
 .qz-result__memo{margin-top:12px;padding-left:12px;border-left:3px solid rgba(127,208,198,.55);font-size:13px;line-height:1.7;color:#bcd5e5}
-.qz-result__cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qz-result__perks{
+  margin-top:16px;padding:14px 16px;border-radius:14px;
+  background:rgba(127,208,198,.13);border:1px solid rgba(127,208,198,.42);
+}
+.qz-result__perks-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#9fe7de}
+.qz-result__perks ul{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.qz-result__perks li{position:relative;padding-left:16px;font-size:13.5px;font-weight:700;line-height:1.6;color:#fff}
+.qz-result__perks li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#7fd0c6}
+.qz-result__perks li small{font-weight:600;color:#c6dceb;font-size:12.5px}
+.qz-result__cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .qz-result__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .qz-share{
   appearance:none;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);color:#fff;
@@ -3261,8 +3270,17 @@ table.hours .off{color:#6c7f8f}
     html.push('</ul>');
     html.push('<p class="qz-result__interest">지금 궁금하신 <b>' + link.name + '</b> → <a href="' + link.href + '">' + link.label + '</a></p>');
     html.push('<p class="qz-result__memo">' + MEMO[ans[0]] + '</p>');
+    html.push('<div class="qz-result__perks">'
+      + '<span class="qz-result__perks-label">고치과의원 예약·진료 안내</span>'
+      + '<ul>'
+      + '<li>원장 1인 30분 전담 예약제 · 대기 없는 직접 진료</li>'
+      + '<li>토요일 10:00~14:00 점심없이 진료</li>'
+      + '<li>화·목 20:30 야간진료 <small>(사전 예약)</small></li>'
+      + '</ul>'
+      + '</div>');
     html.push('<div class="qz-result__cta">'
       + '<a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="quiz_result" target="_blank" rel="noopener">네이버 예약하기</a>'
+      + '<a class="btn btn--onDark btn--sm" href="https://talk.naver.com/ct/w4k23r" data-cta="quiz_result" target="_blank" rel="noopener">톡톡 문의</a>'
       + '<a class="btn btn--onDark btn--sm" href="tel:02-2291-9140" data-cta="quiz_result">전화 02-2291-9140</a>'
       + '</div>');
     html.push('<div class="qz-result__foot">'
