@@ -95,7 +95,7 @@
 - [진료시간](https://balrar75-eng.github.io/#hours): 요일별 진료시간
 - [오시는 길](https://balrar75-eng.github.io/#location): 위치·교통·주차
 - [발치 후 주의사항 · 실란트 · 턱관절·이갈이 안내](https://balrar75-eng.github.io/care/): 사랑니 발치 후 주의사항·식사 가이드, 어린이·학생 실란트 건강보험 10% 체크, 구강악안면외과 전문의가 진행하는 턱관절·이갈이 진료 안내(증상·진단·단계별 보존적 관리·스플린트 상담)와 간단 자가체크
-- [교정치과 원장님용 사랑니 의뢰·회송 안내](https://balrar75-eng.github.io/refer/): 구강악안면외과 전문의 직접 발치, 3D 콘빔CT, 30분 1인 예약제, 책임 회송 원칙
+- [교정치과 원장님용 사랑니 의뢰·회송 안내](https://balrar75-eng.github.io/refer/): 구강악안면외과 전문의 직접 발치, 3D 콘빔CT, 30분 1인 예약제, 당일 진료 후 원 교정치과로 회송(교정·보철 등 본 치료는 원 치과에서), 화·목 20:30 야간진료(사전 예약)·토 10:00~14:00 점심시간 없이 당일 예약 의뢰 가능, 신설동역 도보 5분(동대문 2정거장·종로5가 3정거장)·텐즈힐몰 2층·지하주차 2시간 무료
 - [English Dentist Guide](https://balrar75-eng.github.io/en/): 한양대·고려대·성신여대·왕십리·신설동 외국인 유학생·거주자용 영문 안내
 - [자주 묻는 질문](https://balrar75-eng.github.io/#faq): 자주 묻는 질문과 답변
 - [전체 안내(llms-full.txt)](https://balrar75-eng.github.io/llms-full.txt): 진료 안내와 자주 묻는 질문 전체 텍스트
