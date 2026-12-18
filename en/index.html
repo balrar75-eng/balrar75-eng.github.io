@@ -38,7 +38,9 @@
     window.gtag("event", name, {
       page_path: location.pathname,
       link_location: ctaLocation(a),
-      link_url: href
+      link_url: href,
+      /* 클릭 직후 새 탭·앱 전환이나 탭 전환으로 수집 요청이 끊기지 않도록 sendBeacon으로 즉시 전송 */
+      transport_type: "beacon"
     });
   }, true);
 })();
