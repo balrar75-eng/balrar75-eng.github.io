@@ -29,9 +29,10 @@ function complete(f){
       try{
         var res = doc.getElementById('qzResult');
         var w = f.contentWindow;
-        if (res) { w.scrollTo(0, res.getBoundingClientRect().top + w.scrollY - 12); }
+        if (res) { w.scrollTo(0, res.getBoundingClientRect().top + w.scrollY - 10); }
+        window.scrollTo(0, 0);
       }catch(e){}
-    }, 250);
+    }, 1600);
   }catch(e){}
 }
 ['m','d'].forEach(function(id){
