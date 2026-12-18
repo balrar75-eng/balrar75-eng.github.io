@@ -47,6 +47,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://balrar75-eng.github.io/check/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://balrar75-eng.github.io/care/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
