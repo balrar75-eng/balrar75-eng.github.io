@@ -1269,6 +1269,121 @@ table.hours .off{color:#6c7f8f}
   .header,.sticky-cta,.notice,.cta,.footer__links{display:none}
   body{font-size:12pt}
 }
+
+/* =========================================================
+   17. 2026-12-21 모바일 첫 화면·길이 최적화
+   (1줄 공지 · 히어로 CTA 전진 · 대표원장 카드 · 더 보기 토글)
+   ========================================================= */
+[hidden]{display:none!important}
+
+/* 상단 공지 1줄 배너 */
+.notice__inner{padding:8px 16px;gap:8px;flex-wrap:nowrap}
+.notice__tag{padding:2px 8px;font-size:11px}
+.notice__text{font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.notice__close{font-size:18px;padding:2px 5px}
+.notice__inner--alt{background:transparent;border-top:0}
+
+/* 히어로: 대표원장 컴팩트 카드 */
+.doc-mini{
+  display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 14px;
+  background:#fff;border:1px solid #cfe0e6;border-radius:16px;box-shadow:var(--shadow-sm);
+  color:inherit;text-decoration:none;transition:border-color .15s ease, box-shadow .15s ease;
+}
+.doc-mini:hover{text-decoration:none;border-color:#b4dedb;box-shadow:var(--shadow-md)}
+.doc-mini__photo{flex:0 0 auto;width:74px;height:92px;border-radius:12px;overflow:hidden;background:#232a23}
+.doc-mini__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.doc-mini__body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.doc-mini__tag{align-self:flex-start;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--teal-dark);background:var(--mint);border-radius:999px;padding:2px 8px}
+.doc-mini__name{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.4}
+.doc-mini__name small{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+.doc-mini__desc{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.doc-mini__more{font-size:12.5px;font-weight:800;color:var(--teal-dark);margin-top:2px}
+
+/* 히어로: 진료의뢰·회송 바로가기 */
+.hero__refer{margin-top:12px}
+.hero__refer a{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  background:#eef4f9;border:1px solid #cfdfe9;color:var(--navy);font-size:13.5px;font-weight:800;
+}
+.hero__refer a:hover{text-decoration:none;background:#e3eef6}
+.hero__refer svg{width:15px;height:15px;flex:0 0 auto;color:var(--teal)}
+
+/* 헤더 메뉴의 진료의뢰·회송 링크 */
+.nav .nav__refer{background:var(--mint);color:var(--teal-dark);font-weight:800}
+.mobile-nav a.mobile-nav__refer{color:var(--teal-dark);background:var(--mint-soft)}
+
+/* 더 보기 토글 버튼 */
+.more-toggle{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  margin-top:20px;padding:13px 18px;border-radius:12px;border:1.5px solid #cfe0e6;
+  background:#fff;color:var(--teal-dark);font-family:inherit;font-size:15px;font-weight:800;
+  letter-spacing:-0.01em;line-height:1.3;cursor:pointer;text-align:center;
+  transition:background .15s ease, border-color .15s ease;
+}
+.more-toggle:hover{background:var(--mint-soft);border-color:#b4dedb}
+.more-toggle svg{width:16px;height:16px;flex:0 0 auto;transition:transform .18s ease}
+.more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.more-toggle--onDark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32);color:#fff}
+.more-toggle--onDark:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
+.feature .more-toggle{margin-bottom:0}
+.feature::before{pointer-events:none}
+.feature > .wrap{position:relative;z-index:1}
+#wisdomMore{padding-top:56px}
+.faq .more-toggle{margin-top:2px}
+.faq__more{display:grid;gap:12px}
+.services-more{margin-top:16px}
+#quiz .more-toggle{margin-top:0}
+#quizBox{margin-top:16px}
+#wayMore .way__list{margin-top:18px}
+
+/* 히어로 진료시간 카드: 모바일 접기 */
+.hours-card__toggle{display:none}
+@media (max-width:899px){
+  .section{padding:46px 0}
+  .section--tight{padding-top:0}
+  .section-head{margin-bottom:24px}
+  .more-toggle{margin-top:14px;padding:11px 16px;font-size:14px}
+  #quiz .more-toggle{margin-top:0}
+  .doctor__photo img{aspect-ratio:5/4;object-position:center 15%}
+  .faq summary{padding:15px 46px 15px 18px;font-size:15.5px}
+  .faq summary::after{right:18px}
+  .faq .a{padding:0 18px 18px;font-size:15px}
+  .services--core .card{padding:20px 18px}
+  .services--core .card__icon{width:40px;height:40px;margin-bottom:12px}
+  .ins-table tbody tr{padding:12px 16px 10px}
+  .cta__inner{padding-block:56px}
+  .hero__inner{padding-block:22px 30px;gap:22px}
+  .hero .hero__sat{margin-bottom:8px;padding:7px 11px;font-size:12px;gap:7px;align-items:flex-start}
+  .hero .hero__sat svg{width:15px;height:15px;margin-top:2px}
+  .hero .hero__badge{font-size:11.5px;padding:5px 10px}
+  .hero h1{margin-top:12px;font-size:clamp(27px,7.6vw,34px);line-height:1.2}
+  .hero .hero__lead{margin-top:12px;font-size:15.5px;line-height:1.65}
+  .hero .hero__points{margin-top:14px;gap:6px}
+  .hero .chip{padding:6px 10px;font-size:12.5px;gap:5px}
+  .hero .chip svg{width:13px;height:13px}
+  .hero .hero__actions{margin-top:14px;gap:8px}
+  .hero .hero__actions .btn{flex:1 1 0;min-width:0;padding:13px 10px;font-size:15px;white-space:nowrap}
+  .hero .hero__note{margin-top:10px;font-size:12.5px;line-height:1.5}
+  .hero .hero__quiz{margin-top:8px}
+  .hero .hero__quiz a{font-size:13px}
+  .hero .hero__refer a{padding:7px 12px;font-size:12.5px}
+  .hours-card{padding:18px 16px 14px;border-radius:16px}
+  .hours-card__toggle{display:flex;margin-top:10px;padding:10px 14px;font-size:13.5px}
+  .hours-card:not(.is-open) .hours-list li:not(.is-today){display:none}
+  .hours-card:not(.is-open) .hours-card__foot{display:none}
+  .hours-card:not(.is-open) .hours-list{margin-top:4px}
+  .hours-list li{padding:8px}
+  .notice__text{font-size:12px}
+  #wisdomMore{padding-top:32px}
+}
+@media (max-width:430px){
+  .notice__tag{display:none}
+  .notice__inner{padding:7px 14px}
+}
+@media (min-width:900px){
+  .services--core{grid-template-columns:repeat(2,1fr)}
+  .doctor{grid-template-columns:minmax(0,480px);justify-content:center;gap:0}
+}
 </style>
 
 <script type="application/ld+json">
@@ -1805,16 +1920,11 @@ table.hours .off{color:#6c7f8f}
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<!-- 상단 공지: 성탄절 단축진료(2026-12-26 이후 자동 숨김) · 연말 건강보험 스케일링(2027-01-01 이후 자동 숨김) -->
+<!-- 상단 공지(1줄): 성탄절 단축진료(2026-12-26 이후 그 문구만 제거) · 연말 건강보험 스케일링(2027-01-01 이후 전체 숨김) · 닫기 상태는 localStorage에 저장 -->
 <div class="notice" id="notice" role="region" aria-label="진료 안내">
-  <div class="notice__inner" id="noticeXmas">
-    <span class="notice__tag">진료안내</span>
-    <p class="notice__text"><b>12월 25일(금) 성탄절</b>은 오전 10시 ~ 오후 2시, 점심시간 없이 단축진료합니다.</p>
-    <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
-  </div>
-  <div class="notice__inner notice__inner--alt" id="noticeYearEnd">
-    <span class="notice__tag notice__tag--teal">연말안내</span>
-    <p class="notice__text"><b>2026년 건강보험 스케일링</b>은 12월 31일까지입니다. 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다. <a href="#yearend">자세히 보기</a></p>
+  <div class="notice__inner" id="noticeBar">
+    <span class="notice__tag">공지</span>
+    <p class="notice__text" title="12월 25일(금) 성탄절은 오전 10시~오후 2시 점심시간 없이 단축진료합니다. 2026년 건강보험 스케일링은 12월 31일까지이며 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다."><span id="noticeXmasPart"><b>성탄절 12/25</b> 10~14시 · </span><b>건강보험 스케일링</b> <a href="#yearend">12/31 마감</a></p>
     <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
   </div>
 </div>
@@ -1839,6 +1949,7 @@ table.hours .off{color:#6c7f8f}
         <li><a href="#hours">진료시간</a></li>
         <li><a href="#location">오시는 길</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a class="nav__refer" href="/refer/">진료의뢰·회송</a></li>
       </ul>
     </nav>
 
@@ -1853,6 +1964,7 @@ table.hours .off{color:#6c7f8f}
   <div class="mobile-nav" id="mobileNav">
     <ul>
       <li><a href="#services">진료 안내</a></li>
+      <li><a class="mobile-nav__refer" href="/refer/">진료의뢰·회송 안내 (교정치과 원장님용)</a></li>
       <li><a href="#wisdom">매복 사랑니</a></li>
       <li><a href="#doctor">의료진</a></li>
       <li><a href="#hours">진료시간</a></li>
@@ -1870,7 +1982,7 @@ table.hours .off{color:#6c7f8f}
   <!-- ================= 히어로 ================= -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__inner">
-      <div>
+      <div class="hero__main">
         <p class="hero__sat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>
           <span><b>토요일 10:00~14:00</b> 점심시간 없이 <b>당일 예약·사랑니 발치 상담 가능</b></span>
@@ -1882,15 +1994,6 @@ table.hours .off{color:#6c7f8f}
           <strong>고세욱 대표원장</strong>이 상담부터 진료까지 직접 살피고,
           상태를 먼저 확인한 뒤 필요한 치료를 안내합니다.
         </p>
-        <ul class="hero__points">
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>2015년 개원</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>구강악안면외과 전문의</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>3D 콘빔CT</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>30분 1인 예약제</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>지하주차 2시간 무료</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M6.5 14.5h4"/></svg>서울페이·성동사랑상품권</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>동대문 2정거장·종로5가 3정거장</li>
-        </ul>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="hero" target="_blank" rel="noopener">
             <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>
@@ -1901,6 +2004,29 @@ table.hours .off{color:#6c7f8f}
             02-2291-9140
           </a>
         </div>
+        <ul class="hero__points">
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>구강악안면외과 전문의</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>3D 콘빔CT</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>30분 1인 예약제</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>지하주차 2시간 무료</li>
+        </ul>
+        <a class="doc-mini" href="#doctor" aria-label="고세욱 대표원장 소개 보기">
+          <span class="doc-mini__photo">
+            <img src="images/고치과의원-고세욱-대표원장.jpg" width="1000" height="1250" alt="고치과의원 고세욱 대표원장 — 구강악안면외과 전문의, 가운 착용 사진" decoding="async">
+          </span>
+          <span class="doc-mini__body">
+            <span class="doc-mini__tag">대표원장 1인 직접 진료</span>
+            <strong class="doc-mini__name">고세욱 <small>구강악안면외과 전문의</small></strong>
+            <span class="doc-mini__desc">상담부터 검사·발치·치료까지 대표원장이 직접 살핍니다.</span>
+            <span class="doc-mini__more">원장님 소개 보기 →</span>
+          </span>
+        </a>
+        <p class="hero__refer">
+          <a href="/refer/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9"/><path d="M3 12h11M10 8l4 4-4 4"/></svg>
+            교정치과 원장님 · 진료의뢰·회송 안내 →
+          </a>
+        </p>
         <p class="hero__note">화·목요일은 20:30까지 야간진료 · 사전 예약 환자에 한해 운영</p>
         <p class="hero__quiz"><a href="/check/">스케일링? 에어플로우? 3초 자가체크 →</a> · <a href="#quiz">3초 치과 유형 테스트 해보기 →</a></p>
       </div>
@@ -1924,6 +2050,10 @@ table.hours .off{color:#6c7f8f}
           토요일 <b>당일 예약·사랑니 발치 상담 가능</b><br>
           법정 공휴일은 휴무입니다.
         </div>
+        <button class="more-toggle hours-card__toggle" type="button" id="hoursToggle" aria-expanded="false" aria-controls="hoursMini">
+          <span>주간 진료시간 전체 보기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
       </aside>
     </div>
   </section>
@@ -1959,7 +2089,8 @@ table.hours .off{color:#6c7f8f}
         <p>구강 상태를 먼저 확인하고, 필요한 치료를 설명드립니다. 아래 항목은 고치과의원에서 진료하는 분야입니다.</p>
       </div>
 
-      <div class="services">
+      <!-- 핵심 진료 4개: 당일 사랑니 발치 · 건강보험 스케일링·에어플로우 · 임플란트 · 화·목 야간진료 -->
+      <div class="services services--core">
         <article class="card">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c-2.3 0-3.2 1-4.5 1S5.3 3.4 5.3 5.7c0 1.8.7 3 1.1 4.5.4 1.3.4 2.5.7 4.3.2 1.3.5 3.4 1.4 3.4.9 0 1-1.6 1.3-2.9.2-1 .4-2 1.1-2s.9 1 1.1 2c.3 1.3.4 2.9 1.3 2.9.9 0 1.2-2.1 1.4-3.4.3-1.8.3-3 .7-4.3.4-1.5 1.1-2.7 1.1-4.5 0-2.3-.9-1.3-2.2-1.3s-2.1-1-4.3-1Z"/><path d="M15.5 18.5 18 21l3.5-3.5"/></svg></div>
           <h3>매복 사랑니 발치</h3>
@@ -1967,7 +2098,12 @@ table.hours .off{color:#6c7f8f}
           <span class="tag">3D 콘빔CT</span>
           <span class="tag">종로·동대문·혜화 5~10분</span>
         </article>
-
+        <article class="card">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c-2.3 0-3.2 1-4.5 1S5.3 3.4 5.3 5.7c0 1.8.7 3 1.1 4.5.4 1.3.4 2.5.7 4.3.2 1.3.5 3.4 1.4 3.4.9 0 1-1.6 1.3-2.9.2-1 .4-2 1.1-2s.9 1 1.1 2c.3 1.3.4 2.9 1.3 2.9.9 0 1.2-2.1 1.4-3.4.3-1.8.3-3 .7-4.3.4-1.5 1.1-2.7 1.1-4.5 0-2.3-.9-1.3-2.2-1.3s-2.1-1-4.3-1Z"/><path d="M19 3.5 20 2M20.8 5.6l1.2-.4M17.6 2.4l-.4-1.2"/></svg></div>
+          <h3>스케일링</h3>
+          <p>치석과 치면 착색을 제거합니다. 만 19세 이상은 연 1회 건강보험이 적용됩니다. 교정 장치(브라켓)를 붙인 상태에서도 에어플로우(Airflow) 장비를 이용해 브라켓 주변 미세 치태·착색을 자극 없이 관리해 드립니다. 교정 중에도 건강보험 스케일링 상담이 가능하며, 에어플로우 관리는 건강보험 적용과 별도로 진행됩니다. 면접·모임 전 커피·차·니코틴으로 인한 치아 표면 착색 제거는 에어플로우 착색 제거(비급여 3만 원)로 진행하며, 30분 1인 예약제로 운영합니다.</p>
+          <span class="tag">건강보험 연 1회 · 에어플로우 착색 제거 3만 원</span>
+        </article>
         <article class="card">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8.5 6.5h7M8 10.5h8M8.5 14.5h7M9 18.5h6"/><circle cx="12" cy="3" r="1.2"/></svg></div>
           <h3>임플란트</h3>
@@ -1976,40 +2112,44 @@ table.hours .off{color:#6c7f8f}
           <span class="tag">에어플로우 임플란트 관리</span>
           <span class="tag">고난도·재수술 상담</span>
         </article>
+        <article class="card">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></div>
+          <h3>화·목 야간진료</h3>
+          <p>화요일·목요일은 밤 8시 30분(20:30)까지 진료합니다. 야간진료는 <strong>사전 예약 환자</strong>에 한해 운영해, 직장인·대학생도 퇴근·수업 후 방문하실 수 있습니다. 텐즈힐몰 지하주차장 2시간 무료 등록도 도와드립니다. 전화(02-2291-9140) 또는 네이버 예약으로 가능한 시간을 확인해 주세요.</p>
+          <span class="tag">사전 예약제 · 화·목 20:30까지</span>
+        </article>
+      </div>
 
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="moreServices" data-more-toggle data-label-closed="전체 진료 항목 더 보기" data-label-open="진료 항목 접기">
+        <span>전체 진료 항목 더 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="services-more" id="moreServices" hidden>
+        <div class="services services--sub">
         <article class="card">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M8 11V6.5C8 5.1 9.8 4 12 4s4 1.1 4 2.5V11"/><path d="M6 17c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5"/></svg></div>
           <h3>잇몸(치주) 치료</h3>
           <p>잇몸 출혈, 붓기, 치석 등 증상의 원인을 확인하고 필요한 치주 치료를 진행합니다. 40·50대에는 임플란트 전 자연치아를 최대한 지키는 잇몸·치주 치료를 우선으로 살펴봅니다.</p>
         </article>
-
-        <article class="card">
-          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c-2.3 0-3.2 1-4.5 1S5.3 3.4 5.3 5.7c0 1.8.7 3 1.1 4.5.4 1.3.4 2.5.7 4.3.2 1.3.5 3.4 1.4 3.4.9 0 1-1.6 1.3-2.9.2-1 .4-2 1.1-2s.9 1 1.1 2c.3 1.3.4 2.9 1.3 2.9.9 0 1.2-2.1 1.4-3.4.3-1.8.3-3 .7-4.3.4-1.5 1.1-2.7 1.1-4.5 0-2.3-.9-1.3-2.2-1.3s-2.1-1-4.3-1Z"/><path d="M19 3.5 20 2M20.8 5.6l1.2-.4M17.6 2.4l-.4-1.2"/></svg></div>
-          <h3>스케일링</h3>
-          <p>치석과 치면 착색을 제거합니다. 만 19세 이상은 연 1회 건강보험이 적용됩니다. 교정 장치(브라켓)를 붙인 상태에서도 에어플로우(Airflow) 장비를 이용해 브라켓 주변 미세 치태·착색을 자극 없이 관리해 드립니다. 교정 중에도 건강보험 스케일링 상담이 가능하며, 에어플로우 관리는 건강보험 적용과 별도로 진행됩니다. 면접·모임 전 커피·차·니코틴으로 인한 치아 표면 착색 제거는 에어플로우 착색 제거(비급여 3만 원)로 진행하며, 30분 1인 예약제로 운영합니다.</p>
-          <span class="tag">건강보험 연 1회 · 에어플로우 착색 제거 3만 원</span>
-        </article>
-
         <article class="card">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c-2.3 0-3.2 1-4.5 1S5.3 3.4 5.3 5.7c0 1.8.7 3 1.1 4.5.4 1.3.4 2.5.7 4.3.2 1.3.5 3.4 1.4 3.4.9 0 1-1.6 1.3-2.9.2-1 .4-2 1.1-2s.9 1 1.1 2c.3 1.3.4 2.9 1.3 2.9.9 0 1.2-2.1 1.4-3.4.3-1.8.3-3 .7-4.3.4-1.5 1.1-2.7 1.1-4.5 0-2.3-.9-1.3-2.2-1.3s-2.1-1-4.3-1Z"/><circle cx="12" cy="9" r="1.6"/></svg></div>
           <h3>충치 · 신경 치료</h3>
           <p>통증의 원인을 확인하고 레진, 인레이, 크라운 등 상태에 맞는 치료 방법을 안내합니다. 연말 모임·면접·졸업 전 앞니가 살짝 깨지거나 변색된 경우 레진 당일 보수 상담도 가능합니다(상태와 예약 상황에 따라 당일 진행이 어려울 수 있습니다).</p>
           <span class="tag">앞니 레진 보수</span>
         </article>
-
         <article class="card">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V13l3.2-1.2 1-3.8h7.6l1 3.8L20 13v4"/><path d="M4 17h16M7 17v2.5M17 17v2.5M9.5 8.5h5"/></svg></div>
           <h3>보철 치료</h3>
           <p>브릿지, 틀니 등 상실된 치아를 회복하는 보철 치료를 진행합니다.</p>
         </article>
-
         <article class="card card--wide">
           <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 7.5v4.5l3 1.8"/><path d="M17 21c-2.2-1.4-3.4-2.6-3.4-4.2a1.7 1.7 0 0 1 3.4 0c0 1.6-1.2 2.8-3.4 4.2h6.8"/></svg></div>
           <h3>턱관절 · 입안 소수술</h3>
           <p>턱에서 소리가 나거나 아프거나 입이 잘 벌어지지 않는 경우, 이갈이(스플린트) 상담과 입술·볼 안쪽에 생기는 작은 물혹(점액낭종)·구강 내 소수술까지 구강악안면외과 전문의가 직접 진료합니다. 필요 시 보존 치료와 함께 경과를 살펴봅니다. 건강보험심사평가원에 신고한 측두하악관절자극요법(물리치료) 실시기관입니다. 턱관절 통증·이갈이 스플린트뿐 아니라 코골이·수면 중 이 악물기(수면 이갈이) 완화를 위한 구강 내 장치 상담도 진행합니다. 장치의 종류와 적합 여부는 구강 상태와 수면 상태에 따라 달라지며, 코골이는 원인이 다양해 구강 내 장치만으로 해결되지 않을 수 있어 필요하면 수면 관련 검사나 다른 진료과 협진을 안내합니다.</p>
           <a class="card__more" href="/care/#tmj">턱관절·이갈이 진료 안내 · 자가체크 →</a>
         </article>
-      </div>
+        </div>
 
       <!-- 틈새 진료·안심 상담 -->
       <div class="niche">
@@ -2065,6 +2205,7 @@ table.hours .off{color:#6c7f8f}
           <p>어린이 검진에서 잇몸 속 과잉치나 나오지 않는 매복 영구치를 안내받으셨다면, 3D 콘빔CT로 위치와 주변 치아와의 관계를 확인한 뒤 구강악안면외과 전문의가 발치·개창술 등 진료 방향을 상담해 드립니다. 아이의 나이와 치아 발육 상태에 따라 치료 시기와 방법이 달라집니다.</p>
         </article>
       </div>
+      </div>
       <p class="niche__note">위 안내의 치료 가능 여부·시기와 건강보험 적용 범위, 2차 상담 결과는 개인의 구강 상태·전신 건강 상태와 건강보험 기준에 따라 달라지며, 내원 후 진단과 상담을 통해 결정됩니다.</p>
     </div>
   </section>
@@ -2096,6 +2237,15 @@ table.hours .off{color:#6c7f8f}
         </ol>
       </div>
     </div>
+
+    <!-- 더 보기 토글: 비발치 원칙 · 접근성 · 발치 후 주의사항 -->
+    <div class="wrap">
+      <button class="more-toggle more-toggle--onDark" type="button" aria-expanded="false" aria-controls="wisdomMore" data-more-toggle data-label-closed="비발치 원칙·접근성·발치 후 주의사항 더 보기" data-label-open="추가 안내 접기">
+        <span>비발치 원칙·접근성·발치 후 주의사항 더 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div id="wisdomMore" hidden>
 
     <!-- 비발치 원칙 · 치관절제술 대안 -->
     <div class="wrap">
@@ -2166,6 +2316,7 @@ table.hours .off{color:#6c7f8f}
           <figcaption class="vcard__cap"><b>12초 영상</b> · 사랑니 빼고 절대 하면 안 되는 3가지</figcaption>
         </figure>
       </div>
+    </div>
     </div>
   </section>
 
@@ -2281,6 +2432,11 @@ table.hours .off{color:#6c7f8f}
       </div>
 
       <p class="ins__foot">※ 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 건강보험 자격·구강 상태·심사 기준에 따라 달라질 수 있습니다. 이 안내는 진료 정보 제공 목적으로 작성되었으며, 치료 결과와 비용에는 개인차가 있고 부작용이 있을 수 있어 정확한 진단과 치료는 내원 후 상담과 검사를 통해 결정됩니다.</p>
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="insFigureMore" data-more-toggle data-label-closed="건강보험 정리표 이미지·저장용 파일 보기" data-label-open="건강보험 정리표 이미지 접기">
+        <span>건강보험 정리표 이미지·저장용 파일 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="insFigureMore" hidden>
       <figure class="ins__figure">
         <a href="images/고치과의원-건강보험-치과-진료-5가지-정리표.png" target="_blank" rel="noopener">
           <img src="images/고치과의원-건강보험-치과-진료-5가지-정리표.png" alt="상왕십리 고치과의원 건강보험 적용 치과 진료 5가지 한눈에 정리표 — 스케일링 30%, 사랑니 발치 30%, 실란트 10%, 턱관절 물리치료 30%, 만 65세 이상 임플란트·틀니 30%" width="1080" height="1350" loading="lazy" decoding="async">
@@ -2288,6 +2444,7 @@ table.hours .off{color:#6c7f8f}
         <figcaption>건강보험 적용되는 치과 진료 5가지 한눈에 정리표 — 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
       </figure>
       <p><a class="ins__link" href="images/고치과의원-건강보험-치과-진료-5가지-정리표.png" download>이 정리표를 이미지(PNG, 1080×1350)로 저장하기 →</a></p>
+      </div>
 
       <div class="ins__cta">
         <a class="btn btn--primary btn--sm" href="https://m.booking.naver.com/booking/13/bizes/481013" data-cta="insurance" target="_blank" rel="noopener">네이버 예약</a>
@@ -2299,7 +2456,11 @@ table.hours .off{color:#6c7f8f}
   <!-- ================= 3초 치과 유형 테스트 ================= -->
   <section class="section" id="quiz" aria-labelledby="quiz-title">
     <div class="wrap">
-      <div class="quiz">
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="quizBox" data-more-toggle data-label-closed="3초 치과 유형 테스트 해보기" data-label-open="3초 치과 유형 테스트 접기">
+        <span>3초 치과 유형 테스트 해보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="quiz" id="quizBox" hidden>
         <div class="quiz__head">
           <span class="quiz__badge">3문항 · 클릭 3번</span>
           <h2 class="quiz__title" id="quiz-title">3초 치과 유형 테스트</h2>
@@ -2355,7 +2516,12 @@ table.hours .off{color:#6c7f8f}
         <p>12월에는 두 가지 이유로 치과를 찾는 분이 늘어납니다. 하나는 올해 건강보험 스케일링을 아직 받지 못한 경우, 다른 하나는 잇몸이 붓고 양치할 때 피가 나는 경우입니다. 두 경우 모두 잇몸에서 시작하지만, 실제로 필요한 치료는 다를 수 있습니다. 고치과의원은 국민건강보험공단 지정 구강검진기관으로, 12월 31일 마감 전 직장인·지역가입자 국가 구강검진(본인 부담 없음)도 함께 받으실 수 있습니다. 직장인·지역가입자 일반 구강검진은 물론 학생·가족 구강검진도 편안하게 받으실 수 있습니다. 건강보험이 적용되는 다른 치과 진료는 <a href="#insurance"><b>건강보험 적용 5가지 정리표</b></a>에서 한눈에 보실 수 있습니다.</p>
       </div>
 
-      <div class="yearend__grid">
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="yearendGrid" data-more-toggle data-label-closed="연말 스케일링·치주치료 안내 더 보기" data-label-open="연말 스케일링 안내 접기">
+        <span>연말 스케일링·치주치료 안내 더 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="yearend__grid" id="yearendGrid" hidden>
         <article class="ycard ycard--deadline">
           <span class="yearend__badge">2026년 적용 기간 · 12월 31일까지</span>
           <h3>연말 건강보험 스케일링</h3>
@@ -2456,6 +2622,13 @@ table.hours .off{color:#6c7f8f}
           </div>
         </div>
 
+      </div>
+
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="doctorMore" data-more-toggle data-label-closed="진료 철학·대표원장 진료 원칙·전문의 비교 더 보기" data-label-open="진료 철학·원칙·비교 접기">
+        <span>진료 철학·대표원장 진료 원칙·전문의 비교 더 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="doctorMore" hidden>
         <div>
           <span class="eyebrow">Doctor</span>
           <h2 style="font-size:clamp(24px,3.2vw,32px)">한 사람이 끝까지 보는 진료</h2>
@@ -2482,8 +2655,6 @@ table.hours .off{color:#6c7f8f}
             <a class="btn btn--ghost" href="#hours">진료시간 보기</a>
           </div>
         </div>
-      </div>
-
       <!-- 고세욱 대표원장의 진료 원칙 3가지 -->
       <div class="prin" id="principles" aria-labelledby="prin-title">
         <div class="prin__head">
@@ -2569,6 +2740,7 @@ table.hours .off{color:#6c7f8f}
           </table>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2580,7 +2752,11 @@ table.hours .off{color:#6c7f8f}
         <h2 id="shorts-title">원장님이 짧게 짚어 드리는 진료 안내</h2>
         <p>구강악안면외과 전문의 고세욱 대표원장이 자주 묻는 주제를 유튜브 쇼츠로 짧게 정리했습니다. 재생 버튼을 누르면 이 페이지에서 바로 재생됩니다.</p>
       </div>
-      <div class="shorts-grid">
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="shortsGrid" data-more-toggle data-label-closed="원장님 쇼츠 영상 보기" data-label-open="쇼츠 영상 접기">
+        <span>원장님 쇼츠 영상 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="shorts-grid" id="shortsGrid" hidden>
         <article class="short-card">
           <div class="short-card__media">
             <div class="short-card__frame" data-video-id="vh5fkAzm7Kk" data-video-title="사랑니, 바로 안 뽑아도 되는 3가지 경우 — 고치과의원 고세욱 대표원장">
@@ -2649,7 +2825,11 @@ table.hours .off{color:#6c7f8f}
         <h2 id="clinic-title">상왕십리 고치과의원 진료실·진단 장비</h2>
         <p>텐즈힐몰 2층 고치과의원의 진료실과 3D 콘빔CT·파노라마 장비, 접수 데스크입니다. 구강악안면외과 전문의가 같은 공간에서 상담부터 검사, 발치·진료까지 직접 진행합니다.</p>
       </div>
-      <div class="clinic-gallery">
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="clinicGallery" data-more-toggle data-label-closed="진료실·장비 사진 보기" data-label-open="진료실·장비 사진 접기">
+        <span>진료실·장비 사진 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="clinic-gallery" id="clinicGallery" hidden>
         <figure>
           <img src="images/상왕십리-고치과의원-진료실-체어.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="상왕십리 고치과의원 진료실 치과 체어 — 구강악안면외과 전문의 1인 예약제 진료실">
           <figcaption><b>진료실 체어</b>30분 1인 예약제로 운영하는 진료실입니다.</figcaption>
@@ -2675,7 +2855,12 @@ table.hours .off{color:#6c7f8f}
         <p>예약하신 시간에 차분하게 진료받으실 수 있도록 <b>30분 1인 예약제</b>를 중심으로 운영합니다. 전화나 네이버 예약으로 시간을 확인해 주세요.</p>
       </div>
 
-      <div class="hours-wrap">
+      <button class="more-toggle" type="button" aria-expanded="false" aria-controls="hoursWrap" data-more-toggle data-label-closed="요일별 진료시간·예약 안내 더 보기" data-label-open="요일별 진료시간·예약 안내 접기">
+        <span>요일별 진료시간·예약 안내 더 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="hours-wrap" id="hoursWrap" hidden>
         <div>
           <div class="table-card">
             <table class="hours">
@@ -2771,6 +2956,18 @@ table.hours .off{color:#6c7f8f}
             <small>상왕십리동 811 · 221동 2층</small>
           </p>
 
+          <div class="way__btns">
+            <a class="btn btn--ghost btn--sm" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">네이버 지도</a>
+            <a class="btn btn--ghost btn--sm" href="https://place.map.kakao.com/26557511" target="_blank" rel="noopener">카카오맵</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%A7%88%EC%9E%A5%EB%A1%9C%20137" target="_blank" rel="noopener">구글 지도</a>
+            <a class="btn btn--ghost btn--sm" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">⭐ 지도에 저장</a>
+          </div>
+
+          <button class="more-toggle" type="button" aria-expanded="false" aria-controls="wayMore" data-more-toggle data-label-closed="지하철·버스·주차 상세 안내 더 보기" data-label-open="지하철·버스·주차 상세 안내 접기">
+            <span>지하철·버스·주차 상세 안내 더 보기</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="wayMore" hidden>
           <ul class="way__list">
             <li class="way__item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M8.5 20l1.5-3.5M15.5 20 14 16.5"/></svg>
@@ -2797,14 +2994,8 @@ table.hours .off{color:#6c7f8f}
               <span>내비게이션에 <b>‘성동구 고치과’</b>를 검색하시면 찾기 쉽습니다.</span>
             </li>
           </ul>
-
-          <div class="way__btns">
-            <a class="btn btn--ghost btn--sm" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">네이버 지도</a>
-            <a class="btn btn--ghost btn--sm" href="https://place.map.kakao.com/26557511" target="_blank" rel="noopener">카카오맵</a>
-            <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%A7%88%EC%9E%A5%EB%A1%9C%20137" target="_blank" rel="noopener">구글 지도</a>
-            <a class="btn btn--ghost btn--sm" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener">⭐ 지도에 저장</a>
-          </div>
           <p class="way__save">네이버 지도에서 ‘고치과의원’을 <b>저장(⭐)</b>해 두시면 화·목 야간진료 시간과 위치를 바로 확인하실 수 있습니다. 저장해 두신 곳은 다음 방문 때 지도에서 바로 찾아가실 수 있습니다.</p>
+          </div>
         </div>
 
         <div class="tel-box">
@@ -2917,6 +3108,13 @@ table.hours .off{color:#6c7f8f}
           <div class="a"><p>고치과의원은 30분 단위 1인 예약제를 중심으로 운영하며, 예약하신 시간에 한 분씩 진료를 배정합니다. 예약하신 시간에 맞춰 차분하게 집중 진료를 받으실 수 있습니다. 다만 예약 없이 방문하시면 대기가 길어질 수 있으므로 전화(02-2291-9140)나 네이버 예약으로 미리 시간을 잡아 두시길 권해드립니다. 앞선 환자의 진료가 길어지거나 응급 환자가 있는 경우에는 예약 시간보다 조금 기다리실 수 있습니다.</p></div>
         </details>
 
+
+        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="faqMore" data-more-toggle data-label-closed="자주 묻는 질문 더 보기 (24개)" data-label-open="자주 묻는 질문 접기">
+          <span>자주 묻는 질문 더 보기 (24개)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <div class="faq__more" id="faqMore" hidden>
         <details>
           <summary>토요일 진료와 당일 예약이 가능한가요?</summary>
           <div class="a"><p>네. 토요일은 점심시간 없이 오전 10시부터 오후 2시까지 진료합니다. 토요일은 당일 네이버 예약과 전화(02-2291-9140) 예약이 모두 가능하며, 당일 사랑니 발치 상담도 받으실 수 있습니다. 30분 단위 1인 예약제로 운영하므로 예약 가능한 시간을 먼저 확인해 주시길 권해드립니다.</p></div>
@@ -3036,6 +3234,7 @@ table.hours .off{color:#6c7f8f}
           <summary>건강보험이 적용되는 치과 진료에는 무엇이 있나요?</summary>
           <div class="a"><p>스케일링(만 19세 이상 연 1회), 사랑니 발치(단순·매복), 만 18세 이하 실란트(충치 없는 제1·2 큰어금니 교합면, 외래 본인부담 10%), 턱관절 물리치료(측두하악관절자극요법, 신고 실시기관에서 급여 기준 해당 시), 만 65세 이상 임플란트·틀니(임플란트 평생 2개까지, 본인부담률 30% 수준)가 대표적입니다. 본인부담률은 일반 건강보험 가입자·의원급 외래 기준이며, 정확한 적용 여부와 본인부담금은 건강보험 자격과 구강 상태, 심사 기준에 따라 달라질 수 있습니다.</p><p><a href="#insurance">건강보험 적용 5가지 정리표 보기 →</a></p></div>
         </details>
+        </div>
       </div>
     </div>
   </section>
@@ -3159,26 +3358,28 @@ table.hours .off{color:#6c7f8f}
     }
   }
 
-  /* 3. 상단 공지: 기한이 지나면 자동 숨김 + 닫기 */
+  /* 3. 상단 공지(1줄): 기한 지나면 자동 숨김 + 닫기 상태를 localStorage에 저장 */
   var notice = document.getElementById("notice");
+  var NOTICE_STORAGE_KEY = "gdNoticeDismissed";
+  var NOTICE_VERSION = "2026-12-yearend"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
   if (notice) {
     var now = new Date();
-    var limits = [
-      ["noticeXmas", new Date(2026, 11, 26, 0, 0, 0)],   // 성탄절 공지: 2026-12-26 00:00
-      ["noticeYearEnd", new Date(2027, 0, 1, 0, 0, 0)]    // 연말 스케일링 공지: 2027-01-01 00:00
-    ];
-    for (var n = 0; n < limits.length; n++) {
-      var item = document.getElementById(limits[n][0]);
-      if (item && now >= limits[n][1]) { item.parentNode.removeChild(item); }
+    var xmasPart = document.getElementById("noticeXmasPart");
+    if (xmasPart && now >= new Date(2026, 11, 26, 0, 0, 0)) { // 성탄절 문구: 2026-12-26 00:00 이후 제거
+      xmasPart.parentNode.removeChild(xmasPart);
     }
-    if (!notice.querySelector(".notice__inner")) { notice.parentNode.removeChild(notice); }
-    else {
+    var dismissed = false;
+    try { dismissed = window.localStorage.getItem(NOTICE_STORAGE_KEY) === NOTICE_VERSION; } catch (err) { dismissed = false; }
+    if (now >= new Date(2027, 0, 1, 0, 0, 0)) { // 연말 스케일링 공지: 2027-01-01 00:00 이후 전체 숨김
+      notice.parentNode.removeChild(notice);
+    } else if (dismissed) {
+      notice.parentNode.removeChild(notice);
+    } else {
       notice.addEventListener("click", function (e) {
         var btn = e.target.closest ? e.target.closest("[data-notice-close]") : null;
         if (!btn) { return; }
-        var row = btn.parentNode;
-        row.parentNode.removeChild(row);
-        if (!notice.querySelector(".notice__inner")) { notice.parentNode.removeChild(notice); }
+        try { window.localStorage.setItem(NOTICE_STORAGE_KEY, NOTICE_VERSION); } catch (err) {}
+        if (notice.parentNode) { notice.parentNode.removeChild(notice); }
       });
     }
   }
@@ -3582,6 +3783,59 @@ table.hours .off{color:#6c7f8f}
         } catch (err) { /* 통계 실패는 무시 */ }
       });
     })(frames[i]);
+  }
+})();
+</script>
+<script>
+/* 2026-12-21 모바일 길이 최적화 — 더 보기 토글 + 히어로 진료시간 카드 접기 */
+(function () {
+  "use strict";
+
+  /* 1. 더 보기 토글: aria-expanded와 hidden을 함께 전환하고 버튼 문구를 바꿉니다 */
+  var toggles = document.querySelectorAll("[data-more-toggle]");
+  for (var i = 0; i < toggles.length; i++) {
+    (function (btn) {
+      var targetId = btn.getAttribute("aria-controls");
+      var target = targetId ? document.getElementById(targetId) : null;
+      if (!target) { return; }
+      var label = btn.querySelector("span");
+      var closedText = btn.getAttribute("data-label-closed") || (label ? label.textContent : "");
+      var openText = btn.getAttribute("data-label-open") || closedText;
+      btn.addEventListener("click", function () {
+        var next = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", next ? "true" : "false");
+        if (next) { target.removeAttribute("hidden"); } else { target.setAttribute("hidden", ""); }
+        if (label) { label.textContent = next ? openText : closedText; }
+        if (!next) {
+          var r = btn.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > window.innerHeight) { btn.scrollIntoView({ block: "center" }); }
+        }
+      });
+    })(toggles[i]);
+  }
+
+  /* 2. 히어로 '오늘 진료시간' 카드: 모바일에서는 오늘 요일만 보여주고 전체 보기 토글 */
+  var hoursCard = document.querySelector(".hero .hours-card");
+  var hoursToggle = document.getElementById("hoursToggle");
+  if (hoursCard && hoursToggle) {
+    var hoursLabel = hoursToggle.querySelector("span");
+    hoursToggle.addEventListener("click", function () {
+      var open = hoursCard.classList.toggle("is-open");
+      hoursToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (hoursLabel) { hoursLabel.textContent = open ? "진료시간 접기" : "주간 진료시간 전체 보기"; }
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(min-width: 900px)");
+      var resetHours = function () {
+        if (mq.matches) {
+          hoursCard.classList.remove("is-open");
+          hoursToggle.setAttribute("aria-expanded", "false");
+          if (hoursLabel) { hoursLabel.textContent = "주간 진료시간 전체 보기"; }
+        }
+      };
+      if (mq.addEventListener) { mq.addEventListener("change", resetHours); }
+      else if (mq.addListener) { mq.addListener(resetHours); }
+    }
   }
 })();
 </script>
