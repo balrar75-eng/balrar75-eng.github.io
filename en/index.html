@@ -428,6 +428,31 @@ strong{font-weight:700;color:var(--navy)}
 .insurance h3{font-size:clamp(19px,2.2vw,22px);letter-spacing:-0.02em}
 .insurance .note{margin-top:14px}
 
+/* ===== 비급여 예상 가격 표 (Estimated Non-NHIS Fees) ===== */
+.fees{
+  margin-top:18px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.fees h3{padding:22px 20px 0;font-size:clamp(19px,2.2vw,22px);letter-spacing:-0.02em}
+.fees__table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.fees__table thead th{
+  background:var(--bg-soft);padding:12px 20px;text-align:left;font-size:12px;font-weight:800;
+  letter-spacing:.03em;color:var(--muted);white-space:nowrap;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.fees__table thead th.fees__th-price{text-align:right;color:var(--teal-dark)}
+.fees__table tbody th,.fees__table tbody td{
+  padding:15px 20px;border-top:1px solid #eef3f6;text-align:left;vertical-align:top;line-height:1.6;
+}
+.fees__table tbody tr:first-child th,.fees__table tbody tr:first-child td{border-top:0}
+.fees__table tbody th{font-weight:800;color:var(--navy);font-size:15px}
+.fees__table tbody th small{display:block;margin-top:2px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.fees__table tbody td{color:#4a5f73;font-size:14px}
+.fees__table tbody td.fees__price{width:30%;text-align:right;background:#f6fbfb;white-space:nowrap}
+.fees__price strong{display:block;font-size:clamp(17px,2vw,20px);font-weight:800;color:var(--teal-dark);letter-spacing:-.02em;line-height:1.25}
+.fees__note{padding:14px 20px 16px;border-top:1px solid #eef3f6;background:var(--bg-soft);display:grid;gap:4px}
+.fees__note p{font-size:12.5px;color:var(--muted);line-height:1.7}
+
 .flow{display:grid;gap:12px;counter-reset:flow}
 .flow li{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -479,6 +504,32 @@ strong{font-weight:700;color:var(--navy)}
 }
 @media (min-width:900px){
   .insurance{padding:30px 28px}
+  .fees h3{padding:26px 28px 0}
+  .fees__table thead th{padding:13px 28px}
+  .fees__table tbody th,.fees__table tbody td{padding:17px 28px}
+  .fees__note{padding:16px 28px 18px}
+}
+@media (max-width:719px){
+  .fees h3{padding:20px 18px 0}
+  .fees__table{display:block}
+  .fees__table thead{display:none}
+  .fees__table tbody,.fees__table tr,.fees__table th,.fees__table td{display:block;width:auto}
+  .fees__table tbody tr{padding:15px 18px 14px;border-top:1px solid #eef3f6}
+  .fees__table tbody tr:first-child{border-top:0}
+  .fees__table tbody th{padding:0;border-top:0;font-size:16px}
+  .fees__table tbody th small{display:inline;margin-left:6px;font-size:12.5px}
+  .fees__table tbody td{padding:6px 0 0;border-top:0}
+  .fees__table tbody td::before{
+    content:attr(data-label);display:block;font-size:11px;font-weight:800;
+    letter-spacing:.04em;color:var(--muted);margin-bottom:1px;
+  }
+  .fees__table tbody td.fees__price{
+    text-align:left;white-space:normal;background:none;width:auto;
+    padding-top:10px;margin-top:10px;border-top:1px dashed #e4eef0;
+  }
+  .fees__table tbody td.fees__price::before{color:var(--teal-dark)}
+  .fees__price strong{display:inline;font-size:20px}
+  .fees__note{padding:14px 18px 16px}
 }
 @media (min-width:1024px){
   .en-grid{grid-template-columns:repeat(3,1fr);gap:16px}
@@ -934,6 +985,40 @@ strong{font-weight:700;color:var(--navy)}
           <li><strong>TMJ physical therapy</strong> — temporomandibular joint stimulation therapy at a registered clinic; NHIS applies when it meets the coverage criteria (about a 30% outpatient copay for standard NHIS subscribers).</li>
         </ul>
         <p class="note">Coverage rules are set by the Korean National Health Insurance Service and may change. We will confirm whether a treatment is covered after checking your teeth and insurance status. Please ask at reception for the expected cost before treatment — non-covered treatment is explained and carried out only after you agree.</p>
+      </div>
+
+      <div class="fees" id="non-nhis">
+        <h3 id="non-nhis-title">Estimated Non-NHIS Fees (Without Korean National Health Insurance)</h3>
+        <table class="fees__table" aria-labelledby="non-nhis-title">
+          <thead>
+            <tr>
+              <th scope="col">Treatment</th>
+              <th scope="col" class="fees__th-price">Estimated fee</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Airflow Stain Removal <small>착색 제거</small></th>
+              <td class="fees__price" data-label="Estimated fee"><strong>₩30,000</strong></td>
+              <td data-label="Notes">Non-NHIS · 1 session</td>
+            </tr>
+            <tr>
+              <th scope="row">Wisdom Tooth Extraction <small>사랑니 발치</small></th>
+              <td class="fees__price" data-label="Estimated fee"><strong>₩100,000 – ₩200,000</strong></td>
+              <td data-label="Notes">Varies by impaction / difficulty</td>
+            </tr>
+            <tr>
+              <th scope="row">Dental Implant <small>임플란트</small></th>
+              <td class="fees__price" data-label="Estimated fee"><strong>From ₩1,000,000</strong></td>
+              <td data-label="Notes">Per tooth · varies by bone graft / prosthetic plan</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="fees__note">
+          <p>* Final fees depend on your oral condition and 3D CBCT / X-ray diagnosis, and are always explained in advance before treatment.</p>
+          <p>* Patients enrolled in Korean National Health Insurance (NHIS) are eligible for standard insured rates on scaling, wisdom tooth extraction, and exams.</p>
+        </div>
       </div>
     </div>
   </section>
