@@ -47,7 +47,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나는 스케일링? 에어플로우? 3초 자가체크 | 고치과의원</title>
-<meta name="description" content="고치과의원 3초 자가체크 — 올해 건강보험 스케일링 여부, 지금 신경 쓰이는 부분, 편한 방문 시간대 세 가지만 고르면 건강보험 스케일링(만 19세 이상 연 1회·12/31 마감), 에어플로우 착색 제거(비급여 3만 원·30분 1인 예약제), 사랑니·구강검진(3D 콘빔CT·구강악안면외과 전문의 직접 진료) 중 맞는 안내와 예약 링크를 바로 보여드립니다. 서울 성동구 상왕십리 텐즈힐몰 2층.">
+<meta name="description" content="성동구 상왕십리 고치과의원 3초 자가체크 — 스케일링·에어플로우·사랑니·구강검진 중 맞는 안내와 예약 링크.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="고치과의원">
 <meta name="theme-color" content="#0F2942">
@@ -62,7 +62,7 @@
 <meta property="og:site_name" content="고치과의원">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="나는 스케일링? 에어플로우? 3초 자가체크 | 고치과의원">
-<meta property="og:description" content="세 가지만 고르면 건강보험 스케일링·에어플로우 착색 제거(비급여 3만 원)·사랑니·구강검진 중 지금 상황에 맞는 안내와 예약 링크를 바로 보여드립니다. 성동구 상왕십리 텐즈힐몰 2층 고치과의원.">
+<meta property="og:description" content="성동구 상왕십리 고치과의원 3초 자가체크 — 스케일링·에어플로우·사랑니·구강검진 중 맞는 안내와 예약 링크.">
 <meta property="og:url" content="https://balrar75-eng.github.io/check/">
 <meta property="og:image" content="https://balrar75-eng.github.io/images/고치과의원-상왕십리-치과-대표이미지.png">
 <meta property="og:image:type" content="image/png">
@@ -71,7 +71,7 @@
 <meta property="og:image:alt" content="상왕십리 고치과의원 — 구강악안면외과 전문의가 직접 진료하는 성동구 텐즈힐몰 2층 치과">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나는 스케일링? 에어플로우? 3초 자가체크 | 고치과의원">
-<meta name="twitter:description" content="세 가지만 고르면 건강보험 스케일링·에어플로우 착색 제거·사랑니·구강검진 중 맞는 안내와 예약 링크를 바로 안내합니다.">
+<meta name="twitter:description" content="성동구 상왕십리 고치과의원 3초 자가체크 — 스케일링·에어플로우·사랑니·구강검진 중 맞는 안내와 예약 링크.">
 <meta name="twitter:image" content="https://balrar75-eng.github.io/images/고치과의원-상왕십리-치과-대표이미지.png">
 <style>
 :root{
@@ -714,6 +714,7 @@ strong{font-weight:700;color:var(--navy)}
 @media (min-width:900px){
   .qz-opts--3{grid-template-columns:repeat(3,1fr)}
 }
+.is-hidden{display:none!important}
 </style>
 <script type="application/ld+json">
 {
@@ -976,7 +977,7 @@ strong{font-weight:700;color:var(--navy)}
             </div>
           </div>
 
-          <div class="qz-step" data-step="1" hidden>
+          <div class="qz-step is-hidden" data-step="1">
             <p class="qz-q" id="ckQ2"><em aria-hidden="true">Q2</em>지금 제일 신경 쓰이는 부분은요?</p>
             <div class="qz-opts qz-opts--3" role="group" aria-labelledby="ckQ2">
               <button class="qz-opt" type="button" data-q="1" data-a="stain"><b>커피·차·담배 착색/겉변색</b><small>치아 표면의 착색·겉변색이 신경 쓰여요</small></button>
@@ -986,7 +987,7 @@ strong{font-weight:700;color:var(--navy)}
             <button class="qz-back" type="button">← 이전 질문</button>
           </div>
 
-          <div class="qz-step" data-step="2" hidden>
+          <div class="qz-step is-hidden" data-step="2">
             <p class="qz-q" id="ckQ3"><em aria-hidden="true">Q3</em>편한 방문 시간대는요?</p>
             <div class="qz-opts qz-opts--3" role="group" aria-labelledby="ckQ3">
               <button class="qz-opt" type="button" data-q="2" data-a="day"><b>평일 낮</b><small>월·화·목·금 10:00~19:00</small></button>
@@ -996,7 +997,7 @@ strong{font-weight:700;color:var(--navy)}
             <button class="qz-back" type="button">← 이전 질문</button>
           </div>
 
-          <div class="qz-result" id="ckResult" role="status" aria-live="polite" hidden></div>
+          <div class="qz-result is-hidden" id="ckResult" role="status" aria-live="polite"></div>
         </div>
 
         <p class="check-foot">이 자가체크는 일반적인 진료·건강보험 안내를 돕기 위한 참고용 자료이며, 의학적 진단이나 치료·비용을 확정하지 않습니다. 실제 진료와 치료 여부는 구강악안면외과 전문의(원장)가 직접 확인한 뒤 결정합니다.</p>
@@ -1428,11 +1429,11 @@ strong{font-weight:700;color:var(--navy)}
 
   function paint() {
     for (var i = 0; i < steps.length; i++) {
-      if (i === step && !done) { steps[i].removeAttribute("hidden"); }
-      else { steps[i].setAttribute("hidden", ""); }
+      if (i === step && !done) { steps[i].classList.remove("is-hidden"); }
+      else { steps[i].classList.add("is-hidden"); }
     }
-    if (done) { box.removeAttribute("hidden"); }
-    else { box.setAttribute("hidden", ""); box.innerHTML = ""; }
+    if (done) { box.classList.remove("is-hidden"); }
+    else { box.classList.add("is-hidden"); box.innerHTML = ""; }
     if (count) { count.textContent = done ? "결과" : (step + 1) + " / 3"; }
     for (var d = 0; d < dots.length; d++) {
       if (done || d <= step) { dots[d].classList.add("is-on"); }
