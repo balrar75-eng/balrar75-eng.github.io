@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:고;세욱;;;
+FN;CHARSET=UTF-8:고세욱 (고치과의원)
+ORG;CHARSET=UTF-8:고치과의원
+TITLE;CHARSET=UTF-8:대표원장 · 구강악안면외과 전문의
+TEL;TYPE=WORK,VOICE:+82-2-2291-9140
+ADR;TYPE=WORK;CHARSET=UTF-8:;;마장로 137 텐즈힐몰 2층 122·123호;성동구;서울;;대한민국
+URL:https://balrar75-eng.github.io
+URL;TYPE=WORK:https://balrar75-eng.github.io/card/
+NOTE;CHARSET=UTF-8:상왕십리역 도보 약 10분 · 신설동역 10번 출구 도보 5분 · 텐즈힐몰 지하주차장 2시간 무료
+END:VCARD

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — 방문자 통계(GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23FH0SZV6L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23FH0SZV6L');
+</script>
+<script>
+/* GA4 CTA 클릭 추적 — 전화 · 네이버 예약 · 네이버 지도 · 연락처 저장 · 홈페이지 */
+(function () {
+  function ctaName(href) {
+    if (/^tel:/i.test(href)) { return "click_phone_call"; }
+    if (/booking\.naver\.com/i.test(href)) { return "click_naver_booking"; }
+    if (/map\.naver\.com/i.test(href)) { return "click_naver_map"; }
+    if (/\.vcf(\?|$)/i.test(href)) { return "click_save_contact"; }
+    if (/^https?:\/\/balrar75-eng\.github\.io\/?$/i.test(href)) { return "click_homepage"; }
+    return null;
+  }
+  function ctaLocation(el) {
+    for (var n = el; n && n.getAttribute; n = n.parentElement) {
+      var v = n.getAttribute("data-cta");
+      if (v) { return v; }
+    }
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.nodeType !== 1) { t = t.parentNode; }
+    if (!t || !t.closest) { return; }
+    var a = t.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href") || "";
+    var name = a.id === "saveContact" ? "click_save_contact" : ctaName(href);
+    if (!name || typeof window.gtag !== "function") { return; }
+    window.gtag("event", name, {
+      page_path: location.pathname,
+      link_location: ctaLocation(a),
+      link_url: href,
+      transport_type: "beacon"
+    });
+  }, true);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고치과의원 모바일 명함 | 고세욱 대표원장 · 구강악안면외과 전문의</title>
+<meta name="description" content="고치과의원 고세욱 대표원장 모바일 명함. 전화·네이버 예약·길찾기·연락처 저장을 한 번에. 서울 성동구 상왕십리 텐즈힐몰 2층.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="고치과의원">
+<meta name="theme-color" content="#0A1F36">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://balrar75-eng.github.io/card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="고치과의원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고치과의원 모바일 명함 | 고세욱 대표원장">
+<meta property="og:description" content="구강악안면외과 전문의 고세욱 대표원장. 전화·네이버 예약·길찾기·연락처 저장을 한 번에.">
+<meta property="og:url" content="https://balrar75-eng.github.io/card/">
+<meta property="og:image" content="https://balrar75-eng.github.io/images/고치과의원-고세욱-대표원장.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --navy:#0e2a47;
+  --navy-deep:#0a1f36;
+  --navy-soft:#1b3f63;
+  --teal:#0d7377;
+  --teal-dark:#0a5c60;
+  --teal-bright:#2aa5a9;
+  --mint:#e8f4f3;
+  --mint-soft:#f2f8f8;
+  --gold:#e9cf96;
+  --gold-deep:#c9a45c;
+  --ink:#17232f;
+  --muted:#566778;
+  --line:#e2e9ef;
+  --bg:#f2f6f8;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(14,42,71,.04), 0 4px 14px rgba(14,42,71,.05);
+  --shadow-md:0 10px 30px rgba(14,42,71,.12);
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:#07182b;
+  font-size:16px;line-height:1.6;letter-spacing:-0.01em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px;border-radius:8px}
+
+.page{
+  width:100%;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  background:var(--bg);position:relative;overflow:hidden;
+}
+
+/* ───── 히어로 ───── */
+.hero{
+  position:relative;color:#fff;padding:20px 20px 80px;overflow:hidden;
+  background:
+    radial-gradient(420px 320px at 92% -8%, rgba(42,165,169,.40) 0%, rgba(42,165,169,0) 62%),
+    radial-gradient(360px 260px at -12% 110%, rgba(13,115,119,.34) 0%, rgba(13,115,119,0) 65%),
+    linear-gradient(160deg,#12365c 0%,#0e2a47 46%,#0a1f36 100%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,rgba(233,207,150,0),#e9cf96 30%,#f3e0b0 50%,#e9cf96 70%,rgba(233,207,150,0));
+  opacity:.9;
+}
+.hero__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand__mark{
+  width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:rgba(233,207,150,.14);border:1px solid rgba(233,207,150,.55);
+  color:#f3e0b0;font-weight:800;font-size:18px;line-height:1;
+}
+.brand__txt b{display:block;font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;color:#fff}
+.brand__txt small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#9db6cb;line-height:1.3;margin-top:1px}
+.hero__tag{
+  font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#cfe0ee;
+  letter-spacing:.04em;white-space:nowrap;
+}
+
+.profile{display:flex;align-items:center;gap:16px}
+.profile__photo{
+  width:122px;flex:none;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
+  border:2px solid rgba(233,207,150,.7);
+  box-shadow:0 10px 26px rgba(0,0,0,.38);
+  background:#1a2a1e;
+}
+.profile__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.profile__who{min-width:0}
+.profile__role{
+  font-size:12.5px;font-weight:700;color:#f0d9a4;letter-spacing:.005em;line-height:1.45;
+  margin-bottom:6px;
+}
+.profile__name{
+  font-size:31px;font-weight:800;line-height:1.15;letter-spacing:-0.03em;color:#fff;white-space:nowrap;
+}
+.profile__name small{font-size:15px;font-weight:600;color:#cfe0ee;letter-spacing:-0.01em;margin-left:5px}
+.profile__clinic{margin-top:8px;font-size:13.5px;font-weight:600;color:#b9cede;line-height:1.45}
+.hero__line{margin-top:18px;font-size:15.5px;line-height:1.6;color:#dbe8f2;letter-spacing:-0.01em}
+.hero__line strong{color:#f3e0b0;font-weight:800}
+.hero__chips{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px}
+.hero__chips li{
+  font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#d5e4f0;
+}
+
+/* ───── 본문 ───── */
+.body{padding:0 16px calc(30px + env(safe-area-inset-bottom,0px));margin-top:-54px;position:relative;z-index:2}
+
+/* 빠른 실행 */
+.quick{display:flex;flex-direction:column;gap:10px}
+.call{
+  display:flex;align-items:center;gap:14px;padding:14px 18px 14px 15px;border-radius:20px;
+  background:linear-gradient(135deg,#f5e4bb 0%,#e8cc8d 52%,#d4af63 100%);
+  color:var(--navy-deep);
+  box-shadow:0 14px 30px rgba(10,31,54,.38), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.call:active{transform:scale(.985);box-shadow:0 8px 18px rgba(10,31,54,.34)}
+.call__icon{
+  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--navy-deep);color:#f3e0b0;box-shadow:0 4px 10px rgba(10,31,54,.3);
+}
+.call__icon svg{width:22px;height:22px}
+.call__t{flex:1;min-width:0}
+.call__t b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.72;line-height:1.3}
+.call__t span{display:block;font-size:25px;font-weight:800;letter-spacing:.005em;line-height:1.2}
+.call__go{flex:none;width:20px;height:20px;opacity:.65}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  min-height:106px;padding:13px 13px 12px;border-radius:var(--radius);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.tile:hover{border-color:#cfe0e6;box-shadow:var(--shadow-md)}
+.tile:active{transform:scale(.98)}
+.tile__ico{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:var(--mint);color:var(--teal);
+  margin-bottom:8px;
+}
+.tile__ico svg{width:20px;height:20px}
+.tile b{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.3}
+.tile small{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.35}
+.tile--book{
+  background:linear-gradient(160deg,#108186 0%,#0d7377 55%,#0a5c60 100%);
+  border-color:transparent;box-shadow:0 10px 22px rgba(13,115,119,.32);
+}
+.tile--book .tile__ico{background:rgba(255,255,255,.16);color:#fff}
+.tile--book b{color:#fff}
+.tile--book small{color:rgba(255,255,255,.82)}
+
+/* 정보 박스 */
+.box{
+  margin-top:12px;padding:16px 16px 15px;border-radius:var(--radius);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.box__head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.box__ico{
+  width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:var(--mint);color:var(--teal);
+}
+.box__ico svg{width:16px;height:16px}
+.box__head h2{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.3;flex:1}
+.live{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;
+  background:#e3f5ef;color:#0a6b4f;letter-spacing:-0.01em;white-space:nowrap;
+}
+.live i{width:7px;height:7px;border-radius:50%;background:#12a36f;display:block}
+.live[data-state="open"] i{box-shadow:0 0 0 3px rgba(18,163,111,.22)}
+.live[data-state="lunch"]{background:#fdf3dd;color:#8a5a06}
+.live[data-state="lunch"] i{background:#e0a020}
+.live[data-state="off"]{background:#eef1f4;color:#566778}
+.live[data-state="off"] i{background:#94a3b3}
+.live__note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:-2px 0 8px}
+
+.hours li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px dashed #e4ecf1;
+}
+.hours li:last-child{border-bottom:0;padding-bottom:2px}
+.hours .day{font-size:15px;font-weight:700;color:var(--navy);flex:none;letter-spacing:-0.01em}
+.hours .time{font-size:15.5px;font-weight:600;color:var(--ink);text-align:right;line-height:1.35}
+.hours .time em{
+  display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--teal-dark);margin-top:2px;
+}
+.hours li.is-off .day,.hours li.is-off .time{color:#8a99a8}
+.hours li.is-off .time{font-weight:600}
+.hours li.is-today{
+  margin:0 -10px;padding:9px 10px;border-radius:11px;
+  background:#e9f5f4;border-bottom-color:transparent;
+}
+.hours li.is-today + li{border-top:1px dashed transparent}
+.hours li.is-today .day::after{
+  content:"오늘";display:inline-block;margin-left:6px;padding:1px 6px 2px;border-radius:6px;
+  background:var(--teal);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:1.5px;
+}
+.box__foot{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+.addr{font-size:17px;font-weight:700;color:var(--navy);line-height:1.5;letter-spacing:-0.02em}
+.facts{margin-top:10px;display:grid;gap:7px}
+.facts li{display:flex;gap:8px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.facts svg{width:17px;height:17px;flex:none;color:var(--teal);margin-top:2px}
+.facts b{color:var(--teal-dark);font-weight:700}
+.mini-row{display:flex;gap:8px;margin-top:13px}
+.mini{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:11px 8px;border-radius:12px;font-size:13.5px;font-weight:700;letter-spacing:-0.01em;
+  border:1px solid #cfe0e4;background:#f6fafb;color:var(--teal-dark);cursor:pointer;
+  transition:background .12s ease,border-color .12s ease;
+  text-align:center;line-height:1.3;
+}
+.mini:hover{background:var(--mint)}
+.mini:active{background:#dcefee}
+.mini svg{width:15px;height:15px;flex:none}
+.mini.is-done{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.spec + .spec{margin-top:12px}
+.spec__lab{
+  display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7c8c9c;
+  margin-bottom:7px;text-transform:uppercase;
+}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags li{
+  font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:999px;
+  background:var(--mint-soft);border:1px solid #d2e7e5;color:#134e52;letter-spacing:-0.01em;line-height:1.4;
+}
+.tags--teal li{background:var(--mint);border-color:#b9dedb;color:var(--teal-dark);font-weight:700}
+.care-note{margin-top:13px;padding-top:12px;border-top:1px dashed #e4ecf1;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* 푸터 */
+.foot{padding:20px 6px 6px;text-align:center}
+.foot__note{font-size:12px;color:#7b8a99;line-height:1.65}
+.foot__links{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-size:13px;font-weight:700}
+.foot__links a{color:var(--teal-dark);padding:4px 2px}
+.foot__links a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot__links span{color:#b3c1cd}
+.foot__copy{margin-top:10px;font-size:11.5px;color:#93a3b2;letter-spacing:.04em}
+
+@media (min-width:540px){
+  body{padding:28px 0}
+  .page{border-radius:28px;min-height:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero__top">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">고</span>
+        <span class="brand__txt"><b>고치과의원</b><small>GO DENTAL CLINIC</small></span>
+      </div>
+      <span class="hero__tag">모바일 명함</span>
+    </div>
+
+    <div class="profile">
+      <figure class="profile__photo">
+        <img src="/images/고치과의원-고세욱-대표원장.jpg" width="1000" height="1250" alt="고치과의원 고세욱 대표원장 — 구강악안면외과 전문의, 텐즈힐몰 2층 고치과 간판 앞에서 촬영한 가운 사진" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="profile__who">
+        <p class="profile__role">구강악안면외과 전문의</p>
+        <h1 class="profile__name">고세욱<small>대표원장</small></h1>
+        <p class="profile__clinic">고치과의원 · 텐즈힐몰 2층</p>
+      </div>
+    </div>
+
+    <p class="hero__line">상담부터 발치·임플란트까지<br><strong>대표원장이 직접</strong> 진료합니다.</p>
+    <ul class="hero__chips" aria-label="주요 특징">
+      <li>3D 콘빔CT</li>
+      <li>에어플로우</li>
+      <li>30분 1인 예약제</li>
+    </ul>
+  </header>
+
+  <main class="body">
+
+    <!-- 빠른 실행 -->
+    <section class="quick" aria-label="빠른 실행">
+      <a class="call" href="tel:02-2291-9140" data-cta="card_call" aria-label="전화 걸기 02-2291-9140">
+        <span class="call__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        </span>
+        <span class="call__t">
+          <b>전화 걸기</b>
+          <span>02-2291-9140</span>
+        </span>
+        <svg class="call__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+
+      <div class="grid">
+        <a class="tile tile--book" href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" data-cta="card_booking">
+          <span class="tile__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8.5 14.5h3M8.5 17.5h7"/></svg>
+          </span>
+          <b>네이버 예약</b>
+          <small>온라인으로 시간 확인</small>
+        </a>
+
+        <a class="tile" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener" data-cta="card_map">
+          <span class="tile__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          </span>
+          <b>길찾기</b>
+          <small>네이버 지도로 열기</small>
+        </a>
+
+        <a class="tile" href="go-dental.vcf" download="고치과의원-고세욱.vcf" id="saveContact" data-cta="card_save">
+          <span class="tile__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7.5" r="3.5"/><path d="M19 8v6M22 11h-6"/></svg>
+          </span>
+          <b>연락처 저장</b>
+          <small>휴대폰 연락처에 추가</small>
+        </a>
+
+        <a class="tile" href="https://balrar75-eng.github.io/" data-cta="card_home">
+          <span class="tile__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>
+          </span>
+          <b>공식 홈페이지</b>
+          <small>진료 안내·오시는 길</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- 진료시간 -->
+    <section class="box" aria-labelledby="hours-h">
+      <div class="box__head">
+        <span class="box__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </span>
+        <h2 id="hours-h">진료시간</h2>
+        <span class="live" id="liveBadge" data-state="open"><i aria-hidden="true"></i><span id="liveText">지금 진료 중</span></span>
+      </div>
+      <p class="live__note" id="liveNote">정기 진료시간 기준 안내입니다.</p>
+
+      <ul class="hours" id="hoursList">
+        <li data-days="1,5"><span class="day">월·금</span><span class="time">10:00 – 19:00</span></li>
+        <li data-days="2,4"><span class="day">화·목</span><span class="time">10:00 – 20:30<em>야간진료 · 사전 예약</em></span></li>
+        <li data-days="6"><span class="day">토</span><span class="time">10:00 – 14:00</span></li>
+        <li class="is-off" data-days="0,3"><span class="day">수·일·공휴일</span><span class="time">휴진</span></li>
+      </ul>
+      <p class="box__foot">점심 12:30 – 14:00 · 토요일은 점심시간 없이 진료<br>화·목 야간진료는 사전 예약 환자에 한해 운영합니다.</p>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="box" aria-labelledby="loc-h">
+      <div class="box__head">
+        <span class="box__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        </span>
+        <h2 id="loc-h">오시는 길</h2>
+      </div>
+      <p class="addr">서울 성동구 마장로 137<br>텐즈힐몰 2층 122·123호</p>
+      <ul class="facts">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18l-2 3M16 18l2 3M8.5 7.5h7"/></svg>
+          <span>상왕십리역 도보 약 10분<br>신설동역 10번 출구 도보 5분</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.6a3 3 0 0 1 0 6H9.5"/></svg>
+          <span>텐즈힐몰 지하주차장 <b>2시간 무료</b></span>
+        </li>
+      </ul>
+      <div class="mini-row">
+        <a class="mini" href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener" data-cta="card_map2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          네이버 지도 열기
+        </a>
+        <button class="mini" type="button" id="copyAddr" data-addr="서울 성동구 마장로 137 텐즈힐몰 2층 122·123호">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span>주소 복사</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 진료 안내 -->
+    <section class="box" aria-labelledby="care-h">
+      <div class="box__head">
+        <span class="box__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 14.6 8.8l6 .9-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6L3.4 9.7l6-.9Z"/></svg>
+        </span>
+        <h2 id="care-h">진료 안내</h2>
+      </div>
+      <div class="spec">
+        <span class="spec__lab">주요 진료</span>
+        <ul class="tags">
+          <li>매복 사랑니 당일 발치 상담</li>
+          <li>임플란트</li>
+          <li>턱관절</li>
+          <li>국가 구강검진</li>
+        </ul>
+      </div>
+      <div class="spec">
+        <span class="spec__lab">보유 장비</span>
+        <ul class="tags tags--teal">
+          <li>3D 콘빔CT</li>
+          <li>에어플로우</li>
+        </ul>
+      </div>
+      <p class="care-note">보건복지부 인증 구강악안면외과 전문의가 상담부터 발치·임플란트·사후관리까지 직접 진료합니다.</p>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__note">이 페이지는 고치과의원 진료 정보 안내용입니다. 진료 결과와 비용은 구강 상태에 따라 개인차가 있으며 부작용이 있을 수 있어, 정확한 진단과 치료는 내원 후 상담·검사를 통해 안내드립니다.</p>
+      <p class="foot__links">
+        <a href="https://balrar75-eng.github.io/" data-cta="card_footer_home">공식 홈페이지</a><span>·</span>
+        <a href="https://map.naver.com/p/entry/place/36477369" target="_blank" rel="noopener" data-cta="card_footer_map">네이버 지도</a><span>·</span>
+        <a href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" data-cta="card_footer_booking">네이버 예약</a>
+      </p>
+      <p class="foot__copy">© 고치과의원 GO DENTAL CLINIC</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── 1. 서울 시간 기준 '오늘 진료' 상태 (정기 진료시간 기준) ── */
+  var SCHEDULE = {
+    0: null,                 /* 일요일 휴진 */
+    1: { open: 600, close: 1140, lunch: true },
+    2: { open: 600, close: 1230, lunch: true, night: true },
+    3: null,                 /* 수요일 휴진 */
+    4: { open: 600, close: 1230, lunch: true, night: true },
+    5: { open: 600, close: 1140, lunch: true },
+    6: { open: 600, close: 840, lunch: false }
+  };
+  var DAY_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  var LUNCH_START = 750; /* 12:30 */
+  var LUNCH_END = 840;   /* 14:00 */
+
+  function hm(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+  function seoulNow() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Seoul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var o = {};
+    for (var i = 0; i < parts.length; i++) { o[parts[i].type] = parts[i].value; }
+    var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var h = parseInt(o.hour, 10); if (h === 24) { h = 0; }
+    return { day: map[o.weekday], min: h * 60 + parseInt(o.minute, 10) };
+  }
+  function nextOpen(now) {
+    for (var i = 1; i <= 8; i++) {
+      var d = (now.day + i) % 7;
+      if (SCHEDULE[d]) {
+        var when = (i === 1 ? "내일" : DAY_KO[d]) + " " + hm(SCHEDULE[d].open);
+        return when;
+      }
+    }
+    return "";
+  }
+
+  function updateLive() {
+    var badge = document.getElementById("liveBadge");
+    var text = document.getElementById("liveText");
+    var note = document.getElementById("liveNote");
+    var list = document.getElementById("hoursList");
+    if (!badge || !text || !note) { return; }
+    var now, s;
+    try { now = seoulNow(); } catch (err) { return; }
+    s = SCHEDULE[now.day];
+    var state = "open", label = "지금 진료 중", line = "";
+
+    if (!s) {
+      state = "off"; label = "오늘 휴진";
+      line = "오늘은 정기 휴진일입니다. 다음 진료: " + nextOpen(now);
+    } else if (now.min < s.open) {
+      state = "off"; label = "진료 전";
+      line = "오늘 " + hm(s.open) + "에 진료를 시작합니다.";
+    } else if (now.min >= s.close) {
+      state = "off"; label = "진료 종료";
+      line = "오늘 진료가 끝났습니다. 다음 진료: " + nextOpen(now);
+    } else if (s.lunch && now.min >= LUNCH_START && now.min < LUNCH_END) {
+      state = "lunch"; label = "점심시간";
+      line = "점심시간입니다. " + hm(LUNCH_END) + "에 오후 진료를 시작합니다.";
+    } else {
+      state = "open"; label = "지금 진료 중";
+      line = "오늘 " + hm(s.close) + "까지 진료합니다." + (s.night ? " (야간진료 · 사전 예약)" : "");
+    }
+    badge.setAttribute("data-state", state);
+    text.textContent = label;
+    note.textContent = line + " · 정기 진료시간 기준, 법정 공휴일 휴무";
+
+    if (list) {
+      var rows = list.querySelectorAll("li[data-days]");
+      for (var j = 0; j < rows.length; j++) {
+        var days = (rows[j].getAttribute("data-days") || "").split(",");
+        rows[j].classList.toggle("is-today", days.indexOf(String(now.day)) !== -1);
+      }
+    }
+  }
+  updateLive();
+  /* 자정을 넘겨 열려 있는 경우 등 1분마다 갱신 */
+  setInterval(updateLive, 60000);
+
+  /* ── 2. 연락처 저장: Blob vCard 다운로드(정적 .vcf 파일은 백업) ── */
+  var saveBtn = document.getElementById("saveContact");
+  if (saveBtn && window.Blob && window.URL && URL.createObjectURL) {
+    saveBtn.addEventListener("click", function (e) {
+      try {
+        var vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N;CHARSET=UTF-8:고;세욱;;;",
+          "FN;CHARSET=UTF-8:고세욱 (고치과의원)",
+          "ORG;CHARSET=UTF-8:고치과의원",
+          "TITLE;CHARSET=UTF-8:대표원장 · 구강악안면외과 전문의",
+          "TEL;TYPE=WORK,VOICE:+82-2-2291-9140",
+          "ADR;TYPE=WORK;CHARSET=UTF-8:;;마장로 137 텐즈힐몰 2층 122·123호;성동구;서울;;대한민국",
+          "URL:https://balrar75-eng.github.io",
+          "URL;TYPE=WORK:https://balrar75-eng.github.io/card/",
+          "NOTE;CHARSET=UTF-8:상왕십리역 도보 약 10분 · 신설동역 10번 출구 도보 5분 · 텐즈힐몰 지하주차장 2시간 무료",
+          "END:VCARD",
+          ""
+        ].join("\r\n");
+        var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "고치과의원-고세욱.vcf";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.parentNode.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+        e.preventDefault();
+      } catch (err) { /* 실패 시 정적 go-dental.vcf 링크로 이동 */ }
+    });
+  }
+
+  /* ── 3. 주소 복사 ── */
+  var copyBtn = document.getElementById("copyAddr");
+  if (copyBtn) {
+    var copyLabel = copyBtn.querySelector("span");
+    var resetTimer = null;
+    var done = function (ok) {
+      if (!copyLabel) { return; }
+      copyLabel.textContent = ok ? "복사됨" : "주소를 길게 눌러 복사";
+      copyBtn.classList.toggle("is-done", ok);
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "click_copy_address", { page_path: location.pathname, link_location: "card_address", transport_type: "beacon" });
+      }
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        copyLabel.textContent = "주소 복사";
+        copyBtn.classList.remove("is-done");
+      }, 2200);
+    };
+    copyBtn.addEventListener("click", function () {
+      var text = copyBtn.getAttribute("data-addr") || "";
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "@id": "https://balrar75-eng.github.io/card/#dentist",
+  "name": "고치과의원",
+  "alternateName": "GO DENTAL CLINIC",
+  "url": "https://balrar75-eng.github.io/card/",
+  "telephone": "+82-2-2291-9140",
+  "image": "https://balrar75-eng.github.io/images/고치과의원-고세욱-대표원장.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "마장로 137 텐즈힐몰 2층 122·123호",
+    "addressLocality": "성동구",
+    "addressRegion": "서울",
+    "addressCountry": "KR"
+  },
+  "employee": {
+    "@type": "Person",
+    "name": "고세욱",
+    "jobTitle": "대표원장 · 구강악안면외과 전문의"
+  },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Friday"], "opens": "10:00", "closes": "19:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "10:00", "closes": "20:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}
+  ],
+  "sameAs": [
+    "https://map.naver.com/p/entry/place/36477369",
+    "https://m.booking.naver.com/booking/13/bizes/481013"
+  ]
+}
+</script>
+</body>
+</html>
