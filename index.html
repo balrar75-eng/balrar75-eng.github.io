@@ -1456,14 +1456,6 @@ table.hours .off{color:#6c7f8f}
       "specialOpeningHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "validFrom": "2026-12-25",
-          "validThrough": "2026-12-25",
-          "opens": "10:00",
-          "closes": "14:00",
-          "description": "성탄절 단축진료 (점심시간 없이 진료, 예약 13:00까지)"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
           "validFrom": "2027-01-01",
           "validThrough": "2027-01-01",
           "opens": "10:00",
@@ -1901,7 +1893,7 @@ table.hours .off{color:#6c7f8f}
           "name": "휴무일과 점심시간은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매주 수요일과 일요일, 법정 공휴일은 휴무입니다. 평일 점심시간은 12시 30분부터 14시까지이며, 토요일은 점심시간 없이 10시부터 14시까지 진료합니다. 토요일은 당일 예약(네이버 예약·전화 02-2291-9140)과 사랑니 발치 상담이 가능합니다. 2026년 12월 25일(금) 성탄절과 2027년 1월 1일(금) 새해 첫날은 10시부터 14시까지 점심시간 없이 단축진료하며, 예약은 13시까지 받습니다."
+            "text": "매주 수요일과 일요일, 법정 공휴일은 휴무입니다. 평일 점심시간은 12시 30분부터 14시까지이며, 토요일은 점심시간 없이 10시부터 14시까지 진료합니다. 토요일은 당일 예약(네이버 예약·전화 02-2291-9140)과 사랑니 발치 상담이 가능합니다. 2027년 1월 1일(금) 새해 첫날은 10시부터 14시까지 점심시간 없이 단축진료하며, 예약은 13시까지 받습니다."
           }
         },
         {
@@ -1953,11 +1945,11 @@ table.hours .off{color:#6c7f8f}
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<!-- 상단 공지(1줄): 성탄절 단축진료(2026-12-26 이후 그 문구만 제거) · 연말 건강보험 스케일링(2027-01-01 이후 그 문구만 제거) · 새해 첫날 단축진료(2027-01-02 이후 배너 전체 숨김) · 닫기 상태는 localStorage에 저장 -->
+<!-- 상단 공지(1줄): 연말 건강보험 스케일링(2027-01-01 이후 그 문구만 제거) · 새해 첫날 단축진료(2027-01-02 이후 배너 전체 숨김) · 닫기 상태는 localStorage에 저장 -->
 <div class="notice" id="notice" role="region" aria-label="진료 안내">
   <div class="notice__inner" id="noticeBar">
     <span class="notice__tag">공지</span>
-    <p class="notice__text" title="12월 25일(금) 성탄절과 1월 1일(금) 새해 첫날은 오전 10시~오후 2시 점심시간 없이 단축진료하며, 예약은 오후 1시까지 받습니다. 2026년 건강보험 스케일링은 12월 31일까지이며 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다."><span id="noticeXmasPart"><b>성탄절 12/25</b> · </span><span id="noticeNewYearPart"><b>새해 첫날 1/1</b> 10~14시</span><span id="noticeYearendPart"> · <b>스케일링</b> <a href="#yearend">12/31 마감</a></span></p>
+    <p class="notice__text" title="1월 1일(금) 새해 첫날은 오전 10시~오후 2시 점심시간 없이 단축진료하며, 예약은 오후 1시까지 받습니다. 2026년 건강보험 스케일링은 12월 31일까지이며 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다."><span id="noticeNewYearPart"><b>새해 첫날 1/1</b> 10~14시</span><span id="noticeYearendPart"> · <b>스케일링</b> <a href="#yearend">12/31 마감</a></span></p>
     <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
   </div>
 </div>
@@ -2952,7 +2944,7 @@ table.hours .off{color:#6c7f8f}
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>화요일·목요일 야간진료는 사전 예약 환자에 한해 운영합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>수요일 휴진 대신 화·목요일은 밤 8시 30분까지 넉넉하게 야간진료합니다.</li>
             <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>30분 1인 예약제로 운영합니다. 예약하신 시간에 한 분씩 진료를 배정하며, 현장 진료 상황에 따라 대기가 발생할 수 있습니다.</li>
-            <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>매주 수요일, 일요일, 법정 공휴일은 휴무입니다. 다만 12월 25일(금) 성탄절과 1월 1일(금) 새해 첫날은 10:00~14:00 단축진료합니다(점심시간 없음, 예약 13:00까지).</li>
+            <li class="note-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>매주 수요일, 일요일, 법정 공휴일은 휴무입니다. 다만 1월 1일(금) 새해 첫날은 10:00~14:00 단축진료합니다(점심시간 없음, 예약 13:00까지).</li>
           </ul>
         </div>
 
@@ -2983,7 +2975,7 @@ table.hours .off{color:#6c7f8f}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 7.5 7 13h10l-5-5.5Z"/><path d="M12 11.5 5.5 18h13L12 11.5Z"/><path d="M12 18v3M9.5 21h5"/><path d="M18.5 5.5v3M17 7h3"/></svg>
           </span>
           <div>
-            <h3>성탄절 12/25(금) · 새해 첫날 1/1(금)</h3>
+            <h3>새해 첫날 1/1(금)</h3>
             <p><b>10:00 – 14:00</b> 단축진료<br>점심시간 없이 진료합니다.<br>예약은 13:00까지, 방문 전 예약을 권해드립니다.</p>
           </div>
         </aside>
@@ -3292,7 +3284,7 @@ table.hours .off{color:#6c7f8f}
 
         <details>
           <summary>휴무일과 점심시간은 어떻게 되나요?</summary>
-          <div class="a"><p>매주 수요일과 일요일, 법정 공휴일은 휴무입니다. 평일 점심시간은 12시 30분부터 14시까지이며, 토요일은 점심시간 없이 10시부터 14시까지 진료합니다. 토요일은 당일 예약(네이버 예약·전화 02-2291-9140)과 사랑니 발치 상담이 가능합니다. 2026년 12월 25일(금) 성탄절과 2027년 1월 1일(금) 새해 첫날은 10시부터 14시까지 점심시간 없이 단축진료하며, 예약은 13시까지 받습니다.</p></div>
+          <div class="a"><p>매주 수요일과 일요일, 법정 공휴일은 휴무입니다. 평일 점심시간은 12시 30분부터 14시까지이며, 토요일은 점심시간 없이 10시부터 14시까지 진료합니다. 토요일은 당일 예약(네이버 예약·전화 02-2291-9140)과 사랑니 발치 상담이 가능합니다. 2027년 1월 1일(금) 새해 첫날은 10시부터 14시까지 점심시간 없이 단축진료하며, 예약은 13시까지 받습니다.</p></div>
         </details>
 
         <details>
@@ -3451,11 +3443,7 @@ table.hours .off{color:#6c7f8f}
   var NOTICE_VERSION = "2026-12-yearend-v2"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
   if (notice) {
     var now = new Date();
-    var xmasPart = document.getElementById("noticeXmasPart");
     var yearendPart = document.getElementById("noticeYearendPart");
-    if (xmasPart && now >= new Date(2026, 11, 26, 0, 0, 0)) { // 성탄절 문구: 2026-12-26 00:00 이후 제거
-      xmasPart.parentNode.removeChild(xmasPart);
-    }
     if (yearendPart && now >= new Date(2027, 0, 1, 0, 0, 0)) { // 연말 스케일링 문구: 2027-01-01 00:00 이후 제거(새해 첫날 단축진료는 유지)
       yearendPart.parentNode.removeChild(yearendPart);
     }

@@ -645,14 +645,6 @@ strong{font-weight:700;color:var(--navy)}
       "specialOpeningHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "validFrom": "2026-12-25",
-          "validThrough": "2026-12-25",
-          "opens": "10:00",
-          "closes": "14:00",
-          "description": "Christmas Day shortened hours — no lunch break, reservations until 13:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
           "validFrom": "2027-01-01",
           "validThrough": "2027-01-01",
           "opens": "10:00",
@@ -756,7 +748,7 @@ strong{font-weight:700;color:var(--navy)}
           "name": "When is the clinic open?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mon/Fri 10:00-19:00, Tue/Thu 10:00-20:30 (night clinic by appointment), Sat 10:00-14:00 with no lunch break. Closed on Wednesdays, Sundays and public holidays. Weekday lunch break is 12:30-14:00. On Saturdays, same-day appointments and wisdom tooth consultations are available. On Dec 25 (Fri, Christmas) and Jan 1 (Fri, New Year's Day), the clinic is open 10:00-14:00 with no lunch break, and reservations are accepted until 13:00."
+            "text": "Mon/Fri 10:00-19:00, Tue/Thu 10:00-20:30 (night clinic by appointment), Sat 10:00-14:00 with no lunch break. Closed on Wednesdays, Sundays and public holidays. Weekday lunch break is 12:30-14:00. On Saturdays, same-day appointments and wisdom tooth consultations are available. On Jan 1 (Fri, New Year's Day), the clinic is open 10:00-14:00 with no lunch break, and reservations are accepted until 13:00."
           }
         },
         {
@@ -792,11 +784,11 @@ strong{font-weight:700;color:var(--navy)}
 <body class="page-en">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Top notice: shortened hours on Dec 25 (Christmas) and Jan 1 (New Year's Day) — Dec 25 part removed from 2026-12-26, whole notice hidden from 2027-01-02 -->
+<!-- Top notice: shortened hours on Jan 1 (New Year's Day) — whole notice hidden from 2027-01-02 -->
 <div class="notice" id="notice" role="region" aria-label="Clinic notice">
   <div class="notice__inner" id="noticeXmas">
     <span class="notice__tag">Notice</span>
-    <p class="notice__text"><span id="noticeEnXmasPart"><b>Dec 25 (Fri, Christmas)</b> &amp; </span><span id="noticeEnNewYearPart"><b>Jan 1 (Fri, New Year's Day)</b></span>: open 10:00–14:00, no lunch break, reservations until 13:00.</p>
+    <p class="notice__text"><span id="noticeEnNewYearPart"><b>Jan 1 (Fri, New Year's Day)</b></span>: open 10:00–14:00, no lunch break, reservations until 13:00.</p>
     <button class="notice__close" type="button" aria-label="Close notice" data-notice-close>&times;</button>
   </div>
 </div>
@@ -1070,7 +1062,6 @@ strong{font-weight:700;color:var(--navy)}
         <li class="is-off"><span class="d">Closed</span><span class="t">Wed · Sun · Public holidays</span></li>
       </ul>
       <p class="note"><b>Saturday:</b> 10:00–14:00 with no lunch break — same-day appointments and wisdom tooth consultations are available.</p>
-      <p class="note"><b>Dec 25 (Fri, Christmas):</b> open 10:00–14:00, shortened hours with no lunch break — reservations until 13:00.</p>
       <p class="note"><b>Jan 1 (Fri, New Year's Day):</b> 10:00–14:00 (no lunch break, reservations until 13:00).</p>
       <p class="note"><b>30-minute one-on-one appointments:</b> one patient per slot, so you are seen at your reserved time. Waiting may be slightly longer if an earlier visit runs long or there is an emergency.</p>
     </div>
@@ -1133,7 +1124,7 @@ strong{font-weight:700;color:var(--navy)}
         </details>
         <details>
           <summary>When is the clinic open?</summary>
-          <div class="a"><p>Mon/Fri 10:00-19:00, Tue/Thu 10:00-20:30 (night clinic by appointment), Sat 10:00-14:00 with no lunch break. Closed on Wednesdays, Sundays and public holidays. Weekday lunch break is 12:30-14:00. On Saturdays, same-day appointments and wisdom tooth consultations are available. On Dec 25 (Fri, Christmas) and Jan 1 (Fri, New Year's Day), the clinic is open 10:00-14:00 with no lunch break, and reservations are accepted until 13:00.</p></div>
+          <div class="a"><p>Mon/Fri 10:00-19:00, Tue/Thu 10:00-20:30 (night clinic by appointment), Sat 10:00-14:00 with no lunch break. Closed on Wednesdays, Sundays and public holidays. Weekday lunch break is 12:30-14:00. On Saturdays, same-day appointments and wisdom tooth consultations are available. On Jan 1 (Fri, New Year's Day), the clinic is open 10:00-14:00 with no lunch break, and reservations are accepted until 13:00.</p></div>
         </details>
         <details>
           <summary>Do you treat TMJ disorders and bruxism?</summary>
@@ -1261,14 +1252,10 @@ strong{font-weight:700;color:var(--navy)}
     });
   }
 
-  /* Top notice: Dec 25 part removed from 2026-12-26 00:00, Jan 1 part remains through Jan 1, whole notice hidden from 2027-01-02 00:00 */
+  /* Top notice: Jan 1 part remains through Jan 1, whole notice hidden from 2027-01-02 00:00 */
   var notice = document.getElementById("notice");
   if (notice) {
     var nowEn = new Date();
-    var xmasEn = document.getElementById("noticeEnXmasPart");
-    if (xmasEn && nowEn >= new Date(2026, 11, 26, 0, 0, 0)) {
-      xmasEn.parentNode.removeChild(xmasEn);
-    }
     if (nowEn >= new Date(2027, 0, 2, 0, 0, 0)) {
       notice.parentNode.removeChild(notice);
     } else {
