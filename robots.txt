@@ -10,6 +10,8 @@ User-agent: Googlebot
 Allow: /
 User-agent: Bingbot
 Allow: /
+User-agent: Applebot
+Allow: /
 User-agent: Yeti
 Allow: /
 User-agent: Daumoa
@@ -35,6 +37,8 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 User-agent: Applebot-Extended
+Allow: /
+User-agent: Meta-WebIndexer
 Allow: /
 
 Sitemap: https://balrar75-eng.github.io/sitemap.xml
