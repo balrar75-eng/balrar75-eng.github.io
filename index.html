@@ -1992,7 +1992,7 @@ table.hours .off{color:#6c7f8f}
 <div class="notice" id="notice" role="region" aria-label="진료 안내">
   <div class="notice__inner" id="noticeBar">
     <span class="notice__tag">공지</span>
-    <p class="notice__text" title="1월 1일(금) 새해 첫날은 오전 10시~오후 2시 점심시간 없이 단축진료하며, 예약은 오후 1시까지 받습니다. 2026년 건강보험 스케일링은 12월 31일까지이며 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다."><span id="noticeNewYearPart"><b>새해 첫날 1/1</b> 10~14시</span><span id="noticeYearendPart"> · <b>스케일링</b> <a href="#yearend">12/31 마감</a></span></p>
+    <p class="notice__text" title="1월 1일(금) 신정은 오전 10시~오후 2시 점심시간 없이 진료하며, 예약은 오후 1시까지 받습니다. 당일 치통·사랑니 상담도 가능합니다. 2026년 건강보험 스케일링은 12월 31일까지이며 만 19세 이상 연 1회, 기간이 지나면 소멸·이월되지 않습니다."><span id="noticeNewYearPart"><b>1/1(금) 신정</b> 10:00~14:00 진료 · <a href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" data-cta="notice">예약</a></span><span id="noticeYearendPart"> · <b>스케일링</b> <a href="#yearend">12/31 마감</a></span></p>
     <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
   </div>
 </div>
@@ -3518,7 +3518,7 @@ table.hours .off{color:#6c7f8f}
   /* 3. 상단 공지(1줄): 기한 지나면 자동 숨김 + 닫기 상태를 localStorage에 저장 */
   var notice = document.getElementById("notice");
   var NOTICE_STORAGE_KEY = "gdNoticeDismissed";
-  var NOTICE_VERSION = "2026-12-yearend-v2"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
+  var NOTICE_VERSION = "2026-12-yearend-v3"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
   if (notice) {
     var now = new Date();
     var yearendPart = document.getElementById("noticeYearendPart");
