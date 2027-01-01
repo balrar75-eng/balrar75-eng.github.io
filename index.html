@@ -2015,11 +2015,11 @@ table.hours .off{color:#6c7f8f}
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<!-- 상단 공지(1줄): 토 10~14시 당일 예약(상시) · 2027 건강보험 스케일링 오픈(2027-02-01 이후 제거) · EMS 에어플로우 3만 원(상시) · 닫기 상태는 localStorage에 저장 -->
+<!-- 상단 공지(1줄): 토 10~14시 당일 예약(상시) · 2027 건강보험 스케일링(급여) + EMS 에어플로우(비급여 3만 원) 병행 안내(2028-01-01 00:00 이후 공지 전체 숨김) · 닫기 상태는 localStorage에 저장 -->
 <div class="notice" id="notice" role="region" aria-label="진료 안내">
   <div class="notice__inner" id="noticeBar">
     <span class="notice__tag">공지</span>
-    <p class="notice__text" title="토요일은 오전 10시~오후 2시 점심시간 없이 진료하며 당일 예약이 가능합니다. 2027년 1월 1일부터 만 19세 이상 연 1회 건강보험 스케일링이 새로 시작됩니다. EMS 에어플로우 착색 제거는 비급여 3만 원입니다."><span id="noticeSatPart"><b>토 10~14시</b> 당일 예약 가능 · </span><span id="noticeNewYearScalingPart"><b>2027</b> <a href="#yearend">건강보험 스케일링</a> 오픈 · </span><span id="noticeAirflowPart">EMS 에어플로우 3만 원 · </span><a href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" data-cta="notice">예약</a></p>
+    <p class="notice__text" title="토요일은 오전 10시~오후 2시 점심시간 없이 진료하며 당일 예약이 가능합니다. 2027년 건강보험 스케일링(급여, 만 19세 이상 연 1회)과 함께 EMS 에어플로우 착색 제거(비급여 3만 원, 별도 선택)를 받으실 수 있습니다."><span id="noticeSatPart"><b>토 10~14시</b> 당일 예약 · </span><span id="noticeComboPart"><b>2027</b> <a href="#yearend">건강보험 스케일링</a> + EMS 에어플로우(비급여 3만 원) 병행 가능 · </span><a href="https://m.booking.naver.com/booking/13/bizes/481013" target="_blank" rel="noopener" data-cta="notice">예약</a></p>
     <button class="notice__close" type="button" aria-label="공지 닫기" data-notice-close>&times;</button>
   </div>
 </div>
@@ -3563,26 +3563,27 @@ table.hours .off{color:#6c7f8f}
   /* 3. 상단 공지(1줄): 기한 지나면 자동 숨김 + 닫기 상태를 localStorage에 저장 */
   var notice = document.getElementById("notice");
   var NOTICE_STORAGE_KEY = "gdNoticeDismissed";
-  var NOTICE_VERSION = "2027-01-saturday-v5"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
+  var NOTICE_VERSION = "2027-01-combo-v6"; // 공지 내용이 바뀌면 버전을 올리면 닫힘 상태가 초기화됩니다
   if (notice) {
     var now = new Date();
-    var newYearScalingPart = document.getElementById("noticeNewYearScalingPart");
-    if (newYearScalingPart && now >= new Date(2027, 1, 1, 0, 0, 0)) { // 2027 건강보험 스케일링 오픈 문구: 2027-02-01 00:00 이후 제거
-      newYearScalingPart.parentNode.removeChild(newYearScalingPart);
-    }
-    var dismissed = false;
-    try { dismissed = window.localStorage.getItem(NOTICE_STORAGE_KEY) === NOTICE_VERSION; } catch (err) { dismissed = false; }
-    if (!notice.querySelector("#noticeSatPart, #noticeNewYearScalingPart, #noticeAirflowPart")) { // 남은 공지 문구가 없으면 전체 숨김
-      notice.parentNode.removeChild(notice);
-    } else if (dismissed) {
+    var comboPart = document.getElementById("noticeComboPart");
+    if (comboPart && now >= new Date(2028, 0, 1, 0, 0, 0)) { // 2027 건강보험 스케일링·EMS 에어플로우 병행 문구: 2027년이 지나면(2028-01-01 00:00) 공지 전체 숨김
       notice.parentNode.removeChild(notice);
     } else {
-      notice.addEventListener("click", function (e) {
-        var btn = e.target.closest ? e.target.closest("[data-notice-close]") : null;
-        if (!btn) { return; }
-        try { window.localStorage.setItem(NOTICE_STORAGE_KEY, NOTICE_VERSION); } catch (err) {}
-        if (notice.parentNode) { notice.parentNode.removeChild(notice); }
-      });
+      var dismissed = false;
+      try { dismissed = window.localStorage.getItem(NOTICE_STORAGE_KEY) === NOTICE_VERSION; } catch (err) { dismissed = false; }
+      if (!notice.querySelector("#noticeSatPart, #noticeComboPart")) { // 남은 공지 문구가 없으면 전체 숨김
+        notice.parentNode.removeChild(notice);
+      } else if (dismissed) {
+        notice.parentNode.removeChild(notice);
+      } else {
+        notice.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-notice-close]") : null;
+          if (!btn) { return; }
+          try { window.localStorage.setItem(NOTICE_STORAGE_KEY, NOTICE_VERSION); } catch (err) {}
+          if (notice.parentNode) { notice.parentNode.removeChild(notice); }
+        });
+      }
     }
   }
 })();
