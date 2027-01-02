@@ -1398,9 +1398,11 @@ table.hours .off{color:#6c7f8f}
 }
 /* 공지 바 모바일: 한 줄 말줄임으로 '예약' 링크가 잘리지 않도록 줄바꿈을 허용하고, 모바일에는 짧은 문구를 씁니다 */
 .notice__narrow{display:none}
-@media (max-width:600px){
+@media (max-width:640px){
   .notice__inner{flex-wrap:wrap;gap:2px 8px;padding:8px 14px 9px}
-  .notice__text{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.5}
+  .notice__tag{order:1}
+  .notice__close{order:2;margin-left:auto}
+  .notice__text{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.5}
   .notice__text a[data-cta="notice"]{white-space:nowrap;font-weight:800}
   .notice__wide{display:none}
   .notice__narrow{display:inline}
